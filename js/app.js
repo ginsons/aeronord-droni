@@ -167,7 +167,7 @@
       $("#cartFoot").innerHTML = ""; return;
     }
     body.innerHTML = lines.map(l => `
-      <div class="ci"><img src="${imgOf(l.p)}" alt="">
+      <div class="ci"><img src="${imgOf(l.p)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${(catOf(l.p.cat)||{}).img}'" alt="">
         <div><h4>${l.p.name}</h4><div class="mut" style="font-size:13px">${fmt(price(l.p))}</div>
           <div class="qty"><button data-q="${l.id}" data-d="-1">−</button><span>${l.q}</span><button data-q="${l.id}" data-d="1">+</button></div></div>
         <div style="text-align:right"><b>${fmt(price(l.p) * l.q)}</b><br><button class="rm" data-rm="${l.id}">${t("remove")}</button></div>
@@ -207,7 +207,7 @@
     if (p.weight) specs.push(`⚖ ${p.weight >= 1000 ? (p.weight / 1000).toFixed(1) + " kg" : p.weight + " g"}`);
     return `
       <article class="card rv">
-        <a href="product.html?id=${p.id}" class="thumb"><div class="badges">${badgeHtml(p)}</div><img loading="lazy" src="${imgOf(p)}" alt="${p.name}"></a>
+        <a href="product.html?id=${p.id}" class="thumb"><div class="badges">${badgeHtml(p)}</div><img loading="lazy" referrerpolicy="no-referrer" src="${imgOf(p)}" onerror="this.onerror=null;this.src='${(catOf(p.cat)||{}).img}'" alt="${p.name}"></a>
         <div class="body">
           <div class="brand">${p.brand}</div>
           <a href="product.html?id=${p.id}"><h3>${p.name}</h3></a>

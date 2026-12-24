@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#pdp").innerHTML = `
     <div class="breadcrumb" style="padding-top:30px"><a href="index.html">${lv ? "Sākums" : "Home"}</a> / <a href="shop.html?cat=${c.id}">${L(c)}</a> / ${p.name}</div>
     <div class="pdp">
-      <div class="gallery"><img src="${imgOf(p)}" alt="${p.name}"></div>
+      <div class="gallery"><img referrerpolicy="no-referrer" src="${imgOf(p)}" onerror="this.onerror=null;this.src='${c.img}'" alt="${p.name}"></div>
       <div>
         <div class="badges" style="display:flex;gap:6px">${badgeHtml(p)}</div>
         <h1>${p.name}</h1>

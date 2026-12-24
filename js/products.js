@@ -300,8 +300,46 @@
       badges: ["b2b"], rating: 5.0, reviews: 12, tags: ["B2B"], ali: "" }
   ];
 
+  // AliExpress reālās produktu fotogrāfijas (pārbaudītas)
+  const ALI_IMG = {
+    "e88-pro": "https://ae-pic-a1.aliexpress-media.com/kf/Se1d7af6c28dc49d9afcb965b682d2ca1o.jpg_480x480q75.jpg_.avif",
+    "kf102-max": "https://ae-pic-a1.aliexpress-media.com/kf/H26ee23e6952c44c48b01b19e0b45af75l.jpg_480x480q75.jpg_.avif",
+    "sjrc-f22s": "https://ae-pic-a1.aliexpress-media.com/kf/S84ae5d62dc88462fbcbec49c1951dae46.jpg_480x480q75.jpg_.avif",
+    "dji-neo": "https://ae-pic-a1.aliexpress-media.com/kf/Scf4d6f337ce041269781805d88456551M.jpg_480x480q75.jpg_.avif",
+    "dji-neo2": "https://ae-pic-a1.aliexpress-media.com/kf/S89a7640a85f848bf85d46aa839f2df59e.jpg_480x480q75.jpg_.avif",
+    "dji-neo2-fmc": "https://ae-pic-a1.aliexpress-media.com/kf/S3cb9dacfc5f941e59472fe60d1febf3fu.png_480x480.png_.avif",
+    "dji-flip": "https://ae-pic-a1.aliexpress-media.com/kf/S9d99f755006242f683bbacd8a001f5d3q.jpg_480x480q75.jpg_.avif",
+    "dji-mini4k": "https://ae-pic-a1.aliexpress-media.com/kf/S8f1d66774a7342328df31afa256ef77cN.jpg_480x480q75.jpg_.avif",
+    "dji-mini4pro": "https://ae-pic-a1.aliexpress-media.com/kf/S9d8e5b32c3a942ee823f9afcc3f4f73c2.jpg_480x480q75.jpg_.avif",
+    "dji-mini5pro": "https://ae-pic-a1.aliexpress-media.com/kf/S569165fd53f8414692688757eeab56bbA.jpg_480x480q75.jpg_.avif",
+    "dji-mini5pro-fmc": "https://ae-pic-a1.aliexpress-media.com/kf/S569165fd53f8414692688757eeab56bbA.jpg_480x480q75.jpg_.avif",
+    "potensic-atom2": "https://ae-pic-a1.aliexpress-media.com/kf/S921d9424f0ca4e4187fd553b057dab92o.jpg_480x480q75.jpg_.avif",
+    "potensic-atom2-fmc": "https://ae-pic-a1.aliexpress-media.com/kf/S921d9424f0ca4e4187fd553b057dab92o.jpg_480x480q75.jpg_.avif",
+    "dji-air3s": "https://ae-pic-a1.aliexpress-media.com/kf/Sbd3ab960eeb245baaf8c770214316d84Q.jpg_480x480q75.jpg_.avif",
+    "dji-air3s-fmc": "https://ae-pic-a1.aliexpress-media.com/kf/Sbd3ab960eeb245baaf8c770214316d84Q.jpg_480x480q75.jpg_.avif",
+    "dji-mavic4pro": "https://ae-pic-a1.aliexpress-media.com/kf/A44d5ed2df74646acaefcd4489cf6f714B.jpg_480x480q75.jpg_.avif",
+    "dji-mavic4pro-fmc": "https://ae-pic-a1.aliexpress-media.com/kf/A44d5ed2df74646acaefcd4489cf6f714B.jpg_480x480q75.jpg_.avif",
+    "betafpv-cetus-x": "https://ae-pic-a1.aliexpress-media.com/kf/Sb24946aaa4b34d709c143b66519b7ecaj.jpg_480x480q75.jpg_.avif",
+    "betafpv-meteor75pro": "https://ae-pic-a1.aliexpress-media.com/kf/S55564133c6924b6eba86f3f656f7b379a.jpg_480x480q75.jpg_.avif",
+    "geprc-cinelog35": "https://ae-pic-a1.aliexpress-media.com/kf/S4ff53d0888ea4e3daef789fb873b64d4d.jpg_480x480q75.jpg_.avif",
+    "iflight-nazgul-f5": "https://ae-pic-a1.aliexpress-media.com/kf/S7df5e3c9e7bf431fb7f6905810304dd7n.png_480x480.png_.avif",
+    "dji-avata2-fmc": "https://ae-pic-a1.aliexpress-media.com/kf/Sd3b1be78aa3b40a29c41c0590261f644H.jpg_480x480q75.jpg_.avif",
+    "dji-avata360": "https://ae-pic-a1.aliexpress-media.com/kf/S1b62b1e3f5f14180a5498e877fa08a72Z.png_480x480.png_.avif",
+    "dji-goggles-n3": "https://ae-pic-a1.aliexpress-media.com/kf/S6fb00623e4f0458ca17e986b8cc1e408q.jpg_480x480q75.jpg_.avif",
+    "radiomaster-pocket": "https://ae-pic-a1.aliexpress-media.com/kf/S66e7f6813dfd48d09f310e0581038760v.png_480x480.png_.avif",
+    "acc-nd-mini": "https://ae-pic-a1.aliexpress-media.com/kf/Sc33d1923edb6438baf4a3d1794fe4f1d1.jpg_480x480q75.jpg_.avif",
+    "acc-case-mini": "https://ae-pic-a1.aliexpress-media.com/kf/S14fe358d73f244e4bed50f45ca159f8dJ.png_480x480.png_.avif",
+    "acc-guard-mini": "https://ae-pic-a1.aliexpress-media.com/kf/S2b082f36345a499e8b170b692ef9f1e64.jpg_480x480q75.jpg_.avif",
+    "acc-pad": "https://ae-pic-a1.aliexpress-media.com/kf/S2ea1fd45e2cc40fea05d217b1e3b405eH.png_480x480.png_.avif",
+    "acc-batt-mini4": "https://ae-pic-a1.aliexpress-media.com/kf/Sa900c522917c4ac3bb863b1608af5f1a.jpg_480x480q75.jpg_.avif",
+    "acc-hub": "https://ae-pic-a1.aliexpress-media.com/kf/S4a7b8f7132294f47bcba595b37a73f89Z.jpg_480x480q75.jpg_.avif",
+    "acc-sd128": "https://ae-pic-a1.aliexpress-media.com/kf/S50791b98758a41639d44bf528546436c5.jpg_480x480q75.jpg_.avif",
+    "acc-backpack": "https://ae-pic-a1.aliexpress-media.com/kf/S7c4f43d940584751b9745b1bb1261910x.jpg_480x480q75.jpg_.avif"
+  };
+
   // Noklusējuma lauki
   P.forEach(p => {
+    if (!p.img && ALI_IMG[p.id]) p.img = ALI_IMG[p.id];
     p.badges = p.badges || [];
     p.tags = p.tags || [];
     p.b2b = p.src === "b2b" || !!p.quoteOnly;
