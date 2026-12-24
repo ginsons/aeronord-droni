@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paldies par pasūtījumu! | AERONORD</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="success">
+<div class="container" style="max-width:760px;padding:70px 0">
+  <div class="panel glow" id="box" style="text-align:center"></div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, fmt, Cart, lang } = AN; const lv = lang === "lv";
+  const u = new URLSearchParams(location.search);
+  const id = u.get("order") || "—", m = u.get("m"), total = +u.get("t") || 0;
+  if (m !== "bank") { Cart.clear(); localStorage.removeItem("an_code"); }
+  const b = CONFIG.company.bank;
+  $("#box").innerHTML = `
+    <div style="font-size:64px">🚀</div>
+    <h1 style="font-size:40px;margin:10px 0">${lv ? "Paldies par pasūtījumu!" : "Thank you for your order!"}</h1>
+    <p class="mut">${lv ? "Pasūtījuma nr." : "Order no."} <b style="color:var(--txt)">${id}</b></p>
+    ${m === "bank" ? `
+      <div class="buybox" style="text-align:left;margin-top:26px">
+        <h3>${lv ? "Apmaksas rekvizīti" : "Payment details"}</h3>
+        <table class="spec-table">
+          <tr><td>${lv ? "Saņēmējs" : "Beneficiary"}</td><td>${CONFIG.company.name}</td></tr>
+          <tr><td>${lv ? "Reģ. nr." : "Reg. no."}</td><td>${CONFIG.company.regNo}</td></tr>
+          <tr><td>${lv ? "Banka" : "Bank"}</td><td>${b.name} (${b.swift})</td></tr>
+          <tr><td>IBAN</td><td><b>${b.iban}</b></td></tr>
+          <tr><td>${lv ? "Summa" : "Amount"}</td><td><b>${fmt(total)}</b></td></tr>
+          <tr><td>${lv ? "Mērķis" : "Reference"}</td><td><b>${id}</b></td></tr>
+        </table>
+        <p class="mut" style="font-size:14px">${lv ? "Prece tiks nosūtīta no ES noliktavas, tiklīdz saņemsim maksājumu (parasti 1 darba dienas laikā). Rēķinu nosūtīsim arī e-pastā." : "Your order ships from the EU warehouse as soon as payment arrives (usually within 1 business day). We'll also email the invoice."}</p>
+      </div>` : `<p class="mut" style="margin-top:16px">${lv ? "Maksājums saņemts. Apstiprinājumu un izsekošanas numuru nosūtīsim e-pastā." : "Payment received. Confirmation and tracking will be emailed to you."}</p>`}
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap">
+      <a class="btn btn-pri" href="product.html?id=svc-setup">${lv ? "Palīdzība ar CAA reģistrāciju" : "Help with CAA registration"}</a>
+      <a class="btn" href="index.html">${lv ? "Uz sākumu" : "Home"}</a>
+    </div>`;
+});
+</script>
+</body>
+</html>

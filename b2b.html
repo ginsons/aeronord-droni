@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industriālie un agro droni (B2B) | AERONORD</title>
+<meta name="description" content="DJI Matrice 4E, 4T, Matrice 400, Zenmuse H30T/L2, Dock 3, Agras T25P, T70P, T100 un XAG droni uzņēmumiem un saimniecībām.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="b2b">
+<div class="container">
+  <div class="page-head">
+    <div class="eyebrow" data-en="B2B · Enterprise & Agriculture">B2B · Industrija & Lauksaimniecība</div>
+    <h1 data-en="Industrial & agro drones">Industriālie & agro droni</h1>
+    <p class="mut" style="max-width:700px;margin-top:12px" data-en="Thermal inspection, LiDAR mapping, autonomous docks and 25–100 kg agricultural spraying drones. Official EU distributor supply, VAT invoice, leasing & EU subsidy support.">Termokameru inspekcijas, LiDAR kartēšana, autonomas dokstacijas un 25–100 kg smidzināšanas droni. Oficiāla ES izplatītāja piegāde, PVN rēķins, līzings un ES subsīdiju konsultācijas.</p>
+  </div>
+
+  <!-- ENTERPRISE -->
+  <section id="enterprise" style="padding:20px 0 50px">
+    <div class="sec-head">
+      <div><div class="eyebrow" data-en="Inspection, mapping, security">Inspekcijas, kartēšana, drošība</div><h2 data-en="Enterprise platforms">Industriālās platformas</h2></div>
+      <a href="#quote" class="btn btn-pri btn-sm" data-en="Request a quote">Pieprasīt piedāvājumu</a>
+    </div>
+    <div class="grid" id="entGrid"></div>
+  </section>
+
+  <!-- AGRO -->
+  <section id="agro" style="padding:10px 0 60px">
+    <div class="sec-head">
+      <div><div class="eyebrow" data-en="Precision agriculture">Precīzā lauksaimniecība</div><h2 data-en="Spraying & spreading">Lauksaimniecības droni</h2></div>
+    </div>
+    <div class="grid" id="agroGrid"></div>
+  </section>
+
+  <!-- QUOTE FORM -->
+  <section id="quote" style="padding:10px 0 70px">
+    <div class="split">
+      <div class="panel glow">
+        <div class="eyebrow" data-en="Why buy B2B with us">Kāpēc sadarboties ar mums</div>
+        <h3 data-en="Full turnkey delivery">Pilns risinājums līdz pirmajam lidojumam</h3>
+        <ul class="checklist">
+          <li data-en="Official EU distributor warranty & fast spare parts">Oficiāla ES izplatītāja garantija un ātra rezerves daļu piegāde</li>
+          <li data-en="24-hour commercial offer with VAT invoice">Komercpiedāvājums 24 h laikā un PVN rēķins</li>
+          <li data-en="Support for LAD / EU rural development funding">Atbalsts LAD un ES atbalsta projektu pieteikumiem</li>
+          <li data-en="On-site pilot onboarding & CAA Specific category advice">Pilotu ievadapmācība un CAA Specifiskās kategorijas konsultācija</li>
+        </ul>
+        <div class="notice info" data-en="Note: Industrial and agricultural drones are NOT dropshipped from AliExpress — they are sourced directly from verified EU B2B distributors to ensure full warranty and compliance.">Piezīme: Industriālie un agro droni netiek sūtīti no AliExpress — tos piegādā verificēti ES B2B izplatītāji ar pilnu garantiju un atbilstības dokumentiem.</div>
+      </div>
+
+      <form class="co-box" id="b2bForm" style="margin:0">
+        <h3 data-en="Request a B2B quote">Pieprasīt komercpiedāvājumu</h3>
+        <div class="fields">
+          <div class="field full"><label data-en="Model of interest *">Interesējošais modelis *</label><select name="model" id="modelSel" required></select></div>
+          <div class="field"><label data-en="Company / Farm name *">Uzņēmums / saimniecība *</label><input name="company" required></div>
+          <div class="field"><label data-en="Reg. no.">Reģ. nr.</label><input name="regNo"></div>
+          <div class="field"><label data-en="Contact person *">Kontaktpersona *</label><input name="name" required></div>
+          <div class="field"><label data-en="Phone *">Tālrunis *</label><input name="phone" type="tel" required placeholder="+371"></div>
+          <div class="field full"><label data-en="Email *">E-pasts *</label><input name="email" type="email" required></div>
+          <div class="field full"><label data-en="Use case & requirements">Mērķis, platība vai prasības</label><textarea name="msg" rows="3" placeholder="Piem.: saules paneļu inspekcija / 400 ha graudaugu smidzināšana / nepieciešams līzings"></textarea></div>
+        </div>
+        <button class="btn btn-pri btn-block" id="b2bBtn" style="margin-top:16px" data-en="Send quote request →">Nosūtīt pieprasījumu →</button>
+        <div class="notice info" id="b2bOk" style="display:none;margin-top:14px"></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, card, reveal, visible, lang } = AN;
+  const lv = lang === "lv";
+  const all = visible();
+  const ent = all.filter(p => p.cat === "enterprise");
+  const agro = all.filter(p => p.cat === "agro");
+
+  $("#entGrid").innerHTML = ent.map(card).join("");
+  $("#agroGrid").innerHTML = agro.map(card).join("");
+  reveal();
+
+  // Select options
+  const b2bList = [...ent, ...agro, ...all.filter(p => p.quoteOnly)];
+  const sel = $("#modelSel");
+  sel.innerHTML = `<option value="Konsultācija">${lv ? "Vajadzīga konsultācija modeļa izvēlē" : "Need advice choosing a model"}</option>` +
+    b2bList.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
+  const pre = new URLSearchParams(location.search).get("p");
+  if (pre) {
+    const found = b2bList.find(p => p.id === pre);
+    if (found) { sel.value = found.name; setTimeout(() => $("#quote").scrollIntoView({ behavior: "smooth" }), 200); }
+  }
+
+  $("#b2bForm").onsubmit = async e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target));
+    const lead = { id: "B2B-" + Date.now().toString(36).toUpperCase(), date: new Date().toISOString(), ...fd };
+    const leads = JSON.parse(localStorage.getItem("an_leads") || "[]");
+    leads.push(lead); localStorage.setItem("an_leads", JSON.stringify(leads));
+
+    const btn = $("#b2bBtn"); btn.disabled = true; btn.textContent = lv ? "Nosūta…" : "Sending…";
+    if (CONFIG.payments.web3formsKey) {
+      try {
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: CONFIG.payments.web3formsKey,
+            subject: `🏢 B2B pieprasījums: ${fd.model} (${fd.company})`,
+            from_name: CONFIG.brand,
+            email: fd.email,
+            message: `ID: ${lead.id}\nModelis: ${fd.model}\nUzņēmums: ${fd.company} (${fd.regNo || "—"})\nKontaktpersona: ${fd.name}\nTālrunis: ${fd.phone}\nE-pasts: ${fd.email}\n\nZiņa:\n${fd.msg || "—"}`
+          })
+        });
+      } catch (err) {}
+    }
+    btn.disabled = false; btn.textContent = lv ? "Nosūtīt pieprasījumu →" : "Send quote request →";
+    const ok = $("#b2bOk");
+    ok.style.display = "block";
+    ok.innerHTML = lv
+      ? `✓ Pieprasījums <b>${lead.id}</b> saņemts! Sazināsimies ar jums 24 stundu laikā.`
+      : `✓ Request <b>${lead.id}</b> received! We will get back to you within 24 hours.`;
+    e.target.reset();
+  };
+});
+</script>
+</body>
+</html>

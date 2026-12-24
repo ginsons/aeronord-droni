@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#0f2233"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".06"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#grid)"/>
+  <circle cx="400" cy="290" r="190" fill="none" stroke="url(#g)" stroke-width="3" stroke-dasharray="6 10"/>
+  <circle cx="400" cy="290" r="130" fill="#0d1424" stroke="#3b4456" stroke-width="2"/>
+  <!-- shield + check -->
+  <path d="M400 200 L470 228 V290 Q470 350 400 380 Q330 350 330 290 V228Z" fill="url(#g)" fill-opacity=".2" stroke="url(#g)" stroke-width="5"/>
+  <path d="M368 290 L392 314 L436 266" fill="none" stroke="#e6edf7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#22d3ee"><circle cx="210" cy="290" r="8"/><circle cx="590" cy="290" r="8"/><circle cx="400" cy="100" r="8"/><circle cx="400" cy="480" r="8"/></g>
+  <text x="40" y="570" fill="#94a3b8" fill-opacity=".5" font-family="Arial" font-size="18" letter-spacing="4">SERVICES · LVA · A1/A3</text>
+</svg>

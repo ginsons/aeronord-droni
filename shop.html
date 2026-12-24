@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veikals — visi droni | AERONORD</title>
+<meta name="description" content="Visi droni vienuviet: iesācēju, mini <250g, pro foto, FPV, industriālie un agro droni. Filtrē pēc cenas, klases un zīmola.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<div class="container">
+  <div class="page-head">
+    <div class="breadcrumb"><a href="index.html" data-en="Home">Sākums</a> / <span id="crumb" data-en="Shop">Veikals</span></div>
+    <h1 id="title" data-en="All drones">Visi droni</h1>
+    <p class="mut" id="subtitle" data-en="Everything ships from EU warehouses. Prices include VAT.">Viss tiek sūtīts no ES noliktavām. Cenas ar PVN.</p>
+  </div>
+  <div class="chips" id="catChips"></div>
+  <div class="shop">
+    <aside class="filters">
+      <div><h5 data-en="Max price">Maks. cena</h5><input type="range" id="fPrice" min="0" max="3000" step="10"><div class="row mut" style="font-size:13px"><span>0 €</span><span id="fPriceVal"></span></div></div>
+      <div><h5 data-en="EU class">ES klase</h5><div id="fCls"></div></div>
+      <div><h5 data-en="Brand">Zīmols</h5><div id="fBrand"></div></div>
+      <div><h5 data-en="Warehouse">Noliktava</h5><div id="fFrom"></div></div>
+      <button class="btn btn-sm" id="reset" data-en="Reset filters">Notīrīt filtrus</button>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <input id="q" placeholder="Meklēt: Mini 5, termo, FPV…" data-en-ph="Search: Mini 5, thermal, FPV…">
+        <select id="sort">
+          <option value="pop" data-en="Most popular">Populārākie</option>
+          <option value="asc" data-en="Price: low to high">Cena: augošā</option>
+          <option value="desc" data-en="Price: high to low">Cena: dilstošā</option>
+          <option value="rating" data-en="Rating">Vērtējums</option>
+          <option value="time" data-en="Flight time">Lidojuma laiks</option>
+        </select>
+        <span class="mut" id="count"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="none" style="display:none" data-en="Nothing found. Try other filters.">Nekas netika atrasts. Pamēģini citus filtrus.</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, $$, card, bindAdd, reveal, L, visible, price, fmt, flag, lang } = AN;
+  const url = new URLSearchParams(location.search);
+  const all = visible();
+  const S = { cat: url.get("cat") || "all", q: url.get("q") || "", max: 3000, cls: new Set(), brand: new Set(), from: new Set(), sort: "pop" };
+
+  // kategoriju čipi (B2B ved uz atsevišķu lapu, bet rādām arī šeit)
+  const cats = [{ id: "all", lv: "Visi", en: "All" }, ...CATEGORIES];
+  $("#catChips").innerHTML = cats.map(c => `<button class="chip" data-c="${c.id}">${L(c)}</button>`).join("");
+  $$("#catChips .chip").forEach(b => b.onclick = () => { S.cat = b.dataset.c; history.replaceState(null, "", S.cat === "all" ? "shop.html" : "?cat=" + S.cat); render(); });
+
+  const checks = (el, key, vals, label = v => v) => {
+    $(el).innerHTML = vals.map(v => `<label class="chk"><input type="checkbox" value="${v}">${label(v)}<em>${all.filter(p => (p[key] || "—") === v).length}</em></label>`).join("");
+    $$(el + " input").forEach(i => i.onchange = () => { i.checked ? S[key].add(i.value) : S[key].delete(i.value); render(); });
+  };
+  const uniq = k => [...new Set(all.map(p => p[k] || "—"))].sort();
+  checks("#fCls", "cls", uniq("cls"), v => v === "—" ? (lang === "lv" ? "Bez klases" : "No class") : v);
+  checks("#fBrand", "brand", uniq("brand"));
+  checks("#fFrom", "from", uniq("from"), flag);
+  // "cls" Set lauks atšķiras no produkta lauka -> map
+  S.cls = new Set(); S.brand = new Set(); S.from = new Set();
+
+  const maxP = Math.ceil(Math.max(...all.filter(p => !p.b2b).map(price)) / 10) * 10;
+  const pr = $("#fPrice"); pr.max = maxP; pr.value = maxP; S.max = maxP;
+  const pv = () => $("#fPriceVal").textContent = fmt(+pr.value);
+  pr.oninput = () => { S.max = +pr.value; pv(); render(); }; pv();
+  $("#q").value = S.q; $("#q").oninput = e => { S.q = e.target.value; render(); };
+  $("#sort").onchange = e => { S.sort = e.target.value; render(); };
+  $("#reset").onclick = () => { $$(".filters input[type=checkbox]").forEach(i => i.checked = false); S.cls.clear(); S.brand.clear(); S.from.clear(); pr.value = maxP; S.max = maxP; pv(); S.q = ""; $("#q").value = ""; render(); };
+
+  function render() {
+    $$("#catChips .chip").forEach(b => b.classList.toggle("on", b.dataset.c === S.cat));
+    const c = CATEGORIES.find(x => x.id === S.cat);
+    $("#title").textContent = c ? L(c) : (lang === "lv" ? "Visi droni" : "All drones");
+    $("#crumb").textContent = c ? L(c) : (lang === "lv" ? "Veikals" : "Shop");
+    if (c && c.b2b) $("#subtitle").innerHTML = lang === "lv" ? 'Cenas bez PVN, orientējošas. <a class="grad-txt" href="b2b.html">Pieprasi piedāvājumu →</a>' : 'Indicative prices excl. VAT. <a class="grad-txt" href="b2b.html">Request a quote →</a>';
+    const q = S.q.trim().toLowerCase();
+    let list = all.filter(p =>
+      (S.cat === "all" ? true : p.cat === S.cat) &&
+      (p.b2b || price(p) <= S.max) &&
+      (!S.cls.size || S.cls.has(p.cls || "—")) &&
+      (!S.brand.size || S.brand.has(p.brand)) &&
+      (!S.from.size || S.from.has(p.from)) &&
+      (!q || [p.name, p.brand, p.cam, L(p), p.tags.join(" ")].join(" ").toLowerCase().includes(q))
+    );
+    const sorts = {
+      pop: (a, b) => (b.badges.includes("hit") - a.badges.includes("hit")) || b.reviews - a.reviews,
+      asc: (a, b) => price(a) - price(b), desc: (a, b) => price(b) - price(a),
+      rating: (a, b) => b.rating - a.rating, time: (a, b) => (b.time || 0) - (a.time || 0)
+    };
+    list.sort(sorts[S.sort]);
+    $("#count").textContent = list.length + (lang === "lv" ? " preces" : " items");
+    $("#grid").innerHTML = list.map(card).join("");
+    $("#none").style.display = list.length ? "none" : "block";
+    bindAdd($("#grid")); reveal($("#grid"));
+  }
+  render();
+});
+</script>
+</body>
+</html>

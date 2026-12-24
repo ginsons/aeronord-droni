@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drons | AERONORD</title>
+<link rel="icon" href="assets/img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="product">
+<div class="container" id="pdp"></div>
+<div class="container"><section class="sec" style="padding-top:20px">
+  <div class="sec-head"><h2 data-en="You may also like">Tev varētu patikt arī</h2></div>
+  <div class="grid" id="related"></div>
+</section></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, card, bindAdd, reveal, L, visible, price, fmt, flag, catOf, imgOf, byId, stars, badgeHtml, Cart, lang } = AN;
+  const p = byId(new URLSearchParams(location.search).get("id"));
+  if (!p) { $("#pdp").innerHTML = `<div class="empty"><h2>404</h2><p><a href="shop.html">← ${lang === "lv" ? "Uz veikalu" : "Back to shop"}</a></p></div>`; return; }
+  const c = catOf(p.cat), pr = price(p), lv = lang === "lv";
+  document.title = p.name + " | " + CONFIG.brand;
+
+  const rows = [
+    [lv ? "Zīmols" : "Brand", p.brand],
+    p.cam && [lv ? "Kamera" : "Camera", p.cam],
+    p.weight && [lv ? "Svars" : "Weight", p.weight >= 1000 ? (p.weight / 1000).toFixed(2) + " kg" : p.weight + " g"],
+    p.time && [lv ? "Lidojuma laiks" : "Flight time", p.time + " min"],
+    p.range && [lv ? "Signāla attālums" : "Range", p.range + " km"],
+    [lv ? "ES klase" : "EU class", p.cls || (lv ? "Nav marķējuma" : "Not labelled")],
+    [lv ? "Noliktava" : "Warehouse", flag(p.from)],
+    [lv ? "Piegāde" : "Delivery", p.days + (lv ? " darba dienas" : " business days")]
+  ].filter(Boolean);
+
+  const law = p.cls === "C0" || (p.weight && p.weight < 250)
+    ? (lv ? "Zem 250 g: A1/A3 tests nav obligāts, bet ar kameru jāreģistrējas kā operatoram e.caa.gov.lv (5 €/gadā)." : "Under 250 g: no A1/A3 test required, but camera drones need operator registration at e.caa.gov.lv (€5/yr).")
+    : ["starter", "pro", "fpv"].includes(p.cat) && p.weight >= 250
+      ? (lv ? "≥250 g: jāreģistrējas kā operatoram, jānokārto bezmaksas A1/A3 tests un jābūt civiltiesiskās atbildības apdrošināšanai." : "≥250 g: operator registration, free A1/A3 test and liability insurance required.")
+      : "";
+
+  const old = p.msrp && p.msrp - pr >= 5 && !p.b2b;
+  const buy = p.b2b
+    ? `<div class="price">${p.quoteOnly ? (lv ? "Pēc pieprasījuma" : "On request") : `<small>${lv ? "orientējoši no" : "indicative from"}</small>${fmt(Math.round(pr / (1 + CONFIG.vatRate)))} <small>${lv ? "bez PVN" : "excl. VAT"}</small>`}</div>
+       <a class="btn btn-pri btn-block" href="b2b.html?p=${p.id}">${lv ? "Pieprasīt piedāvājumu (24 h)" : "Request a quote (24 h)"} →</a>
+       <div class="notice info">${lv ? "Industriālās iekārtas piegādā ES izplatītājs ar oficiālu garantiju. Iespējams līzings un demo." : "Enterprise equipment is supplied by an EU distributor with official warranty. Leasing & demo available."}</div>`
+    : `<div class="price">${fmt(pr)}${old ? `<span class="old">${fmt(p.msrp)}</span>` : ""}<small>${lv ? "ar PVN" : "incl. VAT"}${old ? ` · ${lv ? "ietaupi" : "save"} ${fmt(p.msrp - pr)}` : ""}</small></div>
+       <div style="display:flex;gap:10px">
+         <div class="qty" style="margin:0"><button id="qm">−</button><span id="qv">1</span><button id="qp">+</button></div>
+         <button class="btn btn-pri" style="flex:1" id="addBtn">${lv ? "Pievienot grozam" : "Add to cart"}</button>
+       </div>
+       <div class="ship" style="color:var(--c3);font-size:14px">● ${lv ? "Noliktavā" : "In stock"}: ${flag(p.from)} → ${lv ? "piegāde" : "delivery"} ${p.days} ${lv ? "d." : "d"} · ${pr >= CONFIG.shipping.freeOver ? (lv ? "bezmaksas piegāde" : "free shipping") : (lv ? "piegāde no 3.99 €" : "shipping from €3.99")}</div>`;
+
+  $("#pdp").innerHTML = `
+    <div class="breadcrumb" style="padding-top:30px"><a href="index.html">${lv ? "Sākums" : "Home"}</a> / <a href="shop.html?cat=${c.id}">${L(c)}</a> / ${p.name}</div>
+    <div class="pdp">
+      <div class="gallery"><img src="${imgOf(p)}" alt="${p.name}"></div>
+      <div>
+        <div class="badges" style="display:flex;gap:6px">${badgeHtml(p)}</div>
+        <h1>${p.name}</h1>
+        ${p.rating ? stars(p.rating, p.reviews) : ""}
+        <p class="mut" style="margin-top:14px;font-size:17px">${L(p)}</p>
+        <div class="buybox">${buy}</div>
+        <div class="trust">
+          <div><b>🇪🇺 ${lv ? "ES noliktava" : "EU warehouse"}</b>${lv ? "bez muitas" : "no customs"}</div>
+          <div><b>↩️ 14 ${lv ? "dienas" : "days"}</b>${lv ? "atgriešana" : "returns"}</div>
+          <div><b>🛡️ ${lv ? "Garantija" : "Warranty"}</b>${lv ? "ražotāja + 2 g. ES" : "maker + 2y EU"}</div>
+        </div>
+        ${law ? `<div class="notice" style="margin-top:16px">⚖️ ${law} <a href="info.html#likumi" style="text-decoration:underline">${lv ? "Vairāk" : "More"}</a></div>` : ""}
+        <h3 style="margin-top:30px">${lv ? "Specifikācija" : "Specifications"}</h3>
+        <table class="spec-table">${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
+        ${p.cam && p.cam.includes("*") ? `<p class="dim" style="font-size:12px;margin-top:8px">* ${lv ? "Ražotāja norādītā izšķirtspēja; reālā video kvalitāte var būt zemāka." : "Manufacturer-stated resolution; actual video quality may be lower."}</p>` : ""}
+      </div>
+    </div>`;
+
+  // JSON-LD (SEO)
+  const ld = document.createElement("script"); ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.name, brand: { "@type": "Brand", name: p.brand }, description: L(p),
+    aggregateRating: p.rating ? { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviews } : undefined,
+    offers: p.b2b ? undefined : { "@type": "Offer", priceCurrency: "EUR", price: pr, availability: "https://schema.org/InStock" } });
+  document.head.appendChild(ld);
+
+  if (!p.b2b) {
+    let q = 1; const qv = $("#qv");
+    $("#qm").onclick = () => { q = Math.max(1, q - 1); qv.textContent = q; };
+    $("#qp").onclick = () => { q++; qv.textContent = q; };
+    $("#addBtn").onclick = () => Cart.add(p.id, q);
+  }
+
+  // saistītās + aksesuāri (cross-sell)
+  const all = visible();
+  let rel = all.filter(x => x.id !== p.id && x.cat === p.cat).sort((a, b) => Math.abs(price(a) - pr) - Math.abs(price(b) - pr)).slice(0, 3);
+  if (["mini", "pro", "starter"].includes(p.cat)) rel = rel.concat(all.filter(x => ["acc-nd-mini", "acc-case-mini", "acc-sd128", "svc-setup"].includes(x.id)).slice(0, 2));
+  if (p.cat === "fpv") rel = rel.concat(all.filter(x => ["acc-lipo4s", "radiomaster-pocket"].includes(x.id) && x.id !== p.id));
+  $("#related").innerHTML = rel.slice(0, 5).map(card).join("");
+  bindAdd(); reveal();
+});
+</script>
+</body>
+</html>

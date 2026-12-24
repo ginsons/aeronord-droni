@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin & Peļņas kalkulators | AERONORD</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+<div class="container" style="padding:36px 0 80px">
+
+  <!-- PIN GATE -->
+  <div id="gate" class="panel glow" style="max-width:420px;margin:60px auto;text-align:center">
+    <h2>🔒 Veikala vadība</h2>
+    <p class="mut" style="margin:10px 0 20px">Ievadi administratora PIN (noklusējuma: <code>2026</code>)</p>
+    <form id="pinForm" style="display:flex;gap:10px">
+      <input type="password" id="pinIn" class="field" style="flex:1;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;text-align:center;font-size:18px;letter-spacing:6px" placeholder="••••" autofocus>
+      <button class="btn btn-pri">Ieiet</button>
+    </form>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dash" style="display:none">
+    <div class="sec-head">
+      <div><div class="eyebrow">Vadības panelis</div><h1>Uzcenojums, peļņa & dropshipping</h1></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="expCsv">📥 Eksportēt CSV (DSers / Excel)</button>
+        <button class="btn btn-sm" id="expJs">💾 Saglabāt izmaiņas (config/products)</button>
+        <button class="btn btn-sm" id="resetAdm">↺ Atiestatīt</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpis" id="kpis"></div>
+
+    <!-- MARKUP CONTROLS -->
+    <div class="co-box">
+      <div class="row" style="align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <h3 style="margin:0">⚙️ Automātiskā uzcenojuma pakāpes (%)</h3>
+        <span class="mut" style="font-size:13px">Izmaiņas uzreiz redzamas visā veikalā (šajā pārlūkā). Lai publicētu visiem — spied "Saglabāt izmaiņas".</span>
+      </div>
+      <div class="tiers" id="tierBox"></div>
+      <div class="fields" style="margin-top:16px;grid-template-columns:repeat(3,1fr)">
+        <div class="field"><label>Min. peļņas slieksnis (%)</label><input type="number" id="minM" step="1"></div>
+        <div class="field"><label>Tirgus cenas griesti (0.98 = −2% zem MSRP)</label><input type="number" id="capF" step="0.01" min="0.8" max="1.2"></div>
+        <div class="field"><label>Kategorijas filtrs tabulai</label><select id="admCat"></select></div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="chips" id="admTabs">
+      <button class="chip on" data-t="prod">📦 Produkti & peļņa (<span id="cntP">0</span>)</button>
+      <button class="chip" data-t="ord">🛒 Pasūtījumi (<span id="cntO">0</span>)</button>
+      <button class="chip" data-t="b2b">🏢 B2B pieprasījumi (<span id="cntB">0</span>)</button>
+    </div>
+
+    <!-- PRODUCTS TABLE -->
+    <div id="tab-prod" class="co-box" style="padding:0;overflow:auto">
+      <table class="adm">
+        <thead><tr>
+          <th>Rādīt</th><th>Produkts</th><th>Noliktava</th><th>Pieg. cena €</th><th>Tirgus MSRP €</th>
+          <th>Tava cena €</th><th>Stripe maksa</th><th>Bruto peļņa €</th><th>Tīrā pēc PVN</th><th>Marža %</th><th>AliExpress EU</th>
+        </tr></thead>
+        <tbody id="prodRows"></tbody>
+      </table>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="tab-ord" class="co-box" style="display:none">
+      <div id="ordList"></div>
+    </div>
+
+    <!-- B2B LEADS -->
+    <div id="tab-b2b" class="co-box" style="display:none">
+      <div id="b2bList"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, $$, fmt, flag, toast } = AN;
+  const unlocked = () => sessionStorage.getItem("an_adm_ok") === "1";
+  const showDash = () => { $("#gate").style.display = "none"; $("#dash").style.display = "block"; init(); };
+  if (unlocked()) showDash();
+
+  $("#pinForm").onsubmit = e => {
+    e.preventDefault();
+    if ($("#pinIn").value === CONFIG.adminPin) { sessionStorage.setItem("an_adm_ok", "1"); showDash(); }
+    else toast("Nepareizs PIN");
+  };
+
+  function saveState() {
+    const costs = {}, hidden = {};
+    PRODUCTS.forEach(p => { costs[p.id] = p.cost; if (p.hidden) hidden[p.id] = true; });
+    const tiers = CONFIG.markupTiers.map(t => ({ upTo: t.upTo === Infinity ? null : t.upTo, pct: t.pct }));
+    localStorage.setItem("an_admin", JSON.stringify({ tiers, minMarginPct: CONFIG.minMarginPct, msrpCapFactor: CONFIG.msrpCapFactor, costs, hidden }));
+  }
+
+  function init() {
+    // Tabs
+    $$("#admTabs .chip").forEach(b => b.onclick = () => {
+      $$("#admTabs .chip").forEach(x => x.classList.remove("on")); b.classList.add("on");
+      ["prod", "ord", "b2b"].forEach(k => $("#tab-" + k).style.display = b.dataset.t === k ? "block" : "none");
+    });
+
+    // Category filter
+    $("#admCat").innerHTML = `<option value="all">Visas kategorijas</option>` + CATEGORIES.map(c => `<option value="${c.id}">${c.lv}</option>`).join("");
+    $("#admCat").onchange = renderTable;
+
+    // Tiers
+    const labels = ["≤ 50 €", "≤ 150 €", "≤ 400 €", "≤ 1 000 €", "≤ 3 000 €", "> 3 000 €"];
+    $("#tierBox").innerHTML = CONFIG.markupTiers.map((t, i) => `
+      <label>${labels[i] || t.upTo}<input type="number" data-ti="${i}" value="${t.pct}" min="0" max="500"></label>`).join("");
+    $$("[data-ti]").forEach(inp => inp.oninput = () => {
+      CONFIG.markupTiers[+inp.dataset.ti].pct = +inp.value || 0;
+      saveState(); renderTable();
+    });
+    $("#minM").value = CONFIG.minMarginPct;
+    $("#capF").value = CONFIG.msrpCapFactor;
+    $("#minM").oninput = e => { CONFIG.minMarginPct = +e.target.value || 0; saveState(); renderTable(); };
+    $("#capF").oninput = e => { CONFIG.msrpCapFactor = +e.target.value || 1; saveState(); renderTable(); };
+
+    renderTable();
+    renderOrders();
+    renderLeads();
+
+    $("#resetAdm").onclick = () => { localStorage.removeItem("an_admin"); location.reload(); };
+
+    $("#expCsv").onclick = () => {
+      const head = ["ID", "Nosaukums", "Zimols", "Kategorija", "Noliktava", "Avots", "Piegadataja_cena_EUR", "Tirgus_MSRP_EUR", "Tava_cena_EUR", "Pelna_bruto_EUR", "Marza_pct", "AliExpress_meklesana"];
+      const rows = PRODUCTS.map(p => {
+        const pr = profitFor(p);
+        const aliUrl = p.ali ? `https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(p.ali)}&shipFromCountry=${p.from}` : "";
+        return [p.id, `"${p.name.replace(/"/g, '""')}"`, p.brand, p.cat, p.from, p.src, p.cost, p.msrp || "", pr.price, pr.gross, pr.marginPct, aliUrl].join(",");
+      });
+      dl("aeronord-katalogs.csv", "\uFEFF" + [head.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
+      toast("CSV lejupielādēts!");
+    };
+
+    $("#expJs").onclick = () => {
+      const snippet = `// Ielīmē šo js/config.js failā (markupTiers, minMarginPct, msrpCapFactor):\n` +
+        `markupTiers: ${JSON.stringify(CONFIG.markupTiers.map(t => ({ upTo: t.upTo === Infinity ? "Infinity" : t.upTo, pct: t.pct })), null, 2).replace(/"Infinity"/g, "Infinity")},\n` +
+        `minMarginPct: ${CONFIG.minMarginPct},\nmsrpCapFactor: ${CONFIG.msrpCapFactor},\n\n` +
+        `// Mainītās piegādātāju cenas:\n` +
+        PRODUCTS.map(p => `// ${p.id}: cost=${p.cost}, hidden=${!!p.hidden}`).join("\n");
+      dl("aeronord-cenu-konfiguracija.txt", snippet, "text/plain;charset=utf-8");
+      toast("Konfigurācija lejupielādēta!");
+    };
+  }
+
+  function dl(name, content, type) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = name; a.click();
+  }
+
+  function renderTable() {
+    const cat = $("#admCat").value;
+    const list = PRODUCTS.filter(p => cat === "all" || p.cat === cat);
+    $("#cntP").textContent = PRODUCTS.length;
+
+    // KPIs
+    const active = PRODUCTS.filter(p => !p.hidden && !p.quoteOnly);
+    const b2c = active.filter(p => !p.b2b);
+    const avgMargin = b2c.reduce((a, p) => a + profitFor(p).marginPct, 0) / (b2c.length || 1);
+    const avgProfit = b2c.reduce((a, p) => a + profitFor(p).gross, 0) / (b2c.length || 1);
+    const orders = JSON.parse(localStorage.getItem("an_orders") || "[]");
+    const rev = orders.reduce((a, o) => a + (o.total || 0), 0);
+    $("#kpis").innerHTML = `
+      <div class="kpi"><b>${active.length} / ${PRODUCTS.length}</b><span>Aktīvi produkti</span></div>
+      <div class="kpi"><b class="pos">${avgMargin.toFixed(1)}%</b><span>Vidējā B2C marža</span></div>
+      <div class="kpi"><b class="pos">${fmt(avgProfit)}</b><span>Vidējā bruto peļņa / prece</span></div>
+      <div class="kpi"><b>${fmt(rev)}</b><span>Pasūtījumi šajā pārlūkā (${orders.length})</span></div>`;
+
+    $("#prodRows").innerHTML = list.map(p => {
+      const pf = profitFor(p);
+      const pr = priceFor(p);
+      const aliUrl = p.ali ? `https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(p.ali)}&shipFromCountry=${p.from}` : "";
+      const cls = pf.gross > 0 ? "pos" : "neg";
+      return `<tr>
+        <td><input type="checkbox" style="width:auto" data-vis="${p.id}" ${!p.hidden ? "checked" : ""}></td>
+        <td><b>${p.name}</b><br><span class="dim" style="font-size:12px">${p.brand} · ${p.cat}${pr.capped ? " · <span class='wrn'>MSRP griesti</span>" : ""}</span></td>
+        <td>${flag(p.from)}</td>
+        <td><input type="number" step="1" value="${p.cost}" data-cost="${p.id}" ${p.fixedPrice ? "disabled" : ""}></td>
+        <td class="mut">${p.msrp ? fmt(p.msrp) : "—"}</td>
+        <td><b>${p.quoteOnly ? "Pēc piepr." : fmt(pf.price)}</b></td>
+        <td class="dim">${p.b2b ? "0 €" : fmt(pf.fee)}</td>
+        <td class="${cls}"><b>${p.quoteOnly ? "—" : fmt(pf.gross)}</b></td>
+        <td class="mut">${p.quoteOnly ? "—" : fmt(pf.netAfterVat)}</td>
+        <td class="${pf.marginPct >= 20 ? "pos" : pf.marginPct >= 10 ? "wrn" : "neg"}">${p.quoteOnly ? "—" : pf.marginPct + "%"}</td>
+        <td>${aliUrl ? `<a href="${aliUrl}" target="_blank" class="btn btn-sm" style="padding:5px 10px;font-size:12px">AliExpress ↗</a>` : `<span class="dim">${p.src.toUpperCase()}</span>`}</td>
+      </tr>`;
+    }).join("");
+
+    $$("[data-cost]").forEach(inp => inp.onchange = () => {
+      const p = PRODUCTS.find(x => x.id === inp.dataset.cost);
+      if (p) { p.cost = Math.max(0, +inp.value || 0); saveState(); renderTable(); }
+    });
+    $$("[data-vis]").forEach(chk => chk.onchange = () => {
+      const p = PRODUCTS.find(x => x.id === chk.dataset.vis);
+      if (p) { p.hidden = !chk.checked; saveState(); renderTable(); }
+    });
+  }
+
+  function renderOrders() {
+    const orders = JSON.parse(localStorage.getItem("an_orders") || "[]").reverse();
+    $("#cntO").textContent = orders.length;
+    if (!orders.length) { $("#ordList").innerHTML = `<p class="mut">Vēl nav neviena pasūtījuma šajā pārlūkā. Īstie pasūtījumi pienāk arī uz tavu e-pastu (Web3Forms) un Stripe panelī.</p>`; return; }
+    $("#ordList").innerHTML = orders.map(o => `
+      <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+        <div class="row"><b>${o.id}</b><span>${new Date(o.date).toLocaleString("lv-LV")} · <b>${fmt(o.total)}</b> (${o.pay})</span></div>
+        <div class="mut" style="font-size:13px;margin:4px 0">${o.customer.name} · ${o.customer.phone} · ${o.customer.email} · ${o.customer.address}, ${o.customer.city}</div>
+        <div style="font-size:13px">${o.lines.map(l => `${l.q}× ${l.name} (${fmt(l.unit)})`).join(", ")}</div>
+      </div>`).join("");
+  }
+
+  function renderLeads() {
+    const leads = JSON.parse(localStorage.getItem("an_leads") || "[]").reverse();
+    $("#cntB").textContent = leads.length;
+    if (!leads.length) { $("#b2bList").innerHTML = `<p class="mut">Vēl nav B2B pieprasījumu šajā pārlūkā.</p>`; return; }
+    $("#b2bList").innerHTML = leads.map(l => `
+      <div style="padding:14px 0;border-bottom:1px solid var(--line)">
+        <div class="row"><b>${l.id} — ${l.model}</b><span class="mut">${new Date(l.date).toLocaleString("lv-LV")}</span></div>
+        <div class="mut" style="font-size:13px">${l.company} (${l.regNo || "—"}) · ${l.name} · ${l.phone} · ${l.email}</div>
+        <div style="font-size:13px;margin-top:4px">${l.msg || ""}</div>
+      </div>`).join("");
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#0f2a2a"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+    <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#34d399" stop-opacity=".4"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".06"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#grid)"/>
+  <ellipse cx="400" cy="280" rx="320" ry="220" fill="url(#gl)"/>
+  <g transform="translate(400 250)">
+    <g stroke="#2b3345" stroke-width="18" stroke-linecap="round">
+      <path d="M-50 -20 L-170 -90"/><path d="M50 -20 L170 -90"/><path d="M-50 20 L-170 90"/><path d="M50 20 L170 90"/>
+    </g>
+    <g fill="none" stroke="#34d399" stroke-width="6" stroke-opacity=".8">
+      <circle cx="-170" cy="-90" r="62"/><circle cx="170" cy="-90" r="62"/><circle cx="-170" cy="90" r="62"/><circle cx="170" cy="90" r="62"/>
+    </g>
+    <g fill="#34d399" fill-opacity=".14"><circle cx="-170" cy="-90" r="58"/><circle cx="170" cy="-90" r="58"/><circle cx="-170" cy="90" r="58"/><circle cx="170" cy="90" r="58"/></g>
+    <g fill="#1a2030"><circle cx="-170" cy="-90" r="13"/><circle cx="170" cy="-90" r="13"/><circle cx="-170" cy="90" r="13"/><circle cx="170" cy="90" r="13"/></g>
+    <rect x="-70" y="-48" width="140" height="96" rx="28" fill="#1e2533" stroke="#34d399" stroke-opacity=".4" stroke-width="2"/>
+    <circle cx="-24" cy="0" r="14" fill="#05070d" stroke="#22d3ee" stroke-width="3"/>
+    <circle cx="24" cy="0" r="14" fill="#05070d" stroke="#22d3ee" stroke-width="3"/>
+  </g>
+  <!-- controller -->
+  <g transform="translate(400 470)">
+    <path d="M-130 -30 Q-150 50 -95 60 Q-60 62 -40 30 H40 Q60 62 95 60 Q150 50 130 -30 Q120 -55 80 -50 H-80 Q-120 -55 -130 -30Z" fill="#1a2030" stroke="#3b4456" stroke-width="3"/>
+    <circle cx="-80" cy="0" r="18" fill="#0b0f18" stroke="#34d399" stroke-width="3"/>
+    <circle cx="80" cy="0" r="18" fill="#0b0f18" stroke="#34d399" stroke-width="3"/>
+    <rect x="-22" y="-30" width="44" height="18" rx="5" fill="#22d3ee" fill-opacity=".5"/>
+  </g>
+  <text x="40" y="570" fill="#94a3b8" fill-opacity=".5" font-family="Arial" font-size="18" letter-spacing="4">START · GPS · KIDS</text>
+</svg>

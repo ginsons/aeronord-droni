@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasūtījuma noformēšana | AERONORD</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+<div class="container">
+  <div class="page-head"><h1 data-en="Checkout">Noformēšana</h1><p class="mut" data-en="Secure checkout · Delivery from EU warehouses in 3–9 days">Droša apmaksa · Piegāde no ES noliktavām 3–9 dienās</p></div>
+  <form class="co" id="coForm" novalidate>
+    <div>
+      <div class="co-box"><h3><i>1</i><span data-en="Contact details">Kontaktinformācija</span></h3>
+        <div class="fields">
+          <div class="field"><label data-en="First and last name *">Vārds, uzvārds *</label><input name="name" required autocomplete="name"></div>
+          <div class="field"><label data-en="Phone *">Tālrunis *</label><input name="phone" required type="tel" placeholder="+371" autocomplete="tel"></div>
+          <div class="field full"><label data-en="Email *">E-pasts *</label><input name="email" required type="email" autocomplete="email"></div>
+          <div class="field full"><label class="chk" style="padding:0"><input type="checkbox" id="isCompany"> <span data-en="Buying as a company (VAT invoice)">Pērku kā uzņēmums (PVN rēķins)</span></label></div>
+          <div class="field company" style="display:none"><label data-en="Company name">Uzņēmuma nosaukums</label><input name="company"></div>
+          <div class="field company" style="display:none"><label data-en="Reg. no. / VAT no.">Reģ. nr. / PVN nr.</label><input name="companyReg"></div>
+        </div>
+      </div>
+      <div class="co-box"><h3><i>2</i><span data-en="Delivery">Piegāde</span></h3>
+        <div id="shipOpts"></div>
+        <div class="fields" style="margin-top:6px">
+          <div class="field full"><label id="addrLabel" data-en="Parcel locker / address *">Pakomāts / adrese *</label><input name="address" required placeholder="Piem.: Omniva Rīga, Origo"></div>
+          <div class="field"><label data-en="City *">Pilsēta *</label><input name="city" required autocomplete="address-level2"></div>
+          <div class="field"><label data-en="Postal code">Pasta indekss</label><input name="zip" placeholder="LV-1050" autocomplete="postal-code"></div>
+          <div class="field full"><label data-en="Comment">Komentārs</label><textarea name="note" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="co-box"><h3><i>3</i><span data-en="Payment">Apmaksa</span></h3>
+        <label class="opt" id="optCard"><input type="radio" name="pay" value="card" checked><div><b data-en="Card / Apple Pay / Google Pay">Karte / Apple Pay / Google Pay</b><div class="mut" style="font-size:13px" data-en="Secure payment via Stripe">Droša apmaksa caur Stripe</div></div><span class="r">💳</span></label>
+        <label class="opt" id="optBank"><input type="radio" name="pay" value="bank"><div><b data-en="Bank transfer (invoice)">Bankas pārskaitījums (rēķins)</b><div class="mut" style="font-size:13px" data-en="Order is dispatched after payment is received">Prece tiek nosūtīta pēc maksājuma saņemšanas</div></div><span class="r">🏦</span></label>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" name="terms" required> <span data-en="I agree to the &lt;a href='info.html#noteikumi' target='_blank' style='text-decoration:underline'&gt;terms&lt;/a&gt; and &lt;a href='info.html#privatums' target='_blank' style='text-decoration:underline'&gt;privacy policy&lt;/a&gt; *">Piekrītu <a href="info.html#noteikumi" target="_blank" style="text-decoration:underline">noteikumiem</a> un <a href="info.html#privatums" target="_blank" style="text-decoration:underline">privātuma politikai</a> *</span></label>
+      </div>
+    </div>
+    <aside class="summary">
+      <div class="co-box"><h3 data-en="Your order">Tavs pasūtījums</h3>
+        <div id="sumLines"></div>
+        <div style="display:flex;gap:8px;margin:14px 0"><input id="code" class="field" style="flex:1;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:11px 14px" placeholder="Atlaides kods" data-en-ph="Discount code"><button type="button" class="btn btn-sm" id="applyCode" data-en="Apply">Lietot</button></div>
+        <div id="sumTotals"></div>
+        <button class="btn btn-pri btn-block" id="payBtn" style="margin-top:16px"></button>
+        <div class="notice" id="err" style="display:none;margin-top:12px"></div>
+        <p class="dim" style="font-size:12px;margin-top:12px;text-align:center">🔒 <span data-en="SSL encrypted · We never store card data">SSL šifrēts · Kartes datus mēs neglabājam</span></p>
+      </div>
+    </aside>
+  </form>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, $$, fmt, imgOf, byId, Cart, lang } = AN;
+  const lv = lang === "lv";
+  const form = $("#coForm");
+  if (!Cart.count()) { form.innerHTML = `<div class="empty" style="grid-column:1/-1"><div style="font-size:46px">🛸</div><p>${lv ? "Grozs ir tukšs" : "Your cart is empty"}</p><a class="btn btn-pri" style="margin-top:16px" href="shop.html">${lv ? "Uz veikalu" : "Go to shop"}</a></div>`; return; }
+
+  if (!CONFIG.payments.stripeEnabled) { $("#optCard").remove(); form.pay.value = "bank"; }
+  if (!CONFIG.payments.bankTransferEnabled) $("#optBank").remove();
+  $("#isCompany").onchange = e => $$(".company").forEach(f => f.style.display = e.target.checked ? "grid" : "none");
+
+  let code = localStorage.getItem("an_code") || "";
+  $("#code").value = code;
+  $("#shipOpts").innerHTML = CONFIG.shipping.methods.map((m, i) => `
+    <label class="opt"><input type="radio" name="ship" value="${m.id}" ${i === 0 ? "checked" : ""}><div><b>${m[lang] || m.lv}</b><div class="mut" style="font-size:13px">${m.days} ${lv ? "darba dienas" : "business days"}</div></div><span class="r" data-sp="${m.id}"></span></label>`).join("");
+
+  const calc = () => calcOrder(Cart.items, form.ship.value, code, PRODUCTS);
+  function render() {
+    const o = calc();
+    $("#sumLines").innerHTML = o.lines.map(l => `<div class="ci" style="grid-template-columns:52px 1fr auto"><img src="${imgOf(byId(l.id))}" style="width:52px;height:52px"><div><h4>${l.name}</h4><span class="mut" style="font-size:13px">${l.q} × ${fmt(l.unit)}</span></div><b>${fmt(l.unit * l.q)}</b></div>`).join("");
+    CONFIG.shipping.methods.forEach(m => { const el = $(`[data-sp="${m.id}"]`); el.textContent = (o.subtotal - o.discount) >= CONFIG.shipping.freeOver ? (lv ? "Bezmaksas" : "Free") : fmt(m.price); });
+    const vat = o.total - o.total / (1 + CONFIG.vatRate);
+    $("#sumTotals").innerHTML = `
+      <div class="row mut"><span>${lv ? "Starpsumma" : "Subtotal"}</span><span>${fmt(o.subtotal)}</span></div>
+      ${o.discount ? `<div class="row" style="color:var(--c3)"><span>${lv ? "Atlaide" : "Discount"} (${o.discountCode})</span><span>−${fmt(o.discount)}</span></div>` : ""}
+      <div class="row mut"><span>${lv ? "Piegāde" : "Shipping"}</span><span>${o.shipping ? fmt(o.shipping) : (lv ? "Bezmaksas" : "Free")}</span></div>
+      <div class="row" style="margin-top:10px;padding-top:12px;border-top:1px solid var(--line)"><span class="total">${lv ? "Kopā" : "Total"}</span><span class="total">${fmt(o.total)}</span></div>
+      <div class="row dim" style="font-size:12px"><span>${lv ? "t.sk. PVN 21%" : "incl. VAT 21%"}</span><span>${fmt(vat)}</span></div>`;
+    $("#payBtn").textContent = (form.pay.value === "card" ? (lv ? "Apmaksāt " : "Pay ") : (lv ? "Pasūtīt — " : "Order — ")) + fmt(o.total);
+  }
+  form.addEventListener("change", render);
+  $("#applyCode").onclick = () => {
+    const c = $("#code").value.trim().toUpperCase();
+    if (c && !CONFIG.discountCodes[c]) { AN.toast(lv ? "Nederīgs kods" : "Invalid code"); return; }
+    code = c; localStorage.setItem("an_code", c); render(); if (c) AN.toast("✓ " + (CONFIG.discountCodes[c][lang] || c));
+  };
+  render();
+
+  const err = m => { const e = $("#err"); e.innerHTML = m; e.style.display = "block"; };
+  const orderId = () => "AN-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+  async function notify(order) {
+    if (!CONFIG.payments.web3formsKey) return;
+    const c = order.customer;
+    const text = [
+      `PASŪTĪJUMS ${order.id} (${order.pay === "card" ? "KARTE — gaida Stripe apstiprinājumu" : "PĀRSKAITĪJUMS — gaida maksājumu"})`, "",
+      ...order.lines.map(l => `${l.q} × ${l.name} @ ${l.unit} € (pieg. cena ${l.cost} €)`), "",
+      `Starpsumma: ${order.subtotal} €  Atlaide: ${order.discount} €  Piegāde: ${order.shipping} € (${order.shipMethod.lv})`,
+      `KOPĀ: ${order.total} €`, "",
+      `${c.name} · ${c.phone} · ${c.email}`, `${c.address}, ${c.city} ${c.zip}`, c.company ? `Uzņēmums: ${c.company} ${c.companyReg}` : "", c.note ? `Komentārs: ${c.note}` : ""
+    ].join("\n");
+    try {
+      await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: CONFIG.payments.web3formsKey, subject: `🛸 Jauns pasūtījums ${order.id} — ${order.total} €`, from_name: CONFIG.brand, email: c.email, message: text }) });
+    } catch (e) {}
+  }
+
+  form.onsubmit = async e => {
+    e.preventDefault(); $("#err").style.display = "none";
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const fd = Object.fromEntries(new FormData(form));
+    const o = calc();
+    const order = { id: orderId(), date: new Date().toISOString(), pay: fd.pay, ...o,
+      customer: { name: fd.name, email: fd.email, phone: fd.phone, address: fd.address, city: fd.city, zip: fd.zip, note: fd.note, company: fd.company || "", companyReg: fd.companyReg || "" } };
+    const btn = $("#payBtn"); btn.disabled = true; btn.textContent = lv ? "Apstrādā…" : "Processing…";
+    const orders = JSON.parse(localStorage.getItem("an_orders") || "[]"); orders.push(order); localStorage.setItem("an_orders", JSON.stringify(orders));
+    await notify(order);
+
+    if (fd.pay === "bank") { Cart.clear(); localStorage.removeItem("an_code"); location.href = `success.html?order=${order.id}&m=bank&t=${order.total}`; return; }
+
+    try {
+      const r = await fetch(CONFIG.payments.stripeEndpoint, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId: order.id, items: Cart.items, ship: fd.ship, code, customer: order.customer, lang }) });
+      const j = await r.json();
+      if (!r.ok || !j.url) throw new Error(j.error || "Stripe");
+      location.href = j.url;
+    } catch (ex) {
+      btn.disabled = false; render();
+      err(lv ? `Karšu maksājumi pagaidām nav pieejami (${ex.message}). Lūdzu izvēlies <b>bankas pārskaitījumu</b> — pasūtījums tiks apstrādāts tāpat.` : `Card payments are temporarily unavailable (${ex.message}). Please choose <b>bank transfer</b>.`);
+    }
+  };
+});
+</script>
+</body>
+</html>
