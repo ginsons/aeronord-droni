@@ -10,15 +10,15 @@
    ========================================================= */
 (function (root) {
   const CATEGORIES = [
-    { id: "starter",     lv: "Iesācējiem & bērniem", en: "Beginner & kids",   icon: "starter",  img: "assets/img/cat-starter.svg" },
-    { id: "mini",        lv: "Mini kameru droni <250g", en: "Mini camera <250g", icon: "mini", img: "assets/img/cat-mini.svg" },
-    { id: "pro",         lv: "Pro foto & video",     en: "Pro photo & video", icon: "pro",      img: "assets/img/cat-pro.svg" },
-    { id: "fpv",         lv: "FPV & sacīkšu",        en: "FPV & racing",      icon: "fpv",      img: "assets/img/cat-fpv.svg" },
-    { id: "enterprise",  lv: "Industriālie",         en: "Enterprise",        icon: "enterprise", img: "assets/img/cat-enterprise.svg", b2b: true },
-    { id: "agro",        lv: "Lauksaimniecības",     en: "Agriculture",       icon: "agro",     img: "assets/img/cat-agro.svg", b2b: true },
-    { id: "cargo",       lv: "Kravu droni (50–200 kg)", en: "Cargo drones (50–200 kg)", icon: "cargo", img: "assets/img/cat-cargo.svg", b2b: true },
-    { id: "accessories", lv: "Aksesuāri",            en: "Accessories",       icon: "accessories", img: "assets/img/cat-accessories.svg" },
-    { id: "services",    lv: "Pakalpojumi",          en: "Services",          icon: "services", img: "assets/img/cat-services.svg" }
+    { id: "starter",     lv: "Iesācējiem & bērniem",   en: "Beginner & kids",         de: "Anfänger & Kinder",      lt: "Pradedantiesiems",       ee: "Algajatele & lastele",   ru: "Новичкам и детям",        icon: "starter",     img: "assets/img/cat-starter.svg" },
+    { id: "mini",        lv: "Mini kameru droni <250g", en: "Mini camera <250g",      de: "Mini-Kameradrohnen <250g", lt: "Mini kameros <250g",   ee: "Mini kaameradroonid <250g", ru: "Мини-дроны <250г",     icon: "mini",        img: "assets/img/cat-mini.svg" },
+    { id: "pro",         lv: "Pro foto & video",        en: "Pro photo & video",      de: "Pro Foto & Video",       lt: "Pro foto ir video",      ee: "Pro foto & video",       ru: "Про фото и видео",        icon: "pro",         img: "assets/img/cat-pro.svg" },
+    { id: "fpv",         lv: "FPV & sacīkšu",           en: "FPV & racing",           de: "FPV & Racing",           lt: "FPV ir lenktyniniai",    ee: "FPV & võistlus",         ru: "FPV и гоночные",          icon: "fpv",         img: "assets/img/cat-fpv.svg" },
+    { id: "enterprise",  lv: "Industriālie",            en: "Enterprise",             de: "Industrie",              lt: "Pramoniniai",            ee: "Tööstuslikud",           ru: "Промышленные",            icon: "enterprise",  img: "assets/img/cat-enterprise.svg", b2b: true },
+    { id: "agro",        lv: "Lauksaimniecības",        en: "Agriculture",            de: "Agrardrohnen",           lt: "Žemės ūkio",             ee: "Põllumajandus",          ru: "Агродроны",               icon: "agro",        img: "assets/img/cat-agro.svg", b2b: true },
+    { id: "cargo",       lv: "Kravu droni (50–200 kg)", en: "Cargo drones (50–200 kg)", de: "Lastdrohnen (50–200 kg)", lt: "Krovininiai (50–200 kg)", ee: "Kaubadroonid (50–200 kg)", ru: "Грузовые (50–200 кг)", icon: "cargo",       img: "assets/img/cat-cargo.svg", b2b: true },
+    { id: "accessories", lv: "Aksesuāri",               en: "Accessories",            de: "Zubehör",                lt: "Priedai",                ee: "Tarvikud",               ru: "Аксессуары",              icon: "accessories", img: "assets/img/cat-accessories.svg" },
+    { id: "services",    lv: "Pakalpojumi",             en: "Services",               de: "Services",               lt: "Paslaugos",              ee: "Teenused",               ru: "Услуги",                  icon: "services",    img: "assets/img/cat-services.svg" }
   ];
 
   const P = [
