@@ -213,7 +213,7 @@
           <a href="product.html?id=${p.id}"><h3>${p.name}</h3></a>
           ${p.rating ? stars(p.rating, p.reviews) : ""}
           <div class="specs">${specs.map(s => `<span>${s}</span>`).join("")}</div>
-          <div class="ship">● ${t("shipFrom")} ${flag(p.from)} · ${p.days} ${t("days")}</div>
+          <div class="ship">● ${LANG === "lv" ? "Piegāde" : "Delivery"}: ${p.days} ${t("days")}</div>
           <div class="foot">${priceHtml}
             <button class="add-btn" data-add="${p.id}" aria-label="${p.quoteOnly ? t("requestQuote") : t("addToCart")}">${p.quoteOnly ? "→" : I.plus}</button></div>
         </div>

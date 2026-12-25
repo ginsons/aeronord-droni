@@ -21,7 +21,6 @@
       <div><h5 data-en="Max price">Maks. cena</h5><input type="range" id="fPrice" min="0" max="3000" step="10"><div class="row mut" style="font-size:13px"><span>0 €</span><span id="fPriceVal"></span></div></div>
       <div><h5 data-en="EU class">ES klase</h5><div id="fCls"></div></div>
       <div><h5 data-en="Brand">Zīmols</h5><div id="fBrand"></div></div>
-      <div><h5 data-en="Warehouse">Noliktava</h5><div id="fFrom"></div></div>
       <button class="btn btn-sm" id="reset" data-en="Reset filters">Notīrīt filtrus</button>
     </aside>
     <div>
@@ -64,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const uniq = k => [...new Set(all.map(p => p[k] || "—"))].sort();
   checks("#fCls", "cls", uniq("cls"), v => v === "—" ? (lang === "lv" ? "Bez klases" : "No class") : v);
   checks("#fBrand", "brand", uniq("brand"));
-  checks("#fFrom", "from", uniq("from"), flag);
   // "cls" Set lauks atšķiras no produkta lauka -> map
   S.cls = new Set(); S.brand = new Set(); S.from = new Set();
 
