@@ -26,11 +26,20 @@
   </section>
 
   <!-- AGRO -->
-  <section id="agro" style="padding:10px 0 60px">
+  <section id="agro" style="padding:10px 0 50px">
     <div class="sec-head">
       <div><div class="eyebrow" data-en="Precision agriculture">Precīzā lauksaimniecība</div><h2 data-en="Spraying & spreading">Lauksaimniecības droni</h2></div>
     </div>
     <div class="grid" id="agroGrid"></div>
+  </section>
+
+  <!-- CARGO -->
+  <section id="cargo" style="padding:10px 0 60px">
+    <div class="sec-head">
+      <div><div class="eyebrow" data-en="Heavy-lift logistics · 50–200 kg">Smagā loģistika · 50–200 kg</div><h2 data-en="Cargo drones">Kravu droni (50–200 kg)</h2></div>
+      <a href="#quote" class="btn btn-sm" data-en="Ask a question / quote">Jautāt / pasūtīt</a>
+    </div>
+    <div class="grid" id="cargoGrid"></div>
   </section>
 
   <!-- QUOTE FORM -->
@@ -76,21 +85,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const all = visible();
   const ent = all.filter(p => p.cat === "enterprise");
   const agro = all.filter(p => p.cat === "agro");
+  const cargo = all.filter(p => p.cat === "cargo");
 
   $("#entGrid").innerHTML = ent.map(card).join("");
   $("#agroGrid").innerHTML = agro.map(card).join("");
+  $("#cargoGrid").innerHTML = cargo.map(card).join("");
   reveal();
 
-  // Select options
-  const b2bList = [...ent, ...agro, ...all.filter(p => p.quoteOnly)];
+  // Select options — iekļaujam visus produktus, lai var uzdot jautājumu par jebkuru dronu
+  const b2bList = [...cargo, ...ent, ...agro, ...all.filter(p => !p.b2b)];
   const sel = $("#modelSel");
-  sel.innerHTML = `<option value="Konsultācija">${lv ? "Vajadzīga konsultācija modeļa izvēlē" : "Need advice choosing a model"}</option>` +
+  sel.innerHTML = `<option value="Konsultācija">${lv ? "Vispārīgs jautājums / konsultācija" : "General question / advice"}</option>` +
     b2bList.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
   const pre = new URLSearchParams(location.search).get("p");
   if (pre) {
-    const found = b2bList.find(p => p.id === pre);
+    const found = all.find(p => p.id === pre);
     if (found) { sel.value = found.name; setTimeout(() => $("#quote").scrollIntoView({ behavior: "smooth" }), 200); }
   }
+  AN.bindAdd();
 
   $("#b2bForm").onsubmit = async e => {
     e.preventDefault();

@@ -136,7 +136,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const head = ["ID", "Nosaukums", "Zimols", "Kategorija", "Noliktava", "Avots", "Piegadataja_cena_EUR", "Tirgus_MSRP_EUR", "Tava_cena_EUR", "Pelna_bruto_EUR", "Marza_pct", "AliExpress_meklesana"];
       const rows = PRODUCTS.map(p => {
         const pr = profitFor(p);
-        const aliUrl = p.ali ? `https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(p.ali)}&shipFromCountry=${p.from}` : "";
+        const aliUrl = p.ali
+        ? (p.cat === "cargo"
+            ? `https://www.alibaba.com/trade/search?SearchText=${encodeURIComponent(p.ali)}`
+            : `https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(p.ali)}&shipFromCountry=${p.from}`)
+        : "";
+      const supLabel = p.cat === "cargo" ? "Alibaba ↗" : "AliExpress ↗";
         return [p.id, `"${p.name.replace(/"/g, '""')}"`, p.brand, p.cat, p.from, p.src, p.cost, p.msrp || "", pr.price, pr.gross, pr.marginPct, aliUrl].join(",");
       });
       dl("aeronord-katalogs.csv", "\uFEFF" + [head.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
@@ -181,7 +186,12 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#prodRows").innerHTML = list.map(p => {
       const pf = profitFor(p);
       const pr = priceFor(p);
-      const aliUrl = p.ali ? `https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(p.ali)}&shipFromCountry=${p.from}` : "";
+      const aliUrl = p.ali
+        ? (p.cat === "cargo"
+            ? `https://www.alibaba.com/trade/search?SearchText=${encodeURIComponent(p.ali)}`
+            : `https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(p.ali)}&shipFromCountry=${p.from}`)
+        : "";
+      const supLabel = p.cat === "cargo" ? "Alibaba ↗" : "AliExpress ↗";
       const cls = pf.gross > 0 ? "pos" : "neg";
       return `<tr>
         <td><input type="checkbox" style="width:auto" data-vis="${p.id}" ${!p.hidden ? "checked" : ""}></td>
@@ -194,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <td class="${cls}"><b>${p.quoteOnly ? "—" : fmt(pf.gross)}</b></td>
         <td class="mut">${p.quoteOnly ? "—" : fmt(pf.netAfterVat)}</td>
         <td class="${pf.marginPct >= 20 ? "pos" : pf.marginPct >= 10 ? "wrn" : "neg"}">${p.quoteOnly ? "—" : pf.marginPct + "%"}</td>
-        <td>${aliUrl ? `<a href="${aliUrl}" target="_blank" class="btn btn-sm" style="padding:5px 10px;font-size:12px">AliExpress ↗</a>` : `<span class="dim">${p.src.toUpperCase()}</span>`}</td>
+        <td>${aliUrl ? `<a href="${aliUrl}" target="_blank" class="btn btn-sm" style="padding:5px 10px;font-size:12px">${supLabel}</a>` : `<span class="dim">${p.src.toUpperCase()}</span>`}</td>
       </tr>`;
     }).join("");
 

@@ -119,7 +119,7 @@
     for (const it of items || []) {
       const p = products.find(x => x.id === it.id);
       const q = Math.max(1, Math.min(20, parseInt(it.q, 10) || 1));
-      if (!p || p.b2b || p.hidden) continue;          // industriālos nevar pirkt grozā
+      if (!p || p.quoteOnly || p.hidden) continue;     // tikai "pēc pieprasījuma" konsultācijas nav grozā
       lines.push({ id: p.id, name: p.name, q, unit: priceFor(p, cfg).price, cost: p.cost });
     }
     const subtotal = +lines.reduce((a, l) => a + l.unit * l.q, 0).toFixed(2);

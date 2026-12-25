@@ -170,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#statCount").textContent = all.length + "+";
 
   // Bento
-  const layoutCls = { mini: "b-lg", pro: "b-w", fpv: "", starter: "", enterprise: "b-w", agro: "", accessories: "" };
+  const layoutCls = { mini: "b-lg", pro: "b-w", fpv: "", starter: "", enterprise: "b-w", agro: "", cargo: "b-w", accessories: "" };
   $("#bento").innerHTML = CATEGORIES.filter(c => c.id !== "services").map(c => {
     const items = all.filter(p => p.cat === c.id);
     const min = Math.min(...items.filter(p => !p.quoteOnly).map(price));

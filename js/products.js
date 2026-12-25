@@ -16,6 +16,7 @@
     { id: "fpv",         lv: "FPV & sacīkšu",        en: "FPV & racing",      icon: "fpv",      img: "assets/img/cat-fpv.svg" },
     { id: "enterprise",  lv: "Industriālie",         en: "Enterprise",        icon: "enterprise", img: "assets/img/cat-enterprise.svg", b2b: true },
     { id: "agro",        lv: "Lauksaimniecības",     en: "Agriculture",       icon: "agro",     img: "assets/img/cat-agro.svg", b2b: true },
+    { id: "cargo",       lv: "Kravu droni (50–200 kg)", en: "Cargo drones (50–200 kg)", icon: "cargo", img: "assets/img/cat-cargo.svg", b2b: true },
     { id: "accessories", lv: "Aksesuāri",            en: "Accessories",       icon: "accessories", img: "assets/img/cat-accessories.svg" },
     { id: "services",    lv: "Pakalpojumi",          en: "Services",          icon: "services", img: "assets/img/cat-services.svg" }
   ];
@@ -253,6 +254,28 @@
       en: "DJI alternative: 70 L / 115 L, high throughput, autonomous field mapping.",
       tags: ["smidzināšana"], ali: "xag p150" },
 
+    /* ---------------- KRAVU DRONI 50–200 KG (ALIBABA / B2B) ---------------- */
+    { id: "cargo-50kg", name: "Alibaba Heavy-Lift 50 kg kravu drons (Topxgun/OEM)", brand: "Topxgun", cat: "cargo", cost: 10500, msrp: 13900, from: "PL", days: "14–30", src: "b2b", cls: "",
+      weight: 38000, cam: "FPV + šķēršļu radars", time: 20, range: 10, badges: ["b2b", "hit"], rating: 4.7, reviews: 42,
+      lv: "50 kg celtspēja. Kalnu, būvmateriālu un ārkārtas piegādes ar vinču vai kravas kasti. Iespējams hibrīda ģenerators.",
+      en: "50 kg payload. Mountain, construction and emergency delivery with winch or cargo box. Hybrid generator option.",
+      tags: ["kravu", "50kg", "vinča"], ali: "50kg heavy lift cargo drone" },
+    { id: "cargo-100kg", name: "DJI FlyCart 100 / EW-100 kravu drons (100 kg)", brand: "DJI Enterprise", cat: "cargo", cost: 19500, msrp: 23900, from: "PL", days: "14–30", src: "b2b", cls: "",
+      weight: 65000, cam: "FPV + LiDAR + radars", time: 18, range: 16, badges: ["b2b", "new"], rating: 4.8, reviews: 28,
+      lv: "100 kg maksimālā celtspēja (85 kg ar 2 akum.). 8-asu stabilitāte, automātiska izkraušana un avārijas izpletnis.",
+      en: "100 kg max payload (85 kg dual battery). 8-axis stability, auto unloading and emergency parachute.",
+      tags: ["kravu", "100kg", "DJI"], ali: "100kg heavy lift cargo drone" },
+    { id: "cargo-150kg", name: "Industrial 8-Axis 150 kg smagais kravu drons", brand: "OEM Industrial", cat: "cargo", cost: 28500, msrp: 34900, from: "DE", days: "21–40", src: "b2b", cls: "",
+      weight: 95000, cam: "Duālais FPV + RTK + radars", time: 22, range: 15, badges: ["b2b"], rating: 4.7, reviews: 16,
+      lv: "150 kg celtspēja smagajai loģistikai, mežsaimniecībai un industriālajiem objektiem. Rezervēti lidojuma kontrolieri.",
+      en: "150 kg payload for heavy logistics, forestry and industrial sites. Redundant flight controllers.",
+      tags: ["kravu", "150kg", "RTK"], ali: "150kg heavy lift cargo drone" },
+    { id: "cargo-200kg", name: "EW-200 Super Heavy-Lift 200 kg kravu drons", brand: "EVTOL-World", cat: "cargo", cost: 38000, msrp: 46900, from: "DE", days: "21–45", src: "b2b", cls: "",
+      weight: 140000, cam: "FPV + termokamera + RTK", time: 25, range: 20, badges: ["b2b", "new"], rating: 4.8, reviews: 9,
+      lv: "200 kg celtspēja! Aizvieto mazo helikopteru īsos maršrutos. Modulāra kravas sistēma, BVLOS gatavība.",
+      en: "200 kg payload! Replaces small utility helicopters on short hauls. Modular cargo system, BVLOS ready.",
+      tags: ["kravu", "200kg", "industriāls"], ali: "200kg heavy lift cargo drone" },
+
     /* ---------------- AKSESUĀRI (augsta peļņa!) ---------------- */
     { id: "acc-nd-mini", name: "ND filtru komplekts Mini 4/5 Pro (ND8–ND256)", brand: "Sunnylife", cat: "accessories", cost: 12, msrp: 29, from: "ES", days: "3–7", src: "ali", cls: "",
       lv: "6 ND/PL filtri kinematogrāfiskam video saulainās dienās.", en: "6 ND/PL filters for cinematic video on sunny days.",
@@ -346,6 +369,10 @@
     "dji-agras-t70p": "https://www-cdn.djiits.com/dps/8e1c32d8b5129e3f519efeb442abfb45.jpg?w=2560&h=1440",
     "dji-agras-t100": "https://www.dronenerds.com/cdn/shop/files/T100-Quad_Spray-Static-3.webp?v=1770665064&width=900",
     "xag-p150": "https://static.xag.cn/img/products2025/p150max/7e91d9666979b84d6aeb0e6d027e1fbd.jpg?imageMogr2/format/webp",
+    "cargo-50kg": "https://www-cdn.djiits.com/dps/8e1c32d8b5129e3f519efeb442abfb45.jpg?w=2560&h=1440",
+    "cargo-100kg": "https://www.dronenerds.com/cdn/shop/files/T100-Quad_Spray-Static-3.webp?v=1770665064&width=900",
+    "cargo-150kg": "https://static.xag.cn/img/products2025/p150max/7e91d9666979b84d6aeb0e6d027e1fbd.jpg?imageMogr2/format/webp",
+    "cargo-200kg": "https://se-cdn.djiits.com/tpc/uploads/carousel/image/c4b7467523cdcecb5f6b9d7d82804e37@ultra.jpg?format=webp",
     "acc-nd-mini": "https://ae-pic-a1.aliexpress-media.com/kf/Sc33d1923edb6438baf4a3d1794fe4f1d1.jpg_480x480q75.jpg_.avif",
     "acc-case-mini": "https://ae-pic-a1.aliexpress-media.com/kf/S14fe358d73f244e4bed50f45ca159f8dJ.png_480x480.png_.avif",
     "acc-guard-mini": "https://ae-pic-a1.aliexpress-media.com/kf/S2b082f36345a499e8b170b692ef9f1e64.jpg_480x480q75.jpg_.avif",

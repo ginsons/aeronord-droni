@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#1a2433"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+    <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".3"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".06"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#grid)"/>
+  <ellipse cx="400" cy="270" rx="340" ry="220" fill="url(#gl)"/>
+  <g transform="translate(400 210)">
+    <g stroke="#334155" stroke-width="24" stroke-linecap="round">
+      <path d="M-80 -20 L-270 -85"/><path d="M80 -20 L270 -85"/><path d="M-80 20 L-260 65"/><path d="M80 20 L260 65"/>
+    </g>
+    <g fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee" stroke-opacity=".5">
+      <ellipse cx="-270" cy="-98" rx="110" ry="13"/><ellipse cx="270" cy="-98" rx="110" ry="13"/>
+      <ellipse cx="-260" cy="52" rx="105" ry="13"/><ellipse cx="260" cy="52" rx="105" ry="13"/>
+    </g>
+    <rect x="-110" y="-42" width="220" height="84" rx="22" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+    <rect x="-70" y="-26" width="140" height="12" rx="6" fill="#22d3ee" fill-opacity=".6"/>
+    <!-- winch cables -->
+    <g stroke="#94a3b8" stroke-width="4"><path d="M-40 42 V135"/><path d="M40 42 V135"/></g>
+    <!-- cargo box -->
+    <rect x="-85" y="135" width="170" height="120" rx="16" fill="#f59e0b" fill-opacity=".9" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-85 185 H85M0 135 V255" stroke="#78350f" stroke-opacity=".35" stroke-width="4"/>
+    <text x="0" y="205" text-anchor="middle" fill="#05070d" font-family="Arial" font-weight="bold" font-size="26">50–200 KG</text>
+  </g>
+  <text x="40" y="570" fill="#94a3b8" fill-opacity=".5" font-family="Arial" font-size="18" letter-spacing="4">CARGO · HEAVY-LIFT</text>
+</svg>

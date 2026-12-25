@@ -65,7 +65,7 @@
     save() { localStorage.setItem("an_cart", JSON.stringify(this.items)); renderCart(); },
     add(id, q = 1) {
       const p = byId(id); if (!p) return;
-      if (p.b2b) { location.href = "b2b.html?p=" + id; return; }
+      if (p.quoteOnly) { location.href = "b2b.html?p=" + id; return; }
       const it = this.items.find(i => i.id === id);
       it ? it.q += q : this.items.push({ id, q });
       this.save(); toast("✓ " + t("added")); openCart();
@@ -215,7 +215,7 @@
           <div class="specs">${specs.map(s => `<span>${s}</span>`).join("")}</div>
           <div class="ship">● ${t("shipFrom")} ${flag(p.from)} · ${p.days} ${t("days")}</div>
           <div class="foot">${priceHtml}
-            <button class="add-btn" data-add="${p.id}" aria-label="${p.b2b ? t("requestQuote") : t("addToCart")}">${p.b2b ? "→" : I.plus}</button></div>
+            <button class="add-btn" data-add="${p.id}" aria-label="${p.quoteOnly ? t("requestQuote") : t("addToCart")}">${p.quoteOnly ? "→" : I.plus}</button></div>
         </div>
       </article>`;
   }

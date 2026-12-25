@@ -43,16 +43,17 @@ document.addEventListener("DOMContentLoaded", () => {
       : "";
 
   const old = p.msrp && p.msrp - pr >= 5 && !p.b2b;
-  const buy = p.b2b
-    ? `<div class="price">${p.quoteOnly ? (lv ? "Pēc pieprasījuma" : "On request") : `<small>${lv ? "orientējoši no" : "indicative from"}</small>${fmt(Math.round(pr / (1 + CONFIG.vatRate)))} <small>${lv ? "bez PVN" : "excl. VAT"}</small>`}</div>
-       <a class="btn btn-pri btn-block" href="b2b.html?p=${p.id}">${lv ? "Pieprasīt piedāvājumu (24 h)" : "Request a quote (24 h)"} →</a>
-       <div class="notice info">${lv ? "Industriālās iekārtas piegādā ES izplatītājs ar oficiālu garantiju. Iespējams līzings un demo." : "Enterprise equipment is supplied by an EU distributor with official warranty. Leasing & demo available."}</div>`
-    : `<div class="price">${fmt(pr)}${old ? `<span class="old">${fmt(p.msrp)}</span>` : ""}<small>${lv ? "ar PVN" : "incl. VAT"}${old ? ` · ${lv ? "ietaupi" : "save"} ${fmt(p.msrp - pr)}` : ""}</small></div>
+  const buy = p.quoteOnly
+    ? `<div class="price">${lv ? "Pēc pieprasījuma" : "On request"}</div>
+       <a class="btn btn-pri btn-block" href="b2b.html?p=${p.id}">${lv ? "Pieprasīt piedāvājumu (24 h)" : "Request a quote (24 h)"} →</a>`
+    : `<div class="price">${fmt(pr)}${old ? `<span class="old">${fmt(p.msrp)}</span>` : ""}<small>${lv ? "ar PVN" : "incl. VAT"}${p.b2b ? ` · ${fmt(Math.round(pr / (1 + CONFIG.vatRate)))} ${lv ? "bez PVN" : "excl. VAT"}` : ""}${old ? ` · ${lv ? "ietaupi" : "save"} ${fmt(p.msrp - pr)}` : ""}</small></div>
        <div style="display:flex;gap:10px">
          <div class="qty" style="margin:0"><button id="qm">−</button><span id="qv">1</span><button id="qp">+</button></div>
          <button class="btn btn-pri" style="flex:1" id="addBtn">${lv ? "Pievienot grozam" : "Add to cart"}</button>
        </div>
-       <div class="ship" style="color:var(--c3);font-size:14px">● ${lv ? "Noliktavā" : "In stock"}: ${flag(p.from)} → ${lv ? "piegāde" : "delivery"} ${p.days} ${lv ? "d." : "d"} · ${pr >= CONFIG.shipping.freeOver ? (lv ? "bezmaksas piegāde" : "free shipping") : (lv ? "piegāde no 3.99 €" : "shipping from €3.99")}</div>`;
+       <a class="btn btn-block" href="b2b.html?p=${p.id}#quote">💬 ${lv ? "Uzdot jautājumu / Pieprasīt piedāvājumu" : "Ask a question / Request a quote"}</a>
+       <div class="ship" style="color:var(--c3);font-size:14px">● ${lv ? "Pieejams" : "Available"}: ${flag(p.from)} → ${lv ? "piegāde" : "delivery"} ${p.days} ${lv ? "d." : "d"} · ${pr >= CONFIG.shipping.freeOver ? (lv ? "bezmaksas piegāde" : "free shipping") : (lv ? "piegāde no 3.99 €" : "shipping from €3.99")}</div>
+       ${p.b2b ? `<div class="notice info">${lv ? "Var pasūtīt uzreiz ar PVN rēķinu (bankas pārskaitījumu) vai uzdot jautājumu par komplektāciju, līzingu un piegādi." : "Order directly with a VAT invoice (bank transfer) or ask us about configuration, leasing and delivery."}</div>` : ""}`;
 
   $("#pdp").innerHTML = `
     <div class="breadcrumb" style="padding-top:30px"><a href="index.html">${lv ? "Sākums" : "Home"}</a> / <a href="shop.html?cat=${c.id}">${L(c)}</a> / ${p.name}</div>
@@ -83,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     offers: p.b2b ? undefined : { "@type": "Offer", priceCurrency: "EUR", price: pr, availability: "https://schema.org/InStock" } });
   document.head.appendChild(ld);
 
-  if (!p.b2b) {
+  if (!p.quoteOnly) {
     let q = 1; const qv = $("#qv");
     $("#qm").onclick = () => { q = Math.max(1, q - 1); qv.textContent = q; };
     $("#qp").onclick = () => { q++; qv.textContent = q; };
