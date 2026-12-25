@@ -36,11 +36,11 @@
     paymentFee: { pct: 1.5, fixed: 0.25 },   // Stripe EU kartes — lietots tikai peļņas aprēķinā
 
     shipping: {
-      freeOver: 99,
+      freeOver: 100,
       methods: [
-        { id: "omniva", lv: "Omniva pakomāts", en: "Omniva parcel locker", price: 3.99, days: "4–8" },
-        { id: "dpd",    lv: "DPD Pickup / pakomāts", en: "DPD Pickup", price: 3.99, days: "4–8" },
-        { id: "courier",lv: "Kurjers līdz durvīm", en: "Courier to door", price: 7.99, days: "3–7" }
+        { id: "omniva", lv: "Omniva pakomāts", en: "Omniva parcel locker", price: 2.99, days: "4–8" },
+        { id: "dpd",    lv: "DPD Pickup / pakomāts", en: "DPD Pickup", price: 2.99, days: "4–8" },
+        { id: "courier",lv: "Kurjers līdz durvīm", en: "Courier to door", price: 5.99, days: "3–7" }
       ]
     },
 

@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
          <button class="btn btn-pri" style="flex:1" id="addBtn">${lv ? "Pievienot grozam" : "Add to cart"}</button>
        </div>
        <a class="btn btn-block" href="b2b.html?p=${p.id}#quote">💬 ${lv ? "Uzdot jautājumu / Pieprasīt piedāvājumu" : "Ask a question / Request a quote"}</a>
-       <div class="ship" style="color:var(--c3);font-size:14px">● ${lv ? "Piegāde" : "Delivery"}: ${p.days} ${lv ? "darba dienas" : "business days"} · ${pr >= CONFIG.shipping.freeOver ? (lv ? "bezmaksas piegāde" : "free shipping") : (lv ? "piegāde no 3.99 €" : "shipping from €3.99")}</div>
+       <div class="ship" style="color:var(--c3);font-size:14px">● ${lv ? "Piegāde" : "Delivery"}: ${p.days} ${lv ? "darba dienas" : "business days"} · ${pr >= CONFIG.shipping.freeOver ? (lv ? "bezmaksas piegāde" : "free shipping") : (lv ? "piegāde no 2,99 € (bezmaksas no 100 €)" : "shipping from €2.99 (free over €100)")}</div>
        ${p.b2b ? `<div class="notice info">${lv ? "Var pasūtīt uzreiz ar PVN rēķinu (bankas pārskaitījumu) vai uzdot jautājumu par komplektāciju, līzingu un piegādi." : "Order directly with a VAT invoice (bank transfer) or ask us about configuration, leasing and delivery."}</div>` : ""}`;
 
   $("#pdp").innerHTML = `
