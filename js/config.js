@@ -8,13 +8,13 @@
     brand: "AERONORD",
     tagline: { lv: "Droni no EU noliktavām. Piegāde 3–9 dienās.", en: "Drones from EU warehouses. Delivered in 3–9 days." },
     company: {
-      name: "SIA AERONORD",            // ← ieraksti savu uzņēmuma nosaukumu
-      regNo: "4000XXXXXXX",            // ← reģ. nr.
-      vatNo: "",                        // ← atstāj tukšu, ja neesi PVN maksātājs
+      name: "AERONORD",
+      regNo: "",
+      vatNo: "",
       address: "Rīga, Latvija",
       email: "info@clipagentstudio.eu",
       phone: "",
-      bank: { name: "Swedbank", iban: "LV00HABA0000000000000", swift: "HABALV22" }
+      bank: { name: "", iban: "", swift: "" }
     },
     currency: "EUR",
     vatRate: 0,                         // 0 = ne-PVN maksātājs (cenas veikalā bez PVN atzīmēm)

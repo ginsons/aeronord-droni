@@ -454,7 +454,7 @@
             <li><a href="info.html#noteikumi">${t("terms")}</a></li><li><a href="info.html#privatums">${t("privacy")}</a></li>
             <li><a href="mailto:${CONFIG.company.email}">${CONFIG.company.email}</a></li>${CONFIG.company.phone ? `<li><a href="tel:${CONFIG.company.phone.replace(/\s/g, "")}">${CONFIG.company.phone}</a></li>` : ""}</ul></div>
         </div>
-        <div class="copy"><span>© ${new Date().getFullYear()} ${CONFIG.company.name} · Reģ. nr. ${CONFIG.company.regNo}</span><span>${CONFIG.company.address}</span></div>
+        <div class="copy"><span>© ${new Date().getFullYear()} ${CONFIG.company.name}${CONFIG.company.regNo ? " · Reģ. nr. " + CONFIG.company.regNo : ""}</span><span>${CONFIG.company.address}</span></div>
       </div></footer>
       <div class="overlay" id="overlay"></div>
       <aside class="drawer" id="drawer" aria-label="${t("cart")}">

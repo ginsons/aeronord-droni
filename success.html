@@ -28,16 +28,15 @@ document.addEventListener("DOMContentLoaded", () => {
     <p class="mut">${lv ? "Pasūtījuma nr." : "Order no."} <b style="color:var(--txt)">${id}</b></p>
     ${m === "bank" ? `
       <div class="buybox" style="text-align:left;margin-top:26px">
-        <h3>${lv ? "Apmaksas rekvizīti" : "Payment details"}</h3>
-        <table class="spec-table">
+        <h3>${lv ? "Apmaksa ar pārskaitījumu (rēķins)" : "Bank transfer (invoice)"}</h3>
+        ${b.iban ? `<table class="spec-table">
           <tr><td>${lv ? "Saņēmējs" : "Beneficiary"}</td><td>${CONFIG.company.name}</td></tr>
-          <tr><td>${lv ? "Reģ. nr." : "Reg. no."}</td><td>${CONFIG.company.regNo}</td></tr>
+          ${CONFIG.company.regNo ? `<tr><td>${lv ? "Reģ. nr." : "Reg. no."}</td><td>${CONFIG.company.regNo}</td></tr>` : ""}
           <tr><td>${lv ? "Banka" : "Bank"}</td><td>${b.name} (${b.swift})</td></tr>
           <tr><td>IBAN</td><td><b>${b.iban}</b></td></tr>
           <tr><td>${lv ? "Summa" : "Amount"}</td><td><b>${fmt(total)}</b></td></tr>
           <tr><td>${lv ? "Mērķis" : "Reference"}</td><td><b>${id}</b></td></tr>
-        </table>
-        <p class="mut" style="font-size:14px">${lv ? "Prece tiks nosūtīta no ES noliktavas, tiklīdz saņemsim maksājumu (parasti 1 darba dienas laikā). Rēķinu nosūtīsim arī e-pastā." : "Your order ships from the EU warehouse as soon as payment arrives (usually within 1 business day). We'll also email the invoice."}</p>
+        </table>` : `<p class="mut" style="font-size:15px">${lv ? `Paldies! Esam saņēmuši tavu pasūtījumu <b>${id}</b> (${fmt(total)}). Rēķinu ar apmaksas rekvizītiem nosūtīsim uz tavu e-pastu 24 stundu laikā.` : `Thank you! We received your order <b>${id}</b> (${fmt(total)}). We will send the invoice with payment details to your email within 24 hours.`}</p>`}
       </div>` : `<p class="mut" style="margin-top:16px">${lv ? "Maksājums saņemts. Apstiprinājumu un izsekošanas numuru nosūtīsim e-pastā." : "Payment received. Confirmation and tracking will be emailed to you."}</p>`}
     <div style="display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap">
       <a class="btn btn-pri" href="product.html?id=svc-setup">${lv ? "Palīdzība ar CAA reģistrāciju" : "Help with CAA registration"}</a>
