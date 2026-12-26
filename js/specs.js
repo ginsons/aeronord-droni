@@ -1,0 +1,611 @@
+/* =========================================================
+   PILNĀ TEHNISKĀ SPECIFIKĀCIJA + KOMPLEKTĀCIJA (product.html)
+   Katram modelim: rows = [ [nosaukums_LV, vērtība], ... ], box = "Kas ir komplektā"
+   ========================================================= */
+window.PRODUCT_SPECS = {
+  /* ---------------- STARTER ---------------- */
+  "e88-pro": {
+    rows: [
+      ["Video / foto", "Dual 4K* (reāli 720p Wi-Fi FPV)"],
+      ["Stabilizācija", "Augstuma noturēšana (barometrs)"],
+      ["Motori", "Suku motori (saliekami spārni)"],
+      ["Akumulators", "3.7V 1800 mAh LiPo (~12 min)"],
+      ["Vadība", "2.4 GHz pults + telefona lietotne"]
+    ],
+    box: "Drons E88 Pro, pults, 1× akumulators, USB uzlādes kabelis, rezerves propelleri, aizsargi, soma, instrukcija"
+  },
+  "hs210": {
+    rows: [
+      ["Lidošanas režīmi", "3 ātrumi, 360° apgrieziens, Headless Mode"],
+      ["Drošība", "Pilni propelleru aizsargi (drošs iekštelpās)"],
+      ["Akumulatori", "3× 3.7V 250 mAh (kopā ~21 min)"],
+      ["Vadība", "2.4 GHz bērniem draudzīga pults"]
+    ],
+    box: "Drons Holy Stone HS210, pults, 3× akumulatori, 2× USB lādētāji, rezerves propelleri, instrukcija"
+  },
+  "k9-max": {
+    rows: [
+      ["Video / foto", "Dual 4K* ESC regulējama kamera"],
+      ["Sensori", "Optiskā plūsma + 360° IR šķēršļu sensori"],
+      ["Motori", "Bezsuku motori (klusi un izturīgi)"],
+      ["Akumulators", "3.7V 1800 mAh (~15 min)"],
+      ["Vadība", "2.4 GHz pults + Wi-Fi FPV lietotne"]
+    ],
+    box: "Drons K9 Max, pults, šķēršļu sensora modulis, akumulators, USB kabelis, rezerves propelleri, soma"
+  },
+  "kf102-max": {
+    rows: [
+      ["Stabilizācija", "2-asu mehānisks gimbal + EIS"],
+      ["Navigācija", "GPS + GLONASS + automātiska atgriešanās (RTH)"],
+      ["Motori", "Bezsuku 1503 motori"],
+      ["Vējnoturība", "Līdz 8 m/s (4. līmenis)"],
+      ["Akumulators", "7.4V 2200 mAh (~25 min)"],
+      ["Atmiņa", "microSD līdz 128 GB"]
+    ],
+    box: "Drons KF102 Max, GPS pults, akumulators, USB-C kabelis, rezerves propelleri, soma"
+  },
+  "sjrc-f11s": {
+    rows: [
+      ["Stabilizācija", "2-asu mehānisks gimbal + EIS"],
+      ["Navigācija", "GPS + sekošana (Follow Me) + punktu maršruti"],
+      ["Video pārraide", "5 GHz Wi-Fi līdz 3 km (atklātā laukā)"],
+      ["Vējnoturība", "Līdz 9 m/s (5. līmenis)"],
+      ["Akumulators", "11.1V 2500 mAh (~26 min)"],
+      ["Atmiņa", "microSD līdz 128 GB"]
+    ],
+    box: "Drons SJRC F11S 4K Pro, pults, akumulators, USB kabelis, rezerves propelleri, cieta pārnēsāšanas soma"
+  },
+  "sjrc-f22s": {
+    rows: [
+      ["Stabilizācija", "2-asu mehānisks gimbal + EIS"],
+      ["Šķēršļu sensori", "Lāzera šķēršļu izvairīšanās modulis"],
+      ["Navigācija", "GPS + RTH + Waypoints + Orbit"],
+      ["Vējnoturība", "Līdz 10 m/s (5. līmenis)"],
+      ["Akumulators", "11.1V 3500 mAh (~35 min)"],
+      ["Atmiņa", "microSD līdz 128 GB"]
+    ],
+    box: "Drons SJRC F22S 4K Pro, lāzera sensors, pults, akumulators, uzlādes kabelis, soma"
+  },
+  "hs360s": {
+    rows: [
+      ["Kamera", "4K UHD (3840×2160) 1/3\" CMOS, 90° regulējama"],
+      ["Navigācija", "GPS + GLONASS + automātiska atgriešanās"],
+      ["Motori", "Bezsuku motori"],
+      ["Vējnoturība", "Līdz 8 m/s"],
+      ["Akumulators", "7.4V 2000 mAh (~30 min)"],
+      ["Atmiņa", "microSD līdz 128 GB"]
+    ],
+    box: "Drons Holy Stone HS360S, pults, akumulators, USB-C kabelis, rezerves propelleri, soma"
+  },
+  "ruko-f11pro2": {
+    rows: [
+      ["Stabilizācija", "3-asu mehānisks gimbal"],
+      ["Kamera", "4K/30fps video, 6K foto, Sony sensors"],
+      ["Navigācija", "GPS + Follow Me + Waypoints + RTH"],
+      ["Vējnoturība", "Līdz 10.5 m/s (5–6. līmenis)"],
+      ["Akumulatori", "2× 11.1V 3200 mAh (kopā līdz 70 min)"],
+      ["Signāls", "Digitālais links līdz 6 km"]
+    ],
+    box: "Drons Ruko F11 Pro 2, pults, 2× akumulatori, USB-C kabelis, rezerves propelleri, pārnēsāšanas soma"
+  },
+
+  /* ---------------- MINI <250g ---------------- */
+  "dji-neo": {
+    rows: [
+      ["Kamera", "1/2\" CMOS, 4K/30fps, 12 MP, RockSteady + HorizonBalancing"],
+      ["Lidošanas režīmi", "Palmu pacelšanās, AI sekošana, QuickShots, balss vadība"],
+      ["Vējnoturība", "Līdz 8 m/s (4. līmenis)"],
+      ["Iebūvētā atmiņa", "22 GB (nav microSD slota)"],
+      ["Akumulators", "1435 mAh (~18 min)"],
+      ["Vadība", "Bez pults (poga uz drona), telefons Wi-Fi, vai DJI RC / Goggles"]
+    ],
+    box: "Drons DJI Neo, 1× akumulators, propelleru aizsargi, rezerves propelleri, USB-C kabelis"
+  },
+  "dji-neo2": {
+    rows: [
+      ["Kamera", "4K/60fps HDR, uzlabots nakts režīms, RockSteady"],
+      ["Šķēršļu sensori", "Visvirzienu (omnidirectional) šķēršļu noteikšana"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Akumulators", "1606 mAh (~19 min, ~17 min ar aizsargiem)"],
+      ["Vadība", "Palmu pacelšanās, žesti, balss, telefons vai DJI O4 pults (līdz 10 km)"]
+    ],
+    box: "Drons DJI Neo 2, 1× akumulators, propelleru aizsargi, rezerves propelleri, USB-C kabelis"
+  },
+  "dji-neo2-fmc": {
+    rows: [
+      ["Kamera", "4K/60fps HDR, RockSteady stabilizācija"],
+      ["Šķēršļu sensori", "Visvirzienu šķēršļu noteikšana"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Akumulatori", "3× 1606 mAh (kopā līdz 57 min)"],
+      ["Video pārraide", "DJI O4 līdz 10 km (ar komplekta pulti)"]
+    ],
+    box: "Drons DJI Neo 2, DJI RC-N3 pults, 3× akumulatori, divvirzienu uzlādes centrs, aizsargi, kabeļi"
+  },
+  "dji-flip": {
+    rows: [
+      ["Kamera", "1/1.3\" CMOS, 48 MP, 4K/60fps HDR, 4K/100fps slow-mo, 3-ass gimbal"],
+      ["Dizains", "Pilnībā salokāmi oglekļa šķiedras propelleru aizsargi"],
+      ["Šķēršļu sensori", "Priekšējais 3D infrasarkanais sensors"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Video pārraide", "DJI O4 līdz 13 km"],
+      ["Akumulators", "3110 mAh (~31 min)"]
+    ],
+    box: "Drons DJI Flip, DJI RC-N3 pults, 1× akumulators, rezerves propelleri, gimbal aizsargs, USB-C kabelis"
+  },
+  "dji-mini4k": {
+    rows: [
+      ["Kamera", "1/2.3\" CMOS, 4K/30fps, 12 MP, 3-asu mehānisks gimbal"],
+      ["Video pārraide", "DJI O2 līdz 10 km (HD 720p tiešraide)"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Navigācija", "GPS + GLONASS + Galileo, Smart RTH"],
+      ["Akumulators", "2250 mAh (~31 min)"],
+      ["Atmiņa", "microSD līdz 256 GB (U3/V30)"]
+    ],
+    box: "Drons DJI Mini 4K, DJI RC-N1C pults, 1× akumulators, rezerves propelleri, kabeļi, skrūvgriezis"
+  },
+  "dji-mini4pro": {
+    rows: [
+      ["Kamera", "1/1.3\" CMOS, 48 MP, 4K/60fps HDR, 4K/100fps, 10-bit D-Log M"],
+      ["Gimbal", "3-asu, patiesa vertikālā filmēšana (90° rotācija)"],
+      ["Šķēršļu sensori", "Visvirzienu (omnidirectional) + APAS 5.0 + ActiveTrack 360°"],
+      ["Video pārraide", "DJI O4 līdz 20 km (1080p/60fps)"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Akumulators", "2590 mAh (~34 min)"]
+    ],
+    box: "Drons DJI Mini 4 Pro, DJI RC-N2 pults, 1× akumulators, rezerves propelleri, gimbal aizsargs, USB-C kabeļi"
+  },
+  "dji-mini5pro": {
+    rows: [
+      ["Kamera", "1 collas 50 MP CMOS, f/1.8, 4K/60fps HDR, 10-bit D-Log M"],
+      ["Gimbal", "3-asu, 225° rotācija + patiesa vertikālā filmēšana"],
+      ["Šķēršļu sensori", "Visvirzienu + priekšējais LiDAR nakts redzamībai"],
+      ["Video pārraide", "DJI O4+ līdz 20 km"],
+      ["Vējnoturība", "12 m/s (6. līmenis)"],
+      ["Akumulators", "Standarta ~36 min (līdz 52 min ar Plus akumulatoru)"]
+    ],
+    box: "Drons DJI Mini 5 Pro, DJI RC-N3 pults, 1× akumulators, rezerves propelleri, gimbal aizsargs, USB-C kabeļi"
+  },
+  "dji-mini5pro-fmc": {
+    rows: [
+      ["Kamera", "1 collas 50 MP CMOS, 4K/60fps HDR, 10-bit D-Log M"],
+      ["Pults", "DJI RC 2 ar iebūvētu 5.5\" 700 nit spilgtu ekrānu"],
+      ["Šķēršļu sensori", "Visvirzienu + priekšējais LiDAR nakts šķēršļu noteikšanai"],
+      ["Vējnoturība", "12 m/s (6. līmenis)"],
+      ["Akumulatori", "3× akumulatori (kopā līdz 108 min) + uzlādes centrs"]
+    ],
+    box: "Drons DJI Mini 5 Pro, DJI RC 2 ekrāna pults, 3× akumulatori, uzlādes centrs, plecu soma, rezerves propelleri, kabeļi"
+  },
+  "potensic-atom-se": {
+    rows: [
+      ["Kamera", "1/3\" Sony CMOS, 12 MP, 4K/30fps, ShakeVanish EIS"],
+      ["Navigācija", "GPS + GLONASS + Galileo, Follow Me, Waypoints"],
+      ["Video pārraide", "PixSync 2.0 līdz 4 km"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Akumulators", "2500 mAh (~31 min)"]
+    ],
+    box: "Drons Potensic Atom SE, pults, 1× akumulators, 8× rezerves propelleri, USB-C / Lightning kabeļi"
+  },
+  "potensic-atom2": {
+    rows: [
+      ["Kamera", "1/2\" Sony CMOS, 48 MP, 4K/30fps HDR, AI nakts režīms"],
+      ["Stabilizācija", "3-asu mehānisks gimbal + vertikālais režīms"],
+      ["Gudrās funkcijas", "AI Subject Tracking (Spotlight, Follow, Parallel)"],
+      ["Video pārraide", "PixSync 4.0 līdz 10 km (1080p)"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Akumulators", "2230 mAh (~32 min)"]
+    ],
+    box: "Drons Potensic Atom 2, pults, 1× akumulators, rezerves propelleri, USB-C kabeļi, instrukcija"
+  },
+  "potensic-atom2-fmc": {
+    rows: [
+      ["Kamera", "1/2\" Sony CMOS, 48 MP, 4K HDR, 3-asu mehānisks gimbal"],
+      ["Video pārraide", "PixSync 4.0 līdz 10 km"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Akumulatori", "3× akumulatori (kopā līdz 96 min) + ātrās uzlādes centrs"]
+    ],
+    box: "Drons Potensic Atom 2, pults, 3× akumulatori, paralēlais uzlādes centrs, plecu soma, rezerves propelleri"
+  },
+  "fimi-x8mini-v2": {
+    rows: [
+      ["Kamera", "1/2.6\" Sony 12 MP CMOS, 4K/30fps, 3-asu mehānisks gimbal"],
+      ["Video pārraide", "TDMA RokLink līdz 9 km"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Akumulators", "USB-C tiešā uzlāde (~31 min ar standarta / ~37 min ar Plus)"]
+    ],
+    box: "Drons FIMI X8 Mini V2, pults, 1× akumulators, rezerves propelleri, USB-C kabeļi, instrukcija"
+  },
+  "hubsan-zino-mini-se": {
+    rows: [
+      ["Kamera", "1/2.6\" CMOS, 4K/30fps, 3-asu mehānisks gimbal"],
+      ["Video pārraide", "SyncLeas 2.0 līdz 6 km"],
+      ["Vējnoturība", "10.7 m/s (5. līmenis)"],
+      ["Akumulators", "3000 mAh (~45 min ideālos apstākļos)"]
+    ],
+    box: "Drons Hubsan Zino Mini SE, pults, 1× akumulators, rezerves propelleri, uzlādes kabeļi"
+  },
+
+  /* ---------------- PRO ---------------- */
+  "fimi-x8se": {
+    rows: [
+      ["Kamera", "1/2\" Sony 48 MP CMOS, 4K/30fps HDR, f/1.6, 3-asu gimbal"],
+      ["Video pārraide", "RokLink 3. paaudze līdz 10 km"],
+      ["Vējnoturība", "Līdz 17 m/s (8. līmenis — izcila stabilitāte vējā)"],
+      ["Noturība", "Lietus un sniega šļakatu izturība"],
+      ["Akumulators", "4500 mAh (~35 min)"]
+    ],
+    box: "Drons FIMI X8SE 2022 V2, pults, 1× akumulators, lādētājs, rezerves propelleri, kabeļi"
+  },
+  "dji-air3s": {
+    rows: [
+      ["Kameras", "Platleņķa 1\" 50 MP (24 mm) + vidējā tele 1/1.3\" 48 MP (70 mm)"],
+      ["Video", "4K/60fps HDR, 4K/120fps slow-mo, 10-bit D-Log M / HLG"],
+      ["Šķēršļu sensori", "Visvirzienu + priekšējais LiDAR nakts šķēršļu noteikšanai"],
+      ["Video pārraide", "DJI O4 līdz 20 km"],
+      ["Iebūvētā atmiņa", "42 GB + microSD slots"],
+      ["Vējnoturība", "12 m/s"],
+      ["Akumulators", "4276 mAh (~45 min)"]
+    ],
+    box: "Drons DJI Air 3S, DJI RC-N3 pults, 1× akumulators, rezerves propelleri, gimbal aizsargs, USB-C kabeļi"
+  },
+  "dji-air3s-fmc": {
+    rows: [
+      ["Kameras", "1\" 50 MP platleņķa + 70 mm 48 MP tele, 4K/120fps"],
+      ["Pults", "DJI RC 2 ar iebūvētu 5.5\" ekrānu"],
+      ["Šķēršļu sensori", "Visvirzienu + priekšējais LiDAR"],
+      ["Iebūvētā atmiņa", "42 GB + microSD"],
+      ["Akumulatori", "3× akumulatori (kopā līdz 135 min) + uzlādes centrs"]
+    ],
+    box: "Drons DJI Air 3S, DJI RC 2 ekrāna pults, 3× akumulatori, uzlādes centrs, ND filtru komplekts, plecu soma"
+  },
+  "dji-mavic4pro": {
+    rows: [
+      ["Kameras", "4/3 100 MP Hasselblad + 70 mm tele + 168 mm tele"],
+      ["Video", "6K/60fps HDR, 4K/120fps, 10-bit D-Log"],
+      ["Gimbal", "360° Infinity Gimbal (brīva rotācija un 70° uz augšu)"],
+      ["Šķēršļu sensori", "Visvirzienu + nakts LiDAR"],
+      ["Video pārraide", "DJI O4+ līdz 30 km"],
+      ["Vējnoturība", "12 m/s"],
+      ["Akumulators", "95 Wh (~51 min lidojums)"]
+    ],
+    box: "Drons DJI Mavic 4 Pro, DJI RC 2 ekrāna pults, 1× akumulators, 100W lādētājs, rezerves propelleri, aizsargs"
+  },
+  "dji-mavic4pro-fmc": {
+    rows: [
+      ["Kameras", "4/3 100 MP Hasselblad + 2 tele kameras, 6K/60fps HDR"],
+      ["Gimbal", "360° Infinity Gimbal"],
+      ["Vējnoturība", "12 m/s"],
+      ["Akumulatori", "3× 95 Wh (kopā līdz 150 min) + 240W paralēlā uzlāde"]
+    ],
+    box: "Drons DJI Mavic 4 Pro, DJI RC 2 pults, 3× akumulatori, 240W ātrais lādētājs, uzlādes centrs, plecu soma, ND filtri"
+  },
+
+  /* ---------------- FPV ---------------- */
+  "betafpv-cetus-x": {
+    rows: [
+      ["Lidošanas režīmi", "Normal (stabilizēts), Sport, Manual (Acro) + Turtle Mode"],
+      ["Video", "Analog FPV C04 kamera (25–400 mW VTX)"],
+      ["Vadības protokols", "ExpressLRS 2.4 GHz (pults LiteRadio 3)"],
+      ["Brilles", "VR03 FPV brilles ar DVR video ierakstu"],
+      ["Akumulatori", "2× 1S 450 mAh (strādā 2S pārī, ~5 min)"]
+    ],
+    box: "Drons Cetus X, VR03 FPV brilles, LiteRadio 3 pults, 4× 1S akumulatori, lādētājs, soma"
+  },
+  "betafpv-meteor75pro": {
+    rows: [
+      ["Video sistēma", "DJI O4 Air Unit (4K/60fps digitālais HD video)"],
+      ["Rāmis", "75 mm izturīgs whoop rāmis ar 45 mm propelleriem"],
+      ["Uztvērējs", "ExpressLRS 2.4 GHz (BNF — vajadzīga ELRS pults un DJI brilles)"],
+      ["Akumulators", "1S 550 mAh LiHV (~4–5 min)"]
+    ],
+    box: "Drons Meteor75 Pro O4 (BNF), 2× 1S akumulatori, rezerves propelleri, USB-C adapteris"
+  },
+  "geprc-cinelog35": {
+    rows: [
+      ["Video sistēma", "DJI O4 Air Unit Pro (4K/120fps, 10-bit D-Log M)"],
+      ["Rāmis", "3.5\" cinewhoop ar slāpētiem propelleru aizsargiem"],
+      ["Uztvērējs", "ELRS 2.4 GHz vai TBS Crossfire (BNF)"],
+      ["Ieteicamais akum.", "6S 1050–1300 mAh LiPo (~6–8 min)"]
+    ],
+    box: "Drons GEPRC Cinelog35 V2 O4 Pro (BNF), rezerves propelleri, baterijas siksnas, GoPro stiprinājums"
+  },
+  "iflight-nazgul-f5": {
+    rows: [
+      ["Video sistēma", "DJI O4 Air Unit Pro (4K/120fps)"],
+      ["Rāmis", "5\" oglekļa šķiedras freestyle rāmis ar LED sānu paneļiem"],
+      ["Motori", "XING2 2207 1855KV (6S)"],
+      ["Uztvērējs", "ELRS 2.4 GHz (BNF)"],
+      ["Ieteicamais akum.", "6S 1300–1480 mAh LiPo (~6–7 min)"]
+    ],
+    box: "Drons iFlight Nazgul Evoque F5 V2 6S O4 (BNF), 2× propelleru komplekti, baterijas siksnas"
+  },
+  "dji-avata2-fmc": {
+    rows: [
+      ["Kamera", "1/1.3\" CMOS, 4K/60fps HDR, 155° ultra-platleņķis, 10-bit D-Log M"],
+      ["Brilles & pults", "DJI Goggles 3 (micro-OLED 1080p) + RC Motion 3"],
+      ["Video pārraide", "DJI O4 līdz 13 km"],
+      ["Iebūvētā atmiņa", "46 GB + microSD"],
+      ["Akumulatori", "3× akumulatori (~23 min katrs, kopā 69 min)"]
+    ],
+    box: "Drons DJI Avata 2, Goggles 3, RC Motion 3, 3× akumulatori, uzlādes centrs, plecu soma"
+  },
+  "dji-avata360": {
+    rows: [
+      ["Kamera", "Duālais 1\" 360° sensors, 8K/60fps HDR 360° video"],
+      ["Priekšrocība", "Izvēlies jebkuru kadra leņķi pēc lidojuma (reframing)"],
+      ["Video pārraide", "DJI O4+ līdz 13 km"],
+      ["Akumulatori", "3× akumulatori + Motion Fly More komplekts"]
+    ],
+    box: "Drons DJI Avata 360, FPV brilles, Motion kontrolieris, 3× akumulatori, uzlādes centrs, soma"
+  },
+  "dji-goggles-n3": {
+    rows: [
+      ["Ekrāns", "1080p 60 Hz LCD, 54° redzes lauks (der virs brillēm)"],
+      ["Savietojamība", "DJI Avata 2, DJI Neo / Neo 2, DJI O4 Air Unit"],
+      ["Video pārraide", "DJI O4 ar zemu aizturi (~31 ms)"],
+      ["Darbības laiks", "Līdz 2.7 stundām (iebūvēts akumulators galvas lentē)"]
+    ],
+    box: "DJI Goggles N3 brilles, galvas lente ar akumulatoru, instrukcija"
+  },
+  "radiomaster-pocket": {
+    rows: [
+      ["Protokols", "Iebūvēts ExpressLRS 2.4 GHz (250 mW)"],
+      ["Stiki", "Hall Effect sensori (precīzi, salokāmi gali)"],
+      ["Programmatūra", "EdgeTX + USB-C pieslēgums FPV simulatoriem datorā"],
+      ["Barošana", "2× 18650 akumulatori (nav iekļauti, USB-C uzlāde)"]
+    ],
+    box: "RadioMaster Pocket ELRS pults, mīksts futrālis, USB-C kabelis, mīkstākas atsperes"
+  },
+
+  /* ---------------- ENTERPRISE ---------------- */
+  "dji-matrice4e": {
+    rows: [
+      ["Kameras", "4/3 20 MP platleņķa (mehānisks slēdzis) + 70 mm + 168 mm tele"],
+      ["Precizitāte", "Iebūvēts RTK modulis + lāzera tālmērs (LRF līdz 1800 m)"],
+      ["Kartēšana", "0.5 sek. uzņemšanas intervāls, Smart 3D Capture"],
+      ["Vējnoturība", "12 m/s"],
+      ["Lidojuma laiks", "Līdz 49 min"],
+      ["Pults", "DJI RC Plus 2 Enterprise (7\" 1400 nit ekrāns)"]
+    ],
+    box: "DJI Matrice 4E, DJI RC Plus 2 pults, akumulators, 100W uzlādes centrs, microSD, ciets koferis"
+  },
+  "dji-matrice4t": {
+    rows: [
+      ["Termokamera", "640×512 @ 30 Hz (1280×1024 augstas izšķirtspējas režīms)"],
+      ["Optika", "48 MP platleņķa + 70 mm + 168 mm tele (līdz 112× hibrīda zoom) + NIR"],
+      ["Precizitāte", "RTK modulis + lāzera tālmērs (līdz 1800 m)"],
+      ["Vējnoturība", "12 m/s"],
+      ["Lidojuma laiks", "Līdz 49 min"]
+    ],
+    box: "DJI Matrice 4T, DJI RC Plus 2 Enterprise pults, akumulators, uzlādes centrs, ciets koferis"
+  },
+  "dji-matrice400": {
+    rows: [
+      ["Maks. kravnesība", "Līdz 6 kg (atbalsta līdz 4 moduļiem vienlaikus)"],
+      ["Aizsardzība", "IP55 (lietus, putekļi), darba temp. −20°C līdz +50°C"],
+      ["Šķēršļu sensori", "Rotējošais LiDAR + mmWave radars (redz pat elektrības vadus)"],
+      ["Vējnoturība", "12 m/s"],
+      ["Lidojuma laiks", "Līdz 59 min (O4 Enterprise Enhanced līdz 40 km)"]
+    ],
+    box: "DJI Matrice 400 platforma, DJI RC Plus 2 Enterprise, transporta koferis (kameras un akumulatori pēc komplektācijas)"
+  },
+  "dji-zenmuse-h30t": {
+    rows: [
+      ["Termokamera", "1280×1024 infrasarkanā kamera (līdz 1600°C mērīšana)"],
+      ["Zoom kamera", "40 MP, 34× optiskais / 400× digitālais zoom + nakts redze"],
+      ["Tālmērs", "Lāzera tālmērs līdz 3000 m"],
+      ["Aizsardzība", "IP54, savietojama ar Matrice 350 / 400"]
+    ],
+    box: "DJI Zenmuse H30T kamera, aizsargkoferis, tīrīšanas piederumi"
+  },
+  "dji-zenmuse-l2": {
+    rows: [
+      ["LiDAR", "5 atstarojumi, 240 000 punkti/sek., darbības attālums līdz 450 m"],
+      ["RGB kamera", "4/3 20 MP CMOS ar mehānisko slēdzi"],
+      ["Precizitāte", "Vertikālā 4 cm / horizontālā 5 cm (no 150 m augstuma)"],
+      ["Savietojamība", "DJI Matrice 350 RTK / Matrice 400"]
+    ],
+    box: "DJI Zenmuse L2 LiDAR modulis, microSD karte, ciets transporta koferis"
+  },
+  "dji-dock3": {
+    rows: [
+      ["Drons komplektā", "DJI Matrice 4TD (IP55, termokamera + zoom + lāzera tālmērs)"],
+      ["Stacijas aizsardzība", "IP56, darba temp. −30°C līdz +50°C (iebūvēts kondicionieris)"],
+      ["Barošana", "AC 100–240V + iebūvēts 12V/12Ah rezerves akumulators (>4 h)"],
+      ["Vējnoturība", "12 m/s pacelšanās/nolaišanās"],
+      ["Vadība", "Pilnībā autonoma caur DJI FlightHub 2 (24/7)"]
+    ],
+    box: "DJI Dock 3 stacija, Matrice 4TD drons, montāžas piederumi, rezerves kabeļi"
+  },
+
+  /* ---------------- AGRO ---------------- */
+  "dji-agras-t25p": {
+    rows: [
+      ["Svars / MTOW", "~33 kg (ar akum.) · Maks. pacelšanās masa 53–60 kg"],
+      ["Smidzināšanas tvertne", "20 L (20 kg), 2–4 centrbēdzes sprauslas"],
+      ["Plūsmas ātrums", "16 L/min (2 sprauslas) / 24 L/min (4 sprauslas)"],
+      ["Smidzināšanas platums", "4–7 m (3 m augstumā)"],
+      ["Izkliedes kravnesība", "25 kg (sēklas, minerālmēsli)"],
+      ["Akumulators", "DB800 (15 500 mAh), ātrā uzlāde ~9 min"],
+      ["Drošība", "Aktīvais fāzētais radars + binokulārā redze"]
+    ],
+    box: "DJI Agras T25P, RC Plus pults, akumulatori un ātrais lādētājs (pēc izvēlētā komplekta)"
+  },
+  "dji-agras-t70p": {
+    rows: [
+      ["Svars / MTOW", "~52 kg (ar akum.) · Maks. pacelšanās masa līdz 126 kg"],
+      ["Smidzināšanas tvertne", "70 L (70 kg)"],
+      ["Plūsmas ātrums", "30 L/min (2 sprauslas) / 40 L/min (4 sprauslas)"],
+      ["Smidzināšanas platums", "4–11 m"],
+      ["Izkliedes kravnesība", "100 L / 70 kg"],
+      ["Akumulators", "DB1580 (30 000 mAh) vai DB2160 (41 000 mAh), uzlāde ~9 min"],
+      ["Drošība", "LiDAR + mmWave radars + FPV kamera"]
+    ],
+    box: "DJI Agras T70P, RC Plus pults, smidzināšanas/izkliedes modulis, akumulatori un lādētājs (pēc komplekta)"
+  },
+  "dji-agras-t100": {
+    rows: [
+      ["Svars / MTOW", "~75 kg (standarta) · Maks. pacelšanās masa līdz 177 kg"],
+      ["Smidzināšanas tvertne", "100 L (100 kg)"],
+      ["Plūsmas ātrums", "30 L/min (2 sprauslas) / 40 L/min (4 sprauslas)"],
+      ["Smidzināšanas platums", "5–13 m"],
+      ["Izkliedes / kravas sistēma", "150 L izkliede vai 100 kg kravas pacelšana"],
+      ["Akumulators", "DB2160 (41 000 mAh, 52V), ātrā uzlāde 8–9 min"],
+      ["Drošība", "LiDAR + fāzētais radars + nakts FPV"]
+    ],
+    box: "DJI Agras T100, RC Plus pults, smidzināšanas/izkliedes sistēma, DB2160 akumulatori un C12000 uzlāde"
+  },
+  "xag-p150": {
+    rows: [
+      ["Svars / MTOW", "~60 kg · Maks. pacelšanās masa līdz 130 kg"],
+      ["Smidzināšanas tvertne", "70 L, rotējošās sprauslas līdz 30 L/min"],
+      ["Izkliedes tvertne", "115 L (līdz 280 kg/min izkliedes ātrums)"],
+      ["Smidzināšanas platums", "5–10 m"],
+      ["Navigācija", "Pilnībā autonoma RTK lauka kartēšana + 4D radars"],
+      ["Aizsardzība", "IPX6K (mazgājams ar ūdens strūklu)"]
+    ],
+    box: "XAG P150 Max platforma, vadības pults, smidzināšanas/izkliedes moduļi, akumulatori un ātrais lādētājs"
+  },
+
+  /* ---------------- CARGO 50–200 KG ---------------- */
+  "cargo-50kg": {
+    rows: [
+      ["Maks. celtspēja", "50 kg (kravas kaste vai elektriskā vinča)"],
+      ["Lidojuma laiks", "15–25 min ar pilnu slodzi (līdz 60 min ar hibrīda ģeneratoru)"],
+      ["Signāla attālums", "Līdz 10 km (ar FPV un telemetriju)"],
+      ["Vējnoturība", "12 m/s (6. līmenis)"],
+      ["Drošība", "Duāls RTK + šķēršļu radars + automātiska atgriešanās"]
+    ],
+    box: "50 kg kravu drons, zemes vadības pults, kravas stiprinājuma / vinčas sistēma, transporta kaste"
+  },
+  "cargo-100kg": {
+    rows: [
+      ["Maks. celtspēja", "100 kg (1 akum.) / 85 kg (2 akum. režīmā)"],
+      ["Konstrukcija", "8-asu koaksiālais oglekļa šķiedras rāmis"],
+      ["Kravas sistēma", "Elektriskā vinča ar automātisko atkabināšanu vai kravas kaste"],
+      ["Drošība", "Iebūvēts avārijas izpletnis + LiDAR + mmWave radars"],
+      ["Vējnoturība", "12 m/s, aizsardzība IP55"]
+    ],
+    box: "100 kg kravu drons, pults ar ekrānu, kravas/vinčas sistēma, transporta kaste (akumulatori pēc komplekta)"
+  },
+  "cargo-150kg": {
+    rows: [
+      ["Maks. celtspēja", "150 kg"],
+      ["Konstrukcija", "8-asu industriālais smagās kravas rāmis"],
+      ["Barošana", "Augstas jaudas LiPo bloks vai benzīna-elektriskais hibrīda ģenerators"],
+      ["Navigācija", "Duālais RTK + rezervēts lidojuma kontrolieris + FPV"],
+      ["Vējnoturība", "12–14 m/s, aizsardzība IP55"]
+    ],
+    box: "150 kg industriālais kravu drons, zemes stacija, kravas āķis/vinča, pastiprināta transporta kaste"
+  },
+  "cargo-200kg": {
+    rows: [
+      ["Maks. celtspēja", "200 kg (MTOW virs 340 kg)"],
+      ["Barošana", "Hibrīda ģeneratora vai lieljaudas akumulatoru sistēma"],
+      ["Kravas sistēma", "Modulāra kravas platforma / elektriskā vinča"],
+      ["Navigācija", "RTK + BVLOS gatavība + FPV + termokamera"],
+      ["Vējnoturība", "Līdz 14 m/s, aizsardzība IP55"]
+    ],
+    box: "200 kg super-smagais kravu drons, profesionālā zemes stacija, kravas modulis, rūpnieciskā kaste"
+  },
+
+  /* ---------------- AKSESUĀRI ---------------- */
+  "acc-nd-mini": {
+    rows: [
+      ["Savietojamība", "DJI Mini 4 Pro / Mini 5 Pro"],
+      ["Filtri komplektā", "ND8, ND16, ND32, ND64, ND128, ND256 / CPL"],
+      ["Materiāls", "Optiskais stikls ar daudzslāņu pārklājumu, alumīnija rāmis (~1 g/gab.)"]
+    ],
+    box: "6× ND/PL filtri, magnētiskā glabāšanas kastīte, tīrīšanas lupatiņa"
+  },
+  "acc-case-mini": {
+    rows: [
+      ["Savietojamība", "DJI Mini 4K / Mini 4 Pro / Mini 5 Pro"],
+      ["Ietilpība", "Drons + RC-N2/N3 vai RC 2 pults + 3 akumulatori + uzlādes centrs + kabeļi"],
+      ["Aizsardzība", "IP67 ūdensizturīgs, triecienizturīgs ABS korpuss ar EVA ieliktni"]
+    ],
+    box: "Ciets ūdensizturīgs futrālis ar precīzu putu ieliktni"
+  },
+  "acc-guard-mini": {
+    rows: [
+      ["Savietojamība", "DJI Mini 4 Pro / Mini 5 Pro"],
+      ["Svars", "~42 g komplekts, ātra uzlikšana bez instrumentiem"]
+    ],
+    box: "360° propelleru aizsargu komplekts (4 daļas)"
+  },
+  "acc-pad": {
+    rows: [
+      ["Izmērs", "75 cm diametrs (salocītā veidā ~28 cm)"],
+      ["Materiāls", "Ūdensizturīgs neilons, divpusējs (oranžs / zils)"]
+    ],
+    box: "Salokāms paliktnis, 3× zemes stiprinājuma mietiņi, soma"
+  },
+  "acc-batt-mini4": {
+    rows: [
+      ["Savietojamība", "DJI Mini 4 Pro / Mini 5 Pro"],
+      ["Kapacitāte", "3850 mAh (28.4 Wh), lidojuma laiks līdz 45 min"],
+      ["Svarīgi", "Ar šo akumulatoru drona masa pārsniedz 250 g"]
+    ],
+    box: "1× Intelligent Flight Battery Plus"
+  },
+  "acc-hub": {
+    rows: [
+      ["Jauda", "Līdz 100W USB-C Power Delivery (PD)"],
+      ["Ietilpība", "Uzlādē līdz 4 akumulatoriem pēc kārtas + glabāšanas režīms (60%)"]
+    ],
+    box: "100W uzlādes centrs, USB-C kabelis"
+  },
+  "acc-sd128": {
+    rows: [
+      ["Kapacitāte", "128 GB"],
+      ["Ātruma klase", "UHS-I U3, V30, A2 (lasīšana līdz 190 MB/s, rakstīšana līdz 90 MB/s)"],
+      ["Piemērota", "4K/60fps un 4K/120fps dronu video ierakstam"]
+    ],
+    box: "1× SanDisk Extreme 128GB microSDXC + SD adapteris"
+  },
+  "acc-backpack": {
+    rows: [
+      ["Savietojamība", "DJI Air 3S / Mavic 4 Pro / Mini sērija / FPV"],
+      ["Ietilpība", "Drons + pults + 4 akumulatori + 15.6\" klēpjdators + statīvs"],
+      ["Materiāls", "Ūdeni atgrūdošs audums ar regulējamām starpsienām"]
+    ],
+    box: "Pro dronu mugursoma + lietus pārvalks"
+  },
+  "acc-lipo4s": {
+    rows: [
+      ["Parametri", "4S (14.8V), 1300 mAh, 120C izlādes strāva"],
+      ["Spraudnis", "XT60 + JST-XHR balansa spraudnis"],
+      ["Savietojamība", "5\" freestyle un sacīkšu FPV droni"]
+    ],
+    box: "4× 4S 1300mAh 120C LiPo akumulatori"
+  },
+  "acc-labels": {
+    rows: [
+      ["Materiāls", "Ugunsdroša metāla/alumīnija folijas uzlīme (iztur līdz 300°C)"],
+      ["Personalizācija", "Iegravēts/uzdrukāts tavs CAA operatora numurs (LVA-...)"]
+    ],
+    box: "6× personalizētas operatora numura uzlīmes (dažādos izmēros)"
+  },
+
+  /* ---------------- PAKALPOJUMI ---------------- */
+  "svc-setup": {
+    rows: [
+      ["Formāts", "Attālināti (videozvans / telefons) vai klātienē Rīgā"],
+      ["Kas iekļauts", "Palīdzība e.caa.gov.lv reģistrācijā, A1/A3 testa sagatavošana, drona atjaunināšana un Remote ID iestatīšana"]
+    ],
+    box: "Pilna 1-pret-1 palīdzība līdz pirmajam legālajam lidojumam"
+  },
+  "svc-training": {
+    rows: [
+      ["Ilgums", "2 stundas praktiskā nodarbība brīvā dabā (Rīga / Pierīga)"],
+      ["Programma", "Droša pacelšanās/nolaišanās, kameras iestatījumi, gudrie režīmi, rīcība ārkārtas situācijā"]
+    ],
+    box: "Individuāla 2 h praktiskā apmācība ar instruktoru"
+  },
+  "svc-b2b-demo": {
+    rows: [
+      ["Formāts", "Konsultācija un demonstrācija uzņēmumiem un saimniecībām"],
+      ["Kas iekļauts", "Modeļa izvēle, ROI aprēķins, līzinga/subsīdiju iespējas, pilotu apmācība"]
+    ],
+    box: "Individuāls B2B piedāvājums un konsultācija"
+  }
+};

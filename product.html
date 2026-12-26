@@ -16,6 +16,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/products.js"></script>
+<script src="js/specs.js"></script>
 <script src="js/app.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -25,13 +26,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const c = catOf(p.cat), pr = price(p), lv = lang === "lv";
   document.title = p.name + " | " + CONFIG.brand;
 
+  const isDrone = !["accessories", "services"].includes(p.cat);
+  const extra = (window.PRODUCT_SPECS && window.PRODUCT_SPECS[p.id]) || null;
   const rows = [
     [lv ? "Zīmols" : "Brand", p.brand],
-    p.cam && [lv ? "Kamera" : "Camera", p.cam],
-    p.weight && [lv ? "Svars" : "Weight", p.weight >= 1000 ? (p.weight / 1000).toFixed(2) + " kg" : p.weight + " g"],
+    p.cam && p.cam !== "—" && [lv ? "Kamera / sensori" : "Camera / sensors", p.cam],
+    p.weight && [lv ? "Svars" : "Weight", p.weight >= 1000 ? (p.weight / 1000).toFixed(2).replace(/\.00$/, "") + " kg" : p.weight + " g"],
     p.time && [lv ? "Lidojuma laiks" : "Flight time", p.time + " min"],
     p.range && [lv ? "Signāla attālums" : "Range", p.range + " km"],
-    [lv ? "ES klase" : "EU class", p.cls || (lv ? "Nav marķējuma" : "Not labelled")],
+    isDrone && [lv ? "ES klase" : "EU class", p.cls || (lv ? "Nav marķējuma" : "Not labelled")],
+    ...(extra ? extra.rows : []),
     [lv ? "Piegāde" : "Delivery", p.days + (lv ? " darba dienas" : " business days")]
   ].filter(Boolean);
 
@@ -70,8 +74,9 @@ document.addEventListener("DOMContentLoaded", () => {
           <div><b>📦 ${lv ? "Piegādātājs" : "Supplier"}</b>${lv ? "tiešā piegāde" : "direct ship"}</div>
         </div>
         ${law ? `<div class="notice" style="margin-top:16px">⚖️ ${law} <a href="info.html#likumi" style="text-decoration:underline">${lv ? "Vairāk" : "More"}</a></div>` : ""}
-        <h3 style="margin-top:30px">${lv ? "Specifikācija" : "Specifications"}</h3>
+        <h3 style="margin-top:30px">${lv ? "Tehniskā specifikācija" : "Technical specifications"}</h3>
         <table class="spec-table">${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
+        ${extra && extra.box ? `<div class="notice info" style="margin-top:16px">📦 <b>${lv ? "Kas ir komplektā:" : "In the box:"}</b> ${extra.box}</div>` : ""}
         ${p.cam && p.cam.includes("*") ? `<p class="dim" style="font-size:12px;margin-top:8px">* ${lv ? "Ražotāja norādītā izšķirtspēja; reālā video kvalitāte var būt zemāka." : "Manufacturer-stated resolution; actual video quality may be lower."}</p>` : ""}
       </div>
     </div>`;
