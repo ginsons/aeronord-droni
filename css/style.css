@@ -271,6 +271,10 @@ table.adm input{width:80px;background:var(--bg2);border:1px solid var(--line2);b
 .tiers label{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mut);display:grid;gap:6px}
 .tiers input{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:8px;font-size:16px;font-weight:700}
 
+/* ---------- cookie bar ---------- */
+.cookie-bar{position:fixed;bottom:20px;left:20px;right:96px;max-width:680px;z-index:75;background:rgba(13,20,36,.94);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px;color:var(--mut);box-shadow:var(--sh)}
+@media (max-width:640px){.cookie-bar{left:12px;right:12px;bottom:92px;flex-direction:column;align-items:stretch}}
+
 /* ---------- floating chat ---------- */
 .chat-fab{position:fixed;bottom:24px;right:24px;z-index:80;width:58px;height:58px;border-radius:50%;border:0;background:var(--grad);color:#041018;font-size:24px;cursor:pointer;box-shadow:0 14px 36px -8px rgba(34,211,238,.65);transition:.25s;display:grid;place-items:center}
 .chat-fab:hover{transform:scale(1.08)}

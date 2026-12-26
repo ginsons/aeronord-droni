@@ -5,7 +5,7 @@
 <title>Drons | AERONORD</title>
 <link rel="icon" href="assets/img/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body data-page="product">
 <div class="container" id="pdp"></div>
@@ -26,17 +26,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const c = catOf(p.cat), pr = price(p), lv = lang === "lv";
   document.title = p.name + " | " + CONFIG.brand;
 
+  const UI = {
+    lv: { brand:"Zīmols", cam:"Kamera / sensori", wt:"Svars", time:"Lidojuma laiks", rng:"Signāla attālums", cls:"ES klase", noCls:"Nav marķējuma", del:"Piegāde", days:"darba dienas", free:"bezmaksas piegāde", from299:"piegāde no 2,99 € (bezmaksas no 100 €)", add:"Pievienot grozam", ask:"Uzdot jautājumu / Pieprasīt piedāvājumu", spec:"Tehniskā specifikācija", box:"Kas ir komplektā:", sup:"Atbalsts", sup2:"ātra atbilde", dir:"Piegādātājs", dir2:"tiešā piegāde", save:"ietaupi", home:"Sākums", onReq:"Pēc pieprasījuma", req24:"Pieprasīt piedāvājumu (24 h)", b2bNote:"Var pasūtīt uzreiz ar rēķinu (bankas pārskaitījumu) vai uzdot jautājumu par komplektāciju, līzingu un piegādi." },
+    en: { brand:"Brand", cam:"Camera / sensors", wt:"Weight", time:"Flight time", rng:"Range", cls:"EU class", noCls:"Not labelled", del:"Delivery", days:"business days", free:"free shipping", from299:"shipping from €2.99 (free over €100)", add:"Add to cart", ask:"Ask a question / Request a quote", spec:"Technical specifications", box:"In the box:", sup:"Support", sup2:"fast reply", dir:"Supplier", dir2:"direct ship", save:"save", home:"Home", onReq:"On request", req24:"Request a quote (24 h)", b2bNote:"Order directly with an invoice (bank transfer) or ask us about configuration, leasing and delivery." },
+    de: { brand:"Marke", cam:"Kamera / Sensoren", wt:"Gewicht", time:"Flugzeit", rng:"Reichweite", cls:"EU-Klasse", noCls:"Keine Klasse", del:"Lieferung", days:"Werktage", free:"kostenloser Versand", from299:"Versand ab 2,99 € (frei ab 100 €)", add:"In den Warenkorb", ask:"Frage stellen / Angebot anfordern", spec:"Technische Daten", box:"Lieferumfang:", sup:"Support", sup2:"schnelle Antwort", dir:"Lieferant", dir2:"Direktversand", save:"spare", home:"Start", onReq:"Auf Anfrage", req24:"Angebot anfordern (24 h)", b2bNote:"Direkt per Rechnung bestellen oder nach Konfiguration, Leasing und Lieferung fragen." },
+    lt: { brand:"Prekės ženklas", cam:"Kamera / jutikliai", wt:"Svoris", time:"Skrydžio laikas", rng:"Nuotolis", cls:"ES klasė", noCls:"Be klasės", del:"Pristatymas", days:"darbo dienos", free:"nemokamas pristatymas", from299:"pristatymas nuo 2,99 € (nemokamas nuo 100 €)", add:"Į krepšelį", ask:"Klausti / Prašyti pasiūlymo", spec:"Techninės specifikacijos", box:"Komplektacija:", sup:"Pagalba", sup2:"greitas atsakymas", dir:"Tiekėjas", dir2:"tiesioginis siuntimas", save:"sutaupyk", home:"Pradžia", onReq:"Pagal užklausą", req24:"Prašyti pasiūlymo (24 val.)", b2bNote:"Galima užsakyti iš karto pagal sąskaitą arba pasikonsultuoti dėl komplektacijos ir pristatymo." },
+    ee: { brand:"Bränd", cam:"Kaamera / andurid", wt:"Kaal", time:"Lennuaeg", rng:"Ulatus", cls:"EL klass", noCls:"Märgistuseta", del:"Tarne", days:"tööpäeva", free:"tasuta tarne", from299:"tarne alates 2,99 € (tasuta alates 100 €)", add:"Lisa ostukorvi", ask:"Küsi küsimus / pakkumist", spec:"Tehnilised andmed", box:"Komplektis:", sup:"Tugi", sup2:"kiire vastus", dir:"Tarnija", dir2:"otsetarne", save:"säästa", home:"Avaleht", onReq:"Päringu alusel", req24:"Küsi pakkumist (24 h)", b2bNote:"Tellige otse arvega või küsige komplektsuse ja tarne kohta." },
+    ru: { brand:"Бренд", cam:"Камера / сенсоры", wt:"Вес", time:"Время полёта", rng:"Дальность", cls:"Класс ЕС", noCls:"Без класса", del:"Доставка", days:"раб. дней", free:"бесплатная доставка", from299:"доставка от 2,99 € (бесплатно от 100 €)", add:"В корзину", ask:"Задать вопрос / Запросить цену", spec:"Технические характеристики", box:"Комплектация:", sup:"Поддержка", sup2:"быстрый ответ", dir:"Поставщик", dir2:"прямая доставка", save:"скидка", home:"Главная", onReq:"По запросу", req24:"Запросить цену (24 ч)", b2bNote:"Можно заказать сразу по счёту или уточнить комплектацию и доставку." }
+  };
+  const u = UI[lang] || UI.en;
+  const SPEC_LBL = {
+    en: { "Kamera":"Camera","Kameras":"Cameras","Video / foto":"Video / photo","Video":"Video","Stabilizācija":"Stabilization","Gimbal":"Gimbal","Šķēršļu sensori":"Obstacle sensing","Vējnoturība":"Wind resistance","Akumulators":"Battery","Akumulatori":"Batteries","Atmiņa":"Storage","Iebūvētā atmiņa":"Internal storage","Vadība":"Control","Video pārraide":"Video transmission","Navigācija":"Navigation","Motori":"Motors","Drošība":"Safety","Pults":"Controller","Aizsardzība":"Protection","Savietojamība":"Compatibility","Maks. celtspēja":"Max payload","Maks. kravnesība":"Max payload","Smidzināšanas tvertne":"Spray tank","Plūsmas ātrums":"Flow rate","Smidzināšanas platums":"Spray width","Izkliedes kravnesība":"Spreading payload","Svars / MTOW":"Weight / MTOW","Barošana":"Power","Kravas sistēma":"Cargo system","Konstrukcija":"Frame","Termokamera":"Thermal camera","Precizitāte":"Accuracy","Materiāls":"Material","Ietilpība":"Capacity","Parametri":"Parameters" },
+    de: { "Kamera":"Kamera","Kameras":"Kameras","Video / foto":"Video / Foto","Video":"Video","Stabilizācija":"Stabilisierung","Gimbal":"Gimbal","Šķēršļu sensori":"Hinderniserkennung","Vējnoturība":"Windwiderstand","Akumulators":"Akku","Akumulatori":"Akkus","Atmiņa":"Speicher","Iebūvētā atmiņa":"Interner Speicher","Vadība":"Steuerung","Video pārraide":"Videoübertragung","Navigācija":"Navigation","Motori":"Motoren","Drošība":"Sicherheit","Pults":"Fernsteuerung","Aizsardzība":"Schutzklasse","Savietojamība":"Kompatibilität","Maks. celtspēja":"Max. Nutzlast","Maks. kravnesība":"Max. Nutzlast","Smidzināšanas tvertne":"Sprühtank","Plūsmas ātrums":"Durchflussrate","Smidzināšanas platums":"Sprühbreite","Izkliedes kravnesība":"Streukapazität","Svars / MTOW":"Gewicht / MTOW","Barošana":"Stromversorgung","Kravas sistēma":"Frachtsystem","Konstrukcija":"Rahmen","Termokamera":"Wärmebildkamera","Precizitāte":"Genauigkeit","Materiāls":"Material","Ietilpība":"Kapazität","Parametri":"Parameter" },
+    lt: { "Kamera":"Kamera","Kameras":"Kameros","Video / foto":"Video / foto","Video":"Video","Stabilizācija":"Stabilizacija","Gimbal":"Gimbalas","Šķēršļu sensori":"Kliūčių jutikliai","Vējnoturība":"Atsparumas vėjui","Akumulators":"Baterija","Akumulatori":"Baterijos","Atmiņa":"Atmintis","Iebūvētā atmiņa":"Vidinė atmintis","Vadība":"Valdymas","Video pārraide":"Vaizdo perdavimas","Navigācija":"Navigacija","Motori":"Varikliai","Drošība":"Saugumas","Pults":"Pultas","Aizsardzība":"Apsauga","Savietojamība":"Suderinamumas","Maks. celtspēja":"Maks. keliamoji galia","Maks. kravnesība":"Maks. apkrova","Smidzināšanas tvertne":"Purškimo bakas","Plūsmas ātrums":"Srautas","Smidzināšanas platums":"Purškimo plotis","Izkliedes kravnesība":"Barstymo talpa","Svars / MTOW":"Svoris / MTOW","Barošana":"Maitinimas","Kravas sistēma":"Krovinio sistema","Konstrukcija":"Konstrukcija","Termokamera":"Termokamera","Precizitāte":"Tikslumas","Materiāls":"Medžiaga","Ietilpība":"Talpa","Parametri":"Parametrai" },
+    ee: { "Kamera":"Kaamera","Kameras":"Kaamerad","Video / foto":"Video / foto","Video":"Video","Stabilizācija":"Stabiliseerimine","Gimbal":"Gimbal","Šķēršļu sensori":"Takistusandurid","Vējnoturība":"Tuulekindlus","Akumulators":"Aku","Akumulatori":"Akud","Atmiņa":"Mälu","Iebūvētā atmiņa":"Sisemälu","Vadība":"Juhtimine","Video pārraide":"Videoülekanne","Navigācija":"Navigatsioon","Motori":"Mootorid","Drošība":"Ohutus","Pults":"Pult","Aizsardzība":"Kaitseklass","Savietojamība":"Ühilduvus","Maks. celtspēja":"Maks. kandevõime","Maks. kravnesība":"Maks. kandevõime","Smidzināšanas tvertne":"Pritsimispaak","Plūsmas ātrums":"Voolukiirus","Smidzināšanas platums":"Pritsimislaius","Izkliedes kravnesība":"Külvimaht","Svars / MTOW":"Kaal / MTOW","Barošana":"Toide","Kravas sistēma":"Kaubasüsteem","Konstrukcija":"Raam","Termokamera":"Termokaamera","Precizitāte":"Täpsus","Materiāls":"Materjal","Ietilpība":"Mahutavus","Parametri":"Parameetrid" },
+    ru: { "Kamera":"Камера","Kameras":"Камеры","Video / foto":"Видео / фото","Video":"Видео","Stabilizācija":"Стабилизация","Gimbal":"Подвес","Šķēršļu sensori":"Датчики препятствий","Vējnoturība":"Ветроустойчивость","Akumulators":"Аккумулятор","Akumulatori":"Аккумуляторы","Atmiņa":"Память","Iebūvētā atmiņa":"Встроенная память","Vadība":"Управление","Video pārraide":"Передача видео","Navigācija":"Навигация","Motori":"Моторы","Drošība":"Безопасность","Pults":"Пульт","Aizsardzība":"Защита","Savietojamība":"Совместимость","Maks. celtspēja":"Макс. грузоподъёмность","Maks. kravnesība":"Макс. нагрузка","Smidzināšanas tvertne":"Бак опрыскивателя","Plūsmas ātrums":"Расход жидкости","Smidzināšanas platums":"Ширина опрыскивания","Izkliedes kravnesība":"Разбрасывание","Svars / MTOW":"Вес / MTOW","Barošana":"Питание","Kravas sistēma":"Грузовая система","Konstrukcija":"Рама","Termokamera":"Тепловизор","Precizitāte":"Точность","Materiāls":"Материал","Ietilpība":"Вместимость","Parametri":"Параметры" }
+  };
+  const trLbl = k => (SPEC_LBL[lang] && SPEC_LBL[lang][k]) || (lang !== "lv" && SPEC_LBL.en[k]) || k;
+
   const isDrone = !["accessories", "services"].includes(p.cat);
   const extra = (window.PRODUCT_SPECS && window.PRODUCT_SPECS[p.id]) || null;
   const rows = [
-    [lv ? "Zīmols" : "Brand", p.brand],
-    p.cam && p.cam !== "—" && [lv ? "Kamera / sensori" : "Camera / sensors", p.cam],
-    p.weight && [lv ? "Svars" : "Weight", p.weight >= 1000 ? (p.weight / 1000).toFixed(2).replace(/\.00$/, "") + " kg" : p.weight + " g"],
-    p.time && [lv ? "Lidojuma laiks" : "Flight time", p.time + " min"],
-    p.range && [lv ? "Signāla attālums" : "Range", p.range + " km"],
-    isDrone && [lv ? "ES klase" : "EU class", p.cls || (lv ? "Nav marķējuma" : "Not labelled")],
-    ...(extra ? extra.rows : []),
-    [lv ? "Piegāde" : "Delivery", p.days + (lv ? " darba dienas" : " business days")]
+    [u.brand, p.brand],
+    p.cam && p.cam !== "—" && [u.cam, p.cam],
+    p.weight && [u.wt, p.weight >= 1000 ? (p.weight / 1000).toFixed(2).replace(/\.00$/, "") + " kg" : p.weight + " g"],
+    p.time && [u.time, p.time + " min"],
+    p.range && [u.rng, p.range + " km"],
+    isDrone && [u.cls, p.cls || u.noCls],
+    ...(extra ? extra.rows.map(r => [trLbl(r[0]), r[1]]) : []),
+    [u.del, p.days + " " + u.days]
   ].filter(Boolean);
 
   const law = p.cls === "C0" || (p.weight && p.weight < 250)
@@ -47,19 +65,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const old = p.msrp && p.msrp - pr >= 5 && !p.b2b;
   const buy = p.quoteOnly
-    ? `<div class="price">${lv ? "Pēc pieprasījuma" : "On request"}</div>
-       <a class="btn btn-pri btn-block" href="b2b.html?p=${p.id}">${lv ? "Pieprasīt piedāvājumu (24 h)" : "Request a quote (24 h)"} →</a>`
-    : `<div class="price">${fmt(pr)}${old ? `<span class="old">${fmt(p.msrp)}</span>` : ""}${old ? `<small>${lv ? "ietaupi" : "save"} ${fmt(p.msrp - pr)}</small>` : ""}</div>
+    ? `<div class="price">${u.onReq}</div>
+       <a class="btn btn-pri btn-block" href="b2b.html?p=${p.id}">${u.req24} →</a>`
+    : `<div class="price">${fmt(pr)}${old ? `<span class="old">${fmt(p.msrp)}</span>` : ""}${old ? `<small>${u.save} ${fmt(p.msrp - pr)}</small>` : ""}</div>
        <div style="display:flex;gap:10px">
          <div class="qty" style="margin:0"><button id="qm">−</button><span id="qv">1</span><button id="qp">+</button></div>
-         <button class="btn btn-pri" style="flex:1" id="addBtn">${lv ? "Pievienot grozam" : "Add to cart"}</button>
+         <button class="btn btn-pri" style="flex:1" id="addBtn">${u.add}</button>
        </div>
-       <a class="btn btn-block" href="b2b.html?p=${p.id}#quote">💬 ${lv ? "Uzdot jautājumu / Pieprasīt piedāvājumu" : "Ask a question / Request a quote"}</a>
-       <div class="ship" style="color:var(--c3);font-size:14px">● ${lv ? "Piegāde" : "Delivery"}: ${p.days} ${lv ? "darba dienas" : "business days"} · ${pr >= CONFIG.shipping.freeOver ? (lv ? "bezmaksas piegāde" : "free shipping") : (lv ? "piegāde no 2,99 € (bezmaksas no 100 €)" : "shipping from €2.99 (free over €100)")}</div>
-       ${p.b2b ? `<div class="notice info">${lv ? "Var pasūtīt uzreiz ar rēķinu (bankas pārskaitījumu) vai uzdot jautājumu par komplektāciju, līzingu un piegādi." : "Order directly with an invoice (bank transfer) or ask us about configuration, leasing and delivery."}</div>` : ""}`;
+       <a class="btn btn-block" href="b2b.html?p=${p.id}#quote">💬 ${u.ask}</a>
+       <div class="ship" style="color:var(--c3);font-size:14px">● ${u.del}: ${p.days} ${u.days} · ${pr >= CONFIG.shipping.freeOver ? u.free : u.from299}</div>
+       ${p.b2b ? `<div class="notice info">${u.b2bNote}</div>` : ""}`;
 
   $("#pdp").innerHTML = `
-    <div class="breadcrumb" style="padding-top:30px"><a href="index.html">${lv ? "Sākums" : "Home"}</a> / <a href="shop.html?cat=${c.id}">${L(c)}</a> / ${p.name}</div>
+    <div class="breadcrumb" style="padding-top:30px"><a href="index.html">${u.home}</a> / <a href="shop.html?cat=${c.id}">${L(c)}</a> / ${p.name}</div>
     <div class="pdp">
       <div class="gallery"><img referrerpolicy="no-referrer" src="${imgOf(p)}" onerror="this.onerror=null;this.src='${c.img}'" alt="${p.name}"></div>
       <div>
@@ -69,14 +87,14 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="mut" style="margin-top:14px;font-size:17px">${L(p)}</p>
         <div class="buybox">${buy}</div>
         <div class="trust">
-          <div><b>🚚 ${lv ? "Piegāde" : "Delivery"}</b>${p.days} ${lv ? "d." : "d"}</div>
-          <div><b>💬 ${lv ? "Atbalsts" : "Support"}</b>${lv ? "ātra atbilde" : "fast reply"}</div>
-          <div><b>📦 ${lv ? "Piegādātājs" : "Supplier"}</b>${lv ? "tiešā piegāde" : "direct ship"}</div>
+          <div><b>🚚 ${u.del}</b>${p.days} ${AN.t("days")}</div>
+          <div><b>💬 ${u.sup}</b>${u.sup2}</div>
+          <div><b>📦 ${u.dir}</b>${u.dir2}</div>
         </div>
         ${law ? `<div class="notice" style="margin-top:16px">⚖️ ${law} <a href="info.html#likumi" style="text-decoration:underline">${lv ? "Vairāk" : "More"}</a></div>` : ""}
-        <h3 style="margin-top:30px">${lv ? "Tehniskā specifikācija" : "Technical specifications"}</h3>
+        <h3 style="margin-top:30px">${u.spec}</h3>
         <table class="spec-table">${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
-        ${extra && extra.box ? `<div class="notice info" style="margin-top:16px">📦 <b>${lv ? "Kas ir komplektā:" : "In the box:"}</b> ${extra.box}</div>` : ""}
+        ${extra && extra.box ? `<div class="notice info" style="margin-top:16px">📦 <b>${u.box}</b> ${extra.box}</div>` : ""}
         ${p.cam && p.cam.includes("*") ? `<p class="dim" style="font-size:12px;margin-top:8px">* ${lv ? "Ražotāja norādītā izšķirtspēja; reālā video kvalitāte var būt zemāka." : "Manufacturer-stated resolution; actual video quality may be lower."}</p>` : ""}
       </div>
     </div>`;

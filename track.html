@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Izsekot sūtījumu | AERONORD</title>
+<meta name="description" content="Izseko sava drona vai aksesuāru pasūtījuma piegādi — 17TRACK, Omniva, DPD.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body data-page="track">
+<div class="container" style="max-width:760px;padding:60px 0 80px">
+  <div class="panel glow">
+    <div class="eyebrow" data-en="Order tracking">Pasūtījuma izsekošana</div>
+    <h1 style="font-size:clamp(30px,4vw,46px);margin-bottom:12px" data-en="Track your shipment">Izseko savu sūtījumu</h1>
+    <p class="mut" data-en="Enter the tracking number you received by email and choose a carrier below.">Ievadi izsekošanas numuru, kuru saņēmi e-pastā, un izvēlies kurjeru.</p>
+
+    <form id="trackForm" style="display:grid;gap:14px;margin-top:24px">
+      <div class="field">
+        <label data-en="Tracking number">Izsekošanas numurs</label>
+        <input id="trackNo" required placeholder="Piem.: CC123456789LV / 01234567890123" autocomplete="off">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+        <button type="button" class="btn btn-pri" data-carrier="17track">🌍 17TRACK (Visi kurjeri)</button>
+        <button type="button" class="btn" data-carrier="omniva">📦 Omniva</button>
+        <button type="button" class="btn" data-carrier="dpd">🚚 DPD</button>
+      </div>
+    </form>
+
+    <div class="notice info" style="margin-top:24px" data-en="Tip: Tracking numbers usually activate within 24–48 hours after dispatch. If you have any questions, click the 💬 chat button in the bottom-right corner.">
+      Padoms: izsekošanas numurs parasti aktivizējas 24–48 h laikā pēc nosūtīšanas. Ja rodas jautājumi, raksti mums 💬 čata lodziņā apakšējā stūrī!
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js?v=5"></script>
+<script src="js/products.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { $, $$, toast, lang } = AN;
+  const input = $("#trackNo");
+  const q = new URLSearchParams(location.search).get("no");
+  if (q) input.value = q;
+
+  const urls = {
+    "17track": n => "https://t.17track.net/en#nums=" + encodeURIComponent(n),
+    "omniva":  n => "https://www.omniva.lv/privats/sutijuma_atrasanas_vieta?barcode=" + encodeURIComponent(n),
+    "dpd":     n => "https://tracking.dpd.de/status/lv_LV/parcel/" + encodeURIComponent(n)
+  };
+  $$("[data-carrier]").forEach(b => b.onclick = () => {
+    const n = input.value.trim();
+    if (!n) { toast(lang === "lv" ? "Ievadi izsekošanas numuru!" : "Enter a tracking number!"); input.focus(); return; }
+    window.open(urls[b.dataset.carrier](n), "_blank", "noopener");
+  });
+});
+</script>
+</body>
+</html>

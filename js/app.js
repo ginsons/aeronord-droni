@@ -30,7 +30,8 @@
       viewAll: "Skatīt visus", continue: "Turpināt iepirkties", total: "Kopā", shipping: "Piegāde", free: "Bezmaksas",
       footAbout: "Moderns dronu veikals Baltijai. Droni no iesācēju līdz industriālajiem — piegāde no ES noliktavām 3–9 dienās.",
       fShop: "Veikals", fHelp: "Palīdzība", fCompany: "Uzņēmums", terms: "Lietošanas noteikumi", privacy: "Privātuma politika",
-      shippingReturns: "Piegāde un atgriešana", rules: "Dronu likumi Latvijā", faq: "BUJ", b2b: "Biznesa klientiem", contact: "Kontakti"
+      shippingReturns: "Piegāde un atgriešana", rules: "Dronu likumi Latvijā", faq: "BUJ", b2b: "Biznesa klientiem", contact: "Kontakti", track: "Izsekot sūtījumu",
+      cookieMsg: "Mēs izmantojam tehniskās sīkdatnes veikala grozam un valodas izvēlei.", cookieOk: "Piekrītu", cookieMore: "Privātuma politika"
     },
     en: {
       shop: "Shop", drones: "Drones", fpv: "FPV", enterprise: "Enterprise", agro: "Agri", accessories: "Accessories", info: "Help",
@@ -42,7 +43,8 @@
       viewAll: "View all", continue: "Continue shopping", total: "Total", shipping: "Shipping", free: "Free",
       footAbout: "A modern drone store for the Baltics. From beginner to enterprise — shipped from EU warehouses in 3–9 days.",
       fShop: "Shop", fHelp: "Help", fCompany: "Company", terms: "Terms of service", privacy: "Privacy policy",
-      shippingReturns: "Shipping & returns", rules: "Drone rules in Latvia", faq: "FAQ", b2b: "For business", contact: "Contact"
+      shippingReturns: "Shipping & returns", rules: "Drone rules in Latvia", faq: "FAQ", b2b: "For business", contact: "Contact", track: "Track shipment",
+      cookieMsg: "We use essential cookies for your shopping cart and language preference.", cookieOk: "Accept", cookieMore: "Privacy policy"
     },
     de: {
       shop: "Shop", drones: "Drohnen", fpv: "FPV", enterprise: "Industrie", agro: "Agrar", accessories: "Zubehör", info: "Hilfe",
@@ -54,7 +56,8 @@
       viewAll: "Alle ansehen", continue: "Weiter einkaufen", total: "Gesamt", shipping: "Versand", free: "Kostenlos",
       footAbout: "Moderner Drohnen-Shop für Europa. Von Einsteiger- bis zu Industrie- und Lastdrohnen — Lieferung in 3–7 Tagen.",
       fShop: "Shop", fHelp: "Hilfe", fCompany: "Unternehmen", terms: "AGB", privacy: "Datenschutz",
-      shippingReturns: "Versand & Rückgabe", rules: "Drohnenregeln", faq: "FAQ", b2b: "Für Unternehmen", contact: "Kontakt"
+      shippingReturns: "Versand & Rückgabe", rules: "Drohnenregeln", faq: "FAQ", b2b: "Für Unternehmen", contact: "Kontakt", track: "Sendung verfolgen",
+      cookieMsg: "Wir verwenden technisch notwendige Cookies für Warenkorb und Sprache.", cookieOk: "Akzeptieren", cookieMore: "Datenschutz"
     },
     lt: {
       shop: "Parduotuvė", drones: "Dronai", fpv: "FPV", enterprise: "Pramoniniai", agro: "Agro", accessories: "Priedai", info: "Pagalba",
@@ -66,7 +69,8 @@
       viewAll: "Žiūrėti visus", continue: "Tęsti apsipirkimą", total: "Iš viso", shipping: "Pristatymas", free: "Nemokamas",
       footAbout: "Moderni dronų parduotuvė Baltijai. Nuo pradedančiųjų iki pramoninių ir krovininių dronų — pristatymas per 3–7 dienas.",
       fShop: "Parduotuvė", fHelp: "Pagalba", fCompany: "Įmonė", terms: "Sąlygos", privacy: "Privatumo politika",
-      shippingReturns: "Pristatymas ir grąžinimas", rules: "Dronų taisyklės", faq: "DUK", b2b: "Verslui", contact: "Kontaktai"
+      shippingReturns: "Pristatymas ir grąžinimas", rules: "Dronų taisyklės", faq: "DUK", b2b: "Verslui", contact: "Kontaktai", track: "Sekti siuntą",
+      cookieMsg: "Naudojame būtinus slapukus krepšeliui ir kalbos pasirinkimui.", cookieOk: "Sutinku", cookieMore: "Privatumas"
     },
     ee: {
       shop: "Pood", drones: "Droonid", fpv: "FPV", enterprise: "Tööstus", agro: "Agro", accessories: "Tarvikud", info: "Abi",
@@ -78,7 +82,8 @@
       viewAll: "Vaata kõiki", continue: "Jätka ostlemist", total: "Kokku", shipping: "Tarne", free: "Tasuta",
       footAbout: "Moodne droonipood Baltikumis. Algajatest tööstus- ja kaubadroonideni — tarne 3–7 päevaga.",
       fShop: "Pood", fHelp: "Abi", fCompany: "Ettevõte", terms: "Kasutustingimused", privacy: "Privaatsuspoliitika",
-      shippingReturns: "Tarne ja tagastus", rules: "Droonireeglid", faq: "KKK", b2b: "Ärikliendile", contact: "Kontakt"
+      shippingReturns: "Tarne ja tagastus", rules: "Droonireeglid", faq: "KKK", b2b: "Ärikliendile", contact: "Kontakt", track: "Jälgi saadetist",
+      cookieMsg: "Kasutame vajalikke küpsiseid ostukorvi ja keelevaliku salvestamiseks.", cookieOk: "Nõustun", cookieMore: "Privaatsus"
     },
     ru: {
       shop: "Магазин", drones: "Дроны", fpv: "FPV", enterprise: "Промышленные", agro: "Агро", accessories: "Аксессуары", info: "Помощь",
@@ -90,7 +95,8 @@
       viewAll: "Смотреть все", continue: "Продолжить покупки", total: "Итого", shipping: "Доставка", free: "Бесплатно",
       footAbout: "Современный магазин дронов для Балтии и Европы. От любительских до промышленных и грузовых дронов — доставка за 3–7 дней.",
       fShop: "Магазин", fHelp: "Помощь", fCompany: "Компания", terms: "Условия", privacy: "Конфиденциальность",
-      shippingReturns: "Доставка и возврат", rules: "Правила полётов", faq: "FAQ", b2b: "Для бизнеса", contact: "Контакты"
+      shippingReturns: "Доставка и возврат", rules: "Правила полётов", faq: "FAQ", b2b: "Для бизнеса", contact: "Контакты", track: "Отследить посылку",
+      cookieMsg: "Мы используем технические файлы cookie для корзины и выбора языка.", cookieOk: "Принять", cookieMore: "Конфиденциальность"
     }
   };
   const LANG_OPTS = [["lv","LV"],["en","EN"],["de","DE"],["lt","LT"],["ee","EE"],["ru","RU"]];
@@ -441,6 +447,7 @@
             <div class="pay-icons"><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>SEPA</span></div></div>
           <div><h5>${t("fShop")}</h5><ul>${CATEGORIES.map(c => `<li><a href="${c.b2b ? "b2b.html" : "shop.html?cat=" + c.id}">${L(c)}</a></li>`).join("")}</ul></div>
           <div><h5>${t("fHelp")}</h5><ul>
+            <li><a href="track.html">${t("track")}</a></li>
             <li><a href="info.html#piegade">${t("shippingReturns")}</a></li><li><a href="info.html#likumi">${t("rules")}</a></li>
             <li><a href="info.html#buj">${t("faq")}</a></li><li><a href="b2b.html">${t("b2b")}</a></li></ul></div>
           <div><h5>${t("fCompany")}</h5><ul>
@@ -456,6 +463,11 @@
         <div class="drawer-foot" id="cartFoot"></div>
       </aside>
       <div class="toast" id="toast"></div>
+      ${!localStorage.getItem("an_cookie") ? `
+      <div class="cookie-bar" id="cookieBar">
+        <span>🍪 ${t("cookieMsg")} <a href="info.html#privatums" style="text-decoration:underline;color:var(--c1)">${t("cookieMore")}</a></span>
+        <button class="btn btn-pri btn-sm" id="cookieOk">${t("cookieOk")}</button>
+      </div>` : ""}
       ${page !== "admin" ? `
       <button class="chat-fab" id="chatFab" aria-label="Chat">💬</button>
       <div class="chat-box" id="chatBox">
@@ -476,6 +488,7 @@
     $("#overlay").onclick = closeCart;
     $("#burger").onclick = () => $("#navLinks").classList.toggle("open");
     $("#langBtn").onchange = e => { localStorage.setItem("an_lang", e.target.value); location.reload(); };
+    if ($("#cookieOk")) $("#cookieOk").onclick = () => { localStorage.setItem("an_cookie", "1"); $("#cookieBar").remove(); };
     if ($("#chatFab")) {
       $("#chatFab").onclick = () => $("#chatBox").classList.toggle("on");
       $("#chatClose").onclick = () => $("#chatBox").classList.remove("on");
