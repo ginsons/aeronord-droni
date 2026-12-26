@@ -73,7 +73,11 @@ header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px) saturate(
 .hero-visual .ring.r2{inset:18%;animation-duration:40s;animation-direction:reverse;border-style:solid;border-color:rgba(34,211,238,.18)}
 .hero-visual .glow{position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.45),rgba(34,211,238,.15) 45%,transparent 70%);filter:blur(30px)}
 .hero-visual img,.hero-visual svg.drone{position:relative;width:88%;animation:hover 6s ease-in-out infinite;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))}
-.hero-visual img.hero-photo{width:84%;aspect-ratio:1/1;object-fit:cover;border-radius:32px;border:1px solid rgba(34,211,238,.28);box-shadow:0 30px 70px -20px rgba(0,0,0,.85),0 0 60px -20px rgba(34,211,238,.35)}
+.hero-stage{position:relative;width:84%;aspect-ratio:1/1;border-radius:32px;overflow:hidden;border:1px solid rgba(34,211,238,.32);box-shadow:0 30px 70px -20px rgba(0,0,0,.85),0 0 60px -20px rgba(34,211,238,.35);animation:hover 5.5s ease-in-out infinite}
+.hero-stage img.hero-photo{width:100%;height:100%;object-fit:cover;animation:none;filter:none}
+.rotor{position:absolute;width:30%;aspect-ratio:1/1;border-radius:50%;border:2px dashed rgba(34,211,238,.65);background:radial-gradient(circle,rgba(34,211,238,.22),transparent 65%);pointer-events:none;animation:spin .32s linear infinite;box-shadow:0 0 18px rgba(34,211,238,.45)}
+.rotor::after{content:"";position:absolute;inset:22%;border-radius:50%;border-top:2px solid rgba(139,92,246,.85);border-bottom:2px solid rgba(34,211,238,.85)}
+.rt1{top:10%;left:12%} .rt2{top:14%;right:10%;animation-direction:reverse} .rt3{bottom:20%;left:10%;animation-direction:reverse} .rt4{bottom:16%;right:12%}
 .float-card{position:absolute;background:rgba(13,20,36,.78);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:var(--sh);animation:hover 7s ease-in-out infinite}
 .float-card b{display:block;font-size:16px;font-family:var(--head)}
 .fc1{top:12%;left:-2%} .fc2{bottom:14%;right:0;animation-delay:-3s} .fc3{bottom:4%;left:8%;animation-delay:-1.5s}
