@@ -342,7 +342,7 @@
     $("#cartFoot").innerHTML = `
       <div style="font-size:13px" class="mut">${left > 0 ? `${t("freeShipLeft")} <b style="color:var(--txt)">${fmt(left)}</b>` : t("freeShipOk")}</div>
       <div class="progress"><i style="width:${Math.min(100, sub / CONFIG.shipping.freeOver * 100)}%"></i></div>
-      <div class="row"><span class="mut">${t("subtotal")} <small>(${t("vatIncl")})</small></span><span class="total">${fmt(sub)}</span></div>
+      <div class="row"><span class="mut">${t("subtotal")}</span><span class="total">${fmt(sub)}</span></div>
       <a class="btn btn-pri btn-block" href="checkout.html">${t("checkout")} →</a>`;
     $$("[data-q]", body).forEach(b => b.onclick = () => { const it = Cart.items.find(i => i.id === b.dataset.q); Cart.set(b.dataset.q, it.q + +b.dataset.d); });
     $$("[data-rm]", body).forEach(b => b.onclick = () => Cart.set(b.dataset.rm, 0));
@@ -365,7 +365,7 @@
     const priceHtml = p.quoteOnly
       ? `<div class="price" style="font-size:18px">${t("requestQuote")}</div>`
       : p.b2b
-        ? `<div class="price"><small>${t("from")}</small>${fmt(Math.round(pr.price / (1 + CONFIG.vatRate)))}<small>${t("vatExcl")}</small></div>`
+        ? `<div class="price"><small>${t("from")}</small>${fmt(Math.round(pr.price))}</div>`
         : `<div class="price">${fmt(pr.price)}${showOld ? `<span class="old">${fmt(p.msrp)}</span>` : ""}</div>`;
     const specs = [];
     if (p.time) specs.push(`⏱ ${p.time} ${t("min")}`);

@@ -45,14 +45,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const buy = p.quoteOnly
     ? `<div class="price">${lv ? "Pēc pieprasījuma" : "On request"}</div>
        <a class="btn btn-pri btn-block" href="b2b.html?p=${p.id}">${lv ? "Pieprasīt piedāvājumu (24 h)" : "Request a quote (24 h)"} →</a>`
-    : `<div class="price">${fmt(pr)}${old ? `<span class="old">${fmt(p.msrp)}</span>` : ""}<small>${lv ? "ar PVN" : "incl. VAT"}${p.b2b ? ` · ${fmt(Math.round(pr / (1 + CONFIG.vatRate)))} ${lv ? "bez PVN" : "excl. VAT"}` : ""}${old ? ` · ${lv ? "ietaupi" : "save"} ${fmt(p.msrp - pr)}` : ""}</small></div>
+    : `<div class="price">${fmt(pr)}${old ? `<span class="old">${fmt(p.msrp)}</span>` : ""}${old ? `<small>${lv ? "ietaupi" : "save"} ${fmt(p.msrp - pr)}</small>` : ""}</div>
        <div style="display:flex;gap:10px">
          <div class="qty" style="margin:0"><button id="qm">−</button><span id="qv">1</span><button id="qp">+</button></div>
          <button class="btn btn-pri" style="flex:1" id="addBtn">${lv ? "Pievienot grozam" : "Add to cart"}</button>
        </div>
        <a class="btn btn-block" href="b2b.html?p=${p.id}#quote">💬 ${lv ? "Uzdot jautājumu / Pieprasīt piedāvājumu" : "Ask a question / Request a quote"}</a>
        <div class="ship" style="color:var(--c3);font-size:14px">● ${lv ? "Piegāde" : "Delivery"}: ${p.days} ${lv ? "darba dienas" : "business days"} · ${pr >= CONFIG.shipping.freeOver ? (lv ? "bezmaksas piegāde" : "free shipping") : (lv ? "piegāde no 2,99 € (bezmaksas no 100 €)" : "shipping from €2.99 (free over €100)")}</div>
-       ${p.b2b ? `<div class="notice info">${lv ? "Var pasūtīt uzreiz ar PVN rēķinu (bankas pārskaitījumu) vai uzdot jautājumu par komplektāciju, līzingu un piegādi." : "Order directly with a VAT invoice (bank transfer) or ask us about configuration, leasing and delivery."}</div>` : ""}`;
+       ${p.b2b ? `<div class="notice info">${lv ? "Var pasūtīt uzreiz ar rēķinu (bankas pārskaitījumu) vai uzdot jautājumu par komplektāciju, līzingu un piegādi." : "Order directly with an invoice (bank transfer) or ask us about configuration, leasing and delivery."}</div>` : ""}`;
 
   $("#pdp").innerHTML = `
     <div class="breadcrumb" style="padding-top:30px"><a href="index.html">${lv ? "Sākums" : "Home"}</a> / <a href="shop.html?cat=${c.id}">${L(c)}</a> / ${p.name}</div>

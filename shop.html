@@ -13,7 +13,7 @@
   <div class="page-head">
     <div class="breadcrumb"><a href="index.html" data-en="Home">Sākums</a> / <span id="crumb" data-en="Shop">Veikals</span></div>
     <h1 id="title" data-en="All drones">Visi droni</h1>
-    <p class="mut" id="subtitle" data-en="Everything ships from EU warehouses. Prices include VAT.">Viss tiek sūtīts no ES noliktavām. Cenas ar PVN.</p>
+    <p class="mut" id="subtitle" data-en="All prices are shown in EUR.">Visas cenas norādītas EUR.</p>
   </div>
   <div class="chips" id="catChips"></div>
   <div class="shop">
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const c = CATEGORIES.find(x => x.id === S.cat);
     $("#title").textContent = c ? L(c) : (lang === "lv" ? "Visi droni" : "All drones");
     $("#crumb").textContent = c ? L(c) : (lang === "lv" ? "Veikals" : "Shop");
-    if (c && c.b2b) $("#subtitle").innerHTML = lang === "lv" ? 'Cenas bez PVN, orientējošas. <a class="grad-txt" href="b2b.html">Pieprasi piedāvājumu →</a>' : 'Indicative prices excl. VAT. <a class="grad-txt" href="b2b.html">Request a quote →</a>';
+    if (c && c.b2b) $("#subtitle").innerHTML = lang === "lv" ? 'Orientējošas cenas. <a class="grad-txt" href="b2b.html">Pieprasi piedāvājumu →</a>' : 'Indicative prices. <a class="grad-txt" href="b2b.html">Request a quote →</a>';
     const q = S.q.trim().toLowerCase();
     let list = all.filter(p =>
       (S.cat === "all" ? true : p.cat === S.cat) &&

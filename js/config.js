@@ -10,14 +10,14 @@
     company: {
       name: "SIA AERONORD",            // ← ieraksti savu uzņēmuma nosaukumu
       regNo: "4000XXXXXXX",            // ← reģ. nr.
-      vatNo: "LV4000XXXXXXX",          // ← PVN nr. (ja ir)
+      vatNo: "",                        // ← atstāj tukšu, ja neesi PVN maksātājs
       address: "Rīga, Latvija",
       email: "info@aeronord.lv",
       phone: "+371 2X XXX XXX",
       bank: { name: "Swedbank", iban: "LV00HABA0000000000000", swift: "HABALV22" }
     },
     currency: "EUR",
-    vatRate: 0.21,                      // Latvijas PVN — cenas lapā rādām AR PVN
+    vatRate: 0,                         // 0 = ne-PVN maksātājs (cenas veikalā bez PVN atzīmēm)
 
     /* ---------- TAVS UZCENOJUMS ----------
        Uzcenojums % tiek piemērots piegādātāja cenai (AliExpress EU noliktava, ar PVN).

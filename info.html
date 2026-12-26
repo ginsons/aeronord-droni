@@ -52,7 +52,7 @@
   <section id="buj" class="co-box">
     <h2 style="margin-bottom:14px" data-en="❓ Frequently asked questions">❓ Biežāk uzdotie jautājumi</h2>
     <div class="faq">
-      <details><summary data-en="Is the price shown on the website final?">Vai veikalā norādītā cena ir galīgā?</summary><p data-en="Yes. Prices for consumer drones include 21% VAT; B2B enterprise items clearly display both VAT-included and VAT-excluded prices.">Jā. Patērētāju dronu cenās ir iekļauts 21% PVN; B2B industriālajām iekārtām skaidri norādīta cena gan ar PVN, gan bez PVN.</p></details>
+      <details><summary data-en="Is the price shown on the website final?">Vai veikalā norādītā cena ir galīgā?</summary><p data-en="Yes. All prices shown on the website are in EUR and are final.">Jā. Visas veikalā norādītās cenas ir galīgās cenas EUR.</p></details>
       <details><summary data-en="What happens if a drone arrives defective?">Ko darīt, ja drons atnāk bojāts?</summary><p data-en="Contact us within 48 hours with photos/video of the packaging and item. We arrange a replacement or full refund.">Sazinies ar mums 48 h laikā, pievienojot foto/video. Nodrošināsim nomaiņu vai pilnu naudas atmaksu.</p></details>
       <details><summary data-en="Can I fly my drone in the city?">Vai ar dronu drīkst lidot pilsētā?</summary><p data-en="With C0 (<250 g) drones you can fly in A1 zones if airspace.lv shows no restriction and you don't fly over crowds or private property without consent.">Ar C0 (&lt;250 g) dronu drīkst lidot A1 zonās, ja airspace.lv nav ierobežojumu un netiek lidots virs cilvēku pūļiem.</p></details>
     </div>
@@ -62,7 +62,7 @@
   <section id="noteikumi" class="co-box">
     <h2 style="margin-bottom:14px" data-en="📄 Terms of service">📄 Distances līgums un lietošanas noteikumi</h2>
     <p class="mut" id="termsCompany"></p>
-    <p class="mut" style="margin-top:10px" data-en="1. All prices are in EUR and include 21% VAT (unless explicitly marked excl. VAT on B2B enterprise items). 2. AERONORD operates as a dropshipping intermediary — orders are dispatched directly from third-party suppliers. 3. The store does not issue a separate store warranty; all warranty, defect and dispute claims are handled directly under the supplier's platform rules. 4. Returns are handled directly with the supplier for unused, unactivated items in complete original packaging; return shipping is covered by the buyer.">1. Visas cenas norādītas EUR ar 21% PVN (izņemot B2B industriālās preces, kur skaidri norādīts "bez PVN"). 2. Veikals darbojas kā dropshipping starpnieks — pasūtījumi tiek nosūtīti tieši no partneru piegādātājiem. 3. Veikals nesniedz atsevišķu veikala garantiju — visi garantijas, defektu un strīdu jautājumi tiek risināti tieši pie piegādātāja saskaņā ar piegādātāja platformas noteikumiem. 4. Atgriešana notiek tieši pie piegādātāja tikai nelietotai un neaktivizētai precei pilnā oriģinālajā iepakojumā; atgriešanas sūtīšanas izmaksas sedz pircējs.</p>
+    <p class="mut" style="margin-top:10px" data-en="1. All prices are in EUR and are final. 2. AERONORD operates as a dropshipping intermediary — orders are dispatched directly from third-party suppliers. 3. The store does not issue a separate store warranty; all warranty, defect and dispute claims are handled directly under the supplier's platform rules. 4. Returns are handled directly with the supplier for unused, unactivated items in complete original packaging; return shipping is covered by the buyer.">1. Visas cenas norādītas EUR un ir galīgās. 2. Veikals darbojas kā dropshipping starpnieks — pasūtījumi tiek nosūtīti tieši no partneru piegādātājiem. 3. Veikals nesniedz atsevišķu veikala garantiju — visi garantijas, defektu un strīdu jautājumi tiek risināti tieši pie piegādātāja saskaņā ar piegādātāja platformas noteikumiem. 4. Atgriešana notiek tieši pie piegādātāja tikai nelietotai un neaktivizētai precei pilnā oriģinālajā iepakojumā; atgriešanas sūtīšanas izmaksas sedz pircējs.</p>
   </section>
 
   <!-- PRIVĀTUMS -->
@@ -78,7 +78,7 @@
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const c = CONFIG.company;
-  AN.$("#termsCompany").textContent = `${c.name}, reģ. nr. ${c.regNo}, PVN nr. ${c.vatNo}, adrese: ${c.address}, e-pasts: ${c.email}, tālr.: ${c.phone}.`;
+  AN.$("#termsCompany").textContent = `${c.name}, reģ. nr. ${c.regNo}${c.vatNo ? ", PVN nr. " + c.vatNo : ""}, adrese: ${c.address}, e-pasts: ${c.email}, tālr.: ${c.phone}.`;
 });
 </script>
 </body>

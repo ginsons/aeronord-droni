@@ -117,7 +117,7 @@
   <div class="panel glow rv">
     <div class="eyebrow" data-en="For business">Biznesam</div>
     <h3 data-en="Enterprise & agriculture drones">Industriālie & agro droni</h3>
-    <p class="mut" data-en="DJI Matrice 4T/4E, Matrice 400, Dock 3, Agras T25P–T100, XAG. Quote within 24 h, VAT invoice, leasing and EU subsidy advice.">DJI Matrice 4T/4E, Matrice 400, Dock 3, Agras T25P–T100, XAG. Piedāvājums 24 h laikā, PVN rēķins, līzings un ES subsīdiju konsultācija.</p>
+    <p class="mut" data-en="DJI Matrice 4T/4E, Matrice 400, Dock 3, Agras T25P–T100, XAG. Quote within 24 h, invoice, leasing and EU subsidy advice.">DJI Matrice 4T/4E, Matrice 400, Dock 3, Agras T25P–T100, XAG. Piedāvājums 24 h laikā, rēķins, līzings un ES subsīdiju konsultācija.</p>
     <ul class="checklist">
       <li data-en="Inspection, mapping, security, search & rescue">Inspekcijas, kartēšana, apsardze, glābšana</li>
       <li data-en="Spraying & spreading for farms">Smidzināšana un izkliede saimniecībām</li>
@@ -147,7 +147,7 @@
     <details><summary data-en="How long does delivery take?">Cik ilgi jāgaida piegāde?</summary><p data-en="Usually 3–9 business days to an Omniva/DPD locker or your door. You'll receive a tracking number by email.">Parasti 3–9 darba dienas līdz Omniva/DPD pakomātam vai durvīm. Izsekošanas numuru saņemsi e-pastā.</p></details>
     <details><summary data-en="How do warranty and disputes work?">Kā notiek garantija un strīdu risināšana?</summary><p data-en="As a dropshipping intermediary, we do not issue a separate store warranty. All warranty, defect and return claims are handled directly with the supplier under their platform terms.">Kā dropshipping starpnieks mēs nesniedzam atsevišķu veikala garantiju. Visi jautājumi par defektiem, garantiju un atgriešanu tiek risināti tieši pie piegādātāja pēc viņa noteikumiem.</p></details>
     <details><summary data-en="Can I return a drone?">Vai varu atgriezt dronu?</summary><p data-en="Returns are accepted only for unused, unactivated items (not bound to any app/account) in complete original packaging, according to supplier return terms.">Atgriešana ir iespējama tikai nelietotai un neaktivizētai (nav piesaistīta lietotnei vai kontam) precei pilnā oriģinālajā iepakojumā, saskaņā ar piegādātāja noteikumiem.</p></details>
-    <details><summary data-en="Do companies get a VAT invoice?">Vai uzņēmumi saņem PVN rēķinu?</summary><p data-en="Yes. Enter company details at checkout or use the B2B quote form.">Jā. Norādi uzņēmuma rekvizītus noformēšanā vai izmanto B2B piedāvājuma formu.</p></details>
+    <details><summary data-en="Do companies get an invoice?">Vai uzņēmumi saņem rēķinu?</summary><p data-en="Yes. Enter company details at checkout or use the contact form.">Jā. Norādi uzņēmuma rekvizītus noformēšanā vai izmanto kontaktu formu.</p></details>
   </div>
 </div></section>
 
@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const min = Math.min(...items.filter(p => !p.quoteOnly).map(price));
     return `<a href="${c.b2b ? "b2b.html#" + c.id : "shop.html?cat=" + c.id}" class="${layoutCls[c.id] || ""} rv">
       <img src="${c.img}" alt="">${c.b2b ? '<span class="tag-b2b">B2B</span>' : ""}
-      <h3>${L(c)}</h3><small>${items.length} ${lang === "lv" ? "modeļi" : "models"} · ${lang === "lv" ? "no" : "from"} ${fmt(Math.round(c.b2b ? min / 1.21 : min))}${c.b2b ? (lang === "lv" ? " + PVN" : " + VAT") : ""}</small></a>`;
+      <h3>${L(c)}</h3><small>${items.length} ${lang === "lv" ? "modeļi" : "models"} · ${lang === "lv" ? "no" : "from"} ${fmt(Math.round(min))}</small></a>`;
   }).join("");
 
   // Bestsellers

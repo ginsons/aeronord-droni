@@ -18,9 +18,9 @@
           <div class="field"><label data-en="First and last name *">Vārds, uzvārds *</label><input name="name" required autocomplete="name"></div>
           <div class="field"><label data-en="Phone *">Tālrunis *</label><input name="phone" required type="tel" placeholder="+371" autocomplete="tel"></div>
           <div class="field full"><label data-en="Email *">E-pasts *</label><input name="email" required type="email" autocomplete="email"></div>
-          <div class="field full"><label class="chk" style="padding:0"><input type="checkbox" id="isCompany"> <span data-en="Buying as a company (VAT invoice)">Pērku kā uzņēmums (PVN rēķins)</span></label></div>
+          <div class="field full"><label class="chk" style="padding:0"><input type="checkbox" id="isCompany"> <span data-en="Buying as a company (invoice)">Pērku kā uzņēmums (rēķins)</span></label></div>
           <div class="field company" style="display:none"><label data-en="Company name">Uzņēmuma nosaukums</label><input name="company"></div>
-          <div class="field company" style="display:none"><label data-en="Reg. no. / VAT no.">Reģ. nr. / PVN nr.</label><input name="companyReg"></div>
+          <div class="field company" style="display:none"><label data-en="Reg. no.">Reģ. nr.</label><input name="companyReg"></div>
         </div>
       </div>
       <div class="co-box"><h3><i>2</i><span data-en="Delivery">Piegāde</span></h3>
@@ -75,13 +75,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const o = calc();
     $("#sumLines").innerHTML = o.lines.map(l => `<div class="ci" style="grid-template-columns:52px 1fr auto"><img src="${imgOf(byId(l.id))}" style="width:52px;height:52px"><div><h4>${l.name}</h4><span class="mut" style="font-size:13px">${l.q} × ${fmt(l.unit)}</span></div><b>${fmt(l.unit * l.q)}</b></div>`).join("");
     CONFIG.shipping.methods.forEach(m => { const el = $(`[data-sp="${m.id}"]`); el.textContent = (o.subtotal - o.discount) >= CONFIG.shipping.freeOver ? (lv ? "Bezmaksas" : "Free") : fmt(m.price); });
-    const vat = o.total - o.total / (1 + CONFIG.vatRate);
     $("#sumTotals").innerHTML = `
       <div class="row mut"><span>${lv ? "Starpsumma" : "Subtotal"}</span><span>${fmt(o.subtotal)}</span></div>
       ${o.discount ? `<div class="row" style="color:var(--c3)"><span>${lv ? "Atlaide" : "Discount"} (${o.discountCode})</span><span>−${fmt(o.discount)}</span></div>` : ""}
       <div class="row mut"><span>${lv ? "Piegāde" : "Shipping"}</span><span>${o.shipping ? fmt(o.shipping) : (lv ? "Bezmaksas" : "Free")}</span></div>
-      <div class="row" style="margin-top:10px;padding-top:12px;border-top:1px solid var(--line)"><span class="total">${lv ? "Kopā" : "Total"}</span><span class="total">${fmt(o.total)}</span></div>
-      <div class="row dim" style="font-size:12px"><span>${lv ? "t.sk. PVN 21%" : "incl. VAT 21%"}</span><span>${fmt(vat)}</span></div>`;
+      <div class="row" style="margin-top:10px;padding-top:12px;border-top:1px solid var(--line)"><span class="total">${lv ? "Kopā" : "Total"}</span><span class="total">${fmt(o.total)}</span></div>`;
     $("#payBtn").textContent = (form.pay.value === "card" ? (lv ? "Apmaksāt " : "Pay ") : (lv ? "Pasūtīt — " : "Order — ")) + fmt(o.total);
   }
   form.addEventListener("change", render);
