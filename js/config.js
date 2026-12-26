@@ -12,8 +12,8 @@
       regNo: "4000XXXXXXX",            // ← reģ. nr.
       vatNo: "",                        // ← atstāj tukšu, ja neesi PVN maksātājs
       address: "Rīga, Latvija",
-      email: "info@aeronord.lv",
-      phone: "+371 2X XXX XXX",
+      email: "info@clipagentstudio.eu",
+      phone: "",
       bank: { name: "Swedbank", iban: "LV00HABA0000000000000", swift: "HABALV22" }
     },
     currency: "EUR",
@@ -48,8 +48,9 @@
       stripeEnabled: true,                       // kartes / Apple Pay / Google Pay caur Stripe Checkout
       stripeEndpoint: "/.netlify/functions/checkout",
       bankTransferEnabled: true,                 // rēķins + priekšapmaksa
-      // Pasūtījumu e-pasti (bezmaksas): https://web3forms.com → saņem Access Key
-      web3formsKey: ""                            // ← ielīmē atslēgu, tad pasūtījumi nāks uz tavu e-pastu
+      // Pasūtījumu, B2B un čata e-pasti caur FormSubmit (bez atslēgas!) vai Web3Forms
+      formEmail: "info@clipagentstudio.eu",
+      web3formsKey: ""
     },
 
     // Admin paneļa piekļuves PIN (tikai ērtībai — tajā nav slepenu datu, īstās atslēgas glabājas Netlify)

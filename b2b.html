@@ -112,21 +112,11 @@ document.addEventListener("DOMContentLoaded", () => {
     leads.push(lead); localStorage.setItem("an_leads", JSON.stringify(leads));
 
     const btn = $("#b2bBtn"); btn.disabled = true; btn.textContent = lv ? "Nosūta…" : "Sending…";
-    if (CONFIG.payments.web3formsKey) {
-      try {
-        await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: CONFIG.payments.web3formsKey,
-            subject: `🏢 B2B pieprasījums: ${fd.model} (${fd.company})`,
-            from_name: CONFIG.brand,
-            email: fd.email,
-            message: `ID: ${lead.id}\nModelis: ${fd.model}\nUzņēmums: ${fd.company} (${fd.regNo || "—"})\nKontaktpersona: ${fd.name}\nTālrunis: ${fd.phone}\nE-pasts: ${fd.email}\n\nZiņa:\n${fd.msg || "—"}`
-          })
-        });
-      } catch (err) {}
-    }
+    await AN.sendMail(
+      `🏢 Pieteikums: ${fd.model} (${fd.company})`,
+      fd.email,
+      `ID: ${lead.id}\nModelis: ${fd.model}\nUzņēmums: ${fd.company} (${fd.regNo || "—"})\nKontaktpersona: ${fd.name}\nTālrunis: ${fd.phone}\nE-pasts: ${fd.email}\n\nZiņa:\n${fd.msg || "—"}`
+    );
     btn.disabled = false; btn.textContent = lv ? "Nosūtīt pieprasījumu →" : "Send quote request →";
     const ok = $("#b2bOk");
     ok.style.display = "block";

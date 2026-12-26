@@ -78,7 +78,7 @@
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const c = CONFIG.company;
-  AN.$("#termsCompany").textContent = `${c.name}, reģ. nr. ${c.regNo}${c.vatNo ? ", PVN nr. " + c.vatNo : ""}, adrese: ${c.address}, e-pasts: ${c.email}, tālr.: ${c.phone}.`;
+  AN.$("#termsCompany").textContent = `${c.name}, reģ. nr. ${c.regNo}${c.vatNo ? ", PVN nr. " + c.vatNo : ""}, adrese: ${c.address}, e-pasts: ${c.email}${c.phone ? ", tālr.: " + c.phone : ""}.`;
 });
 </script>
 </body>

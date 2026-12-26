@@ -94,19 +94,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const orderId = () => "AN-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
 
   async function notify(order) {
-    if (!CONFIG.payments.web3formsKey) return;
     const c = order.customer;
     const text = [
       `PASŪTĪJUMS ${order.id} (${order.pay === "card" ? "KARTE — gaida Stripe apstiprinājumu" : "PĀRSKAITĪJUMS — gaida maksājumu"})`, "",
-      ...order.lines.map(l => `${l.q} × ${l.name} @ ${l.unit} € (pieg. cena ${l.cost} €)`), "",
+      ...order.lines.map(l => `${l.q} × ${l.name} @ ${l.unit} € (iepirkuma cena ${l.cost} €)`), "",
       `Starpsumma: ${order.subtotal} €  Atlaide: ${order.discount} €  Piegāde: ${order.shipping} € (${order.shipMethod.lv})`,
       `KOPĀ: ${order.total} €`, "",
       `${c.name} · ${c.phone} · ${c.email}`, `${c.address}, ${c.city} ${c.zip}`, c.company ? `Uzņēmums: ${c.company} ${c.companyReg}` : "", c.note ? `Komentārs: ${c.note}` : ""
     ].join("\n");
-    try {
-      await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: CONFIG.payments.web3formsKey, subject: `🛸 Jauns pasūtījums ${order.id} — ${order.total} €`, from_name: CONFIG.brand, email: c.email, message: text }) });
-    } catch (e) {}
+    await AN.sendMail(`🛸 Jauns pasūtījums ${order.id} — ${order.total} €`, c.email, text);
   }
 
   form.onsubmit = async e => {

@@ -445,7 +445,7 @@
             <li><a href="info.html#buj">${t("faq")}</a></li><li><a href="b2b.html">${t("b2b")}</a></li></ul></div>
           <div><h5>${t("fCompany")}</h5><ul>
             <li><a href="info.html#noteikumi">${t("terms")}</a></li><li><a href="info.html#privatums">${t("privacy")}</a></li>
-            <li><a href="mailto:${CONFIG.company.email}">${CONFIG.company.email}</a></li><li><a href="tel:${CONFIG.company.phone.replace(/\s/g, "")}">${CONFIG.company.phone}</a></li></ul></div>
+            <li><a href="mailto:${CONFIG.company.email}">${CONFIG.company.email}</a></li>${CONFIG.company.phone ? `<li><a href="tel:${CONFIG.company.phone.replace(/\s/g, "")}">${CONFIG.company.phone}</a></li>` : ""}</ul></div>
         </div>
         <div class="copy"><span>© ${new Date().getFullYear()} ${CONFIG.company.name} · Reģ. nr. ${CONFIG.company.regNo}</span><span>${CONFIG.company.address}</span></div>
       </div></footer>
@@ -455,7 +455,19 @@
         <div class="drawer-body" id="cartBody"></div>
         <div class="drawer-foot" id="cartFoot"></div>
       </aside>
-      <div class="toast" id="toast"></div>`;
+      <div class="toast" id="toast"></div>
+      ${page !== "admin" ? `
+      <button class="chat-fab" id="chatFab" aria-label="Chat">💬</button>
+      <div class="chat-box" id="chatBox">
+        <div class="chat-head"><b>💬 ${LANG === "lv" ? "Raksti mums" : LANG === "de" ? "Schreib uns" : LANG === "lt" ? "Parašyk mums" : LANG === "ee" ? "Kirjuta meile" : LANG === "ru" ? "Напишите нам" : "Message us"}</b><button class="icon-btn" style="width:32px;height:32px" id="chatClose">${I.close}</button></div>
+        <form id="chatForm" class="chat-body">
+          <p class="mut" style="font-size:13px">${LANG === "lv" ? "Atbildēsim e-pastā pēc iespējas ātrāk." : "We'll reply by email as soon as possible."}</p>
+          <input name="email" type="email" required placeholder="${LANG === "lv" ? "Tavs e-pasts *" : "Your email *"}">
+          <textarea name="msg" rows="3" required placeholder="${LANG === "lv" ? "Tavs jautājums…" : "Your question…"}"></textarea>
+          <button class="btn btn-pri btn-sm btn-block" id="chatSend">${LANG === "lv" ? "Nosūtīt ziņu →" : "Send message →"}</button>
+          <div id="chatOk" style="display:none;color:var(--c3);font-size:13px;text-align:center"></div>
+        </form>
+      </div>` : ""}`;
     document.body.insertAdjacentHTML("afterbegin", head);
     document.body.insertAdjacentHTML("beforeend", foot);
 
@@ -464,6 +476,21 @@
     $("#overlay").onclick = closeCart;
     $("#burger").onclick = () => $("#navLinks").classList.toggle("open");
     $("#langBtn").onchange = e => { localStorage.setItem("an_lang", e.target.value); location.reload(); };
+    if ($("#chatFab")) {
+      $("#chatFab").onclick = () => $("#chatBox").classList.toggle("on");
+      $("#chatClose").onclick = () => $("#chatBox").classList.remove("on");
+      $("#chatForm").onsubmit = async e => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(e.target));
+        const btn = $("#chatSend"); btn.disabled = true; btn.textContent = "…";
+        const ctx = document.title + " (" + location.href + ")";
+        await sendMail("💬 Jauns jautājums no veikala", fd.email, `Lapa: ${ctx}\nNo: ${fd.email}\n\nZiņa:\n${fd.msg}`);
+        btn.disabled = false; btn.textContent = LANG === "lv" ? "Nosūtīt ziņu →" : "Send message →";
+        const ok = $("#chatOk"); ok.style.display = "block";
+        ok.textContent = LANG === "lv" ? "✓ Ziņa nosūtīta! Atbildēsim uz tavu e-pastu." : "✓ Message sent! We'll reply by email.";
+        e.target.reset();
+      };
+    }
     document.documentElement.lang = LANG;
     applyI18n();
     renderCart();
@@ -555,7 +582,29 @@
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 }) : null;
   function reveal(root = document) { $$(".rv:not(.in)", root).forEach(el => io ? io.observe(el) : el.classList.add("in")); }
 
-  window.AN = { $, $$, t, L, fmt, flag, catOf, imgOf, price, byId, visible, Cart, card, bindAdd, reveal, toast, stars, badgeHtml, I, get lang() { return LANG; } };
+  async function sendMail(subject, replyEmail, message) {
+    try {
+      if (CONFIG.payments.web3formsKey) {
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: CONFIG.payments.web3formsKey, subject, from_name: CONFIG.brand, email: replyEmail, message })
+        });
+        return true;
+      }
+      if (CONFIG.payments.formEmail) {
+        await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.payments.formEmail), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: subject, email: replyEmail, message, _captcha: "false", _template: "table" })
+        });
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  window.AN = { $, $$, t, L, fmt, flag, catOf, imgOf, price, byId, visible, Cart, card, bindAdd, reveal, toast, stars, badgeHtml, sendMail, I, get lang() { return LANG; } };
 
   document.addEventListener("DOMContentLoaded", () => { layout(); reveal(); });
 })();
