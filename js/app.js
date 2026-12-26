@@ -256,7 +256,7 @@
       ["shop.html?cat=fpv", t("fpv"), "fpv"],
       ["b2b.html", t("enterprise"), "b2b"],
       ["shop.html?cat=accessories", t("accessories"), "acc"],
-      ["info.html", t("info"), "info"]
+      ["b2b.html#quote", t("contact"), "contact"]
     ];
     const head = `
       <div class="topbar"><div class="container"><span>${t("top1")}</span><span>${t("top2")}</span><span>${t("top4")}</span></div></div>
