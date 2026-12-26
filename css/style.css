@@ -73,6 +73,7 @@ header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px) saturate(
 .hero-visual .ring.r2{inset:18%;animation-duration:40s;animation-direction:reverse;border-style:solid;border-color:rgba(34,211,238,.18)}
 .hero-visual .glow{position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.45),rgba(34,211,238,.15) 45%,transparent 70%);filter:blur(30px)}
 .hero-visual img,.hero-visual svg.drone{position:relative;width:88%;animation:hover 6s ease-in-out infinite;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))}
+.hero-visual img.hero-photo{width:84%;aspect-ratio:1/1;object-fit:cover;border-radius:32px;border:1px solid rgba(34,211,238,.28);box-shadow:0 30px 70px -20px rgba(0,0,0,.85),0 0 60px -20px rgba(34,211,238,.35)}
 .float-card{position:absolute;background:rgba(13,20,36,.78);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:var(--sh);animation:hover 7s ease-in-out infinite}
 .float-card b{display:block;font-size:16px;font-family:var(--head)}
 .fc1{top:12%;left:-2%} .fc2{bottom:14%;right:0;animation-delay:-3s} .fc3{bottom:4%;left:8%;animation-delay:-1.5s}
