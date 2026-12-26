@@ -93,7 +93,7 @@
       shippingReturns: "Доставка и возврат", rules: "Правила полётов", faq: "FAQ", b2b: "Для бизнеса", contact: "Контакты"
     }
   };
-  const LANG_OPTS = [["lv","🇱🇻 LV"],["en","🇬🇧 EN"],["de","🇩🇪 DE"],["lt","🇱🇹 LT"],["ee","🇪🇪 EE"],["ru","🇷🇺 RU"]];
+  const LANG_OPTS = [["lv","LV"],["en","EN"],["de","DE"],["lt","LT"],["ee","EE"],["ru","RU"]];
   const PHRASES = {
     de: {
       "New generation drone store": "Drohnen-Shop der neuen Generation",
