@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ginsons.github.io/aeronord-droni/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/b2b.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/info.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html?cat=starter</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html?cat=mini</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html?cat=pro</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html?cat=fpv</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html?cat=enterprise</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html?cat=agro</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html?cat=cargo</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html?cat=accessories</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ginsons.github.io/aeronord-droni/shop.html?cat=services</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>
