@@ -259,7 +259,7 @@
       ["info.html", t("info"), "info"]
     ];
     const head = `
-      <div class="topbar"><div class="container"><span>${t("top1")}</span><span>${t("top2")}</span><span>${t("top3")}</span><span>${t("top4")}</span></div></div>
+      <div class="topbar"><div class="container"><span>${t("top1")}</span><span>${t("top2")}</span><span>${t("top4")}</span></div></div>
       <header class="nav"><div class="container">
         <a href="index.html" class="logo">${I.logo}<span>${CONFIG.brand}</span></a>
         <nav class="nav-links" id="navLinks">${links.map(l => `<a href="${l[0]}" class="${page === l[2] ? "active" : ""}">${l[1]}</a>`).join("")}</nav>
