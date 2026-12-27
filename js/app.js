@@ -17,8 +17,12 @@
     }
   } catch (e) {}
 
-  /* ---------- i18n ---------- */
-  let LANG = localStorage.getItem("an_lang") || "lv";
+  /* ---------- i18n (auto pēc domēna: yourtoy.lat -> LV, yourtoy.eu -> EN) ---------- */
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  if (urlLang && ["lv","en","de","lt","ee","ru"].includes(urlLang)) localStorage.setItem("an_lang", urlLang);
+  const host = (location.hostname || "").toLowerCase();
+  const defaultLang = host.endsWith(".eu") ? "en" : "lv";
+  let LANG = localStorage.getItem("an_lang") || defaultLang;
   const T = {
     lv: {
       shop: "Veikals", drones: "Droni", fpv: "FPV", enterprise: "Industriālie", agro: "Agro", accessories: "Aksesuāri", info: "Palīdzība",
