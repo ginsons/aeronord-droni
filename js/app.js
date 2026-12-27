@@ -1,5 +1,5 @@
 /* =========================================================
-   AERONORD — kopīgā loģika: valoda, izkārtojums, grozs, kartiņas
+   Your Toy — kopīgā loģika: valoda, izkārtojums, grozs, kartiņas
    ========================================================= */
 (function () {
   const $ = (s, el = document) => el.querySelector(s);

@@ -4,4 +4,4 @@ Disallow: /admin.html
 Disallow: /checkout.html
 Disallow: /success.html
 
-Sitemap: https://ginsons.github.io/aeronord-droni/sitemap.xml
+Sitemap: https://yourtoy.eu/sitemap.xml

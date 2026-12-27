@@ -2,7 +2,7 @@
 <html lang="lv">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin & Peļņas kalkulators | AERONORD</title>
+<title>Admin & Peļņas kalkulators | Your Toy</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/img/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -144,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const supLabel = p.cat === "cargo" ? "Alibaba ↗" : "AliExpress ↗";
         return [p.id, `"${p.name.replace(/"/g, '""')}"`, p.brand, p.cat, p.from, p.src, p.cost, p.msrp || "", pr.price, pr.gross, pr.marginPct, aliUrl].join(",");
       });
-      dl("aeronord-katalogs.csv", "\uFEFF" + [head.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
+      dl("Your Toy-katalogs.csv", "\uFEFF" + [head.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
       toast("CSV lejupielādēts!");
     };
 
@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `minMarginPct: ${CONFIG.minMarginPct},\nmsrpCapFactor: ${CONFIG.msrpCapFactor},\n\n` +
         `// Mainītās piegādātāju cenas:\n` +
         PRODUCTS.map(p => `// ${p.id}: cost=${p.cost}, hidden=${!!p.hidden}`).join("\n");
-      dl("aeronord-cenu-konfiguracija.txt", snippet, "text/plain;charset=utf-8");
+      dl("Your Toy-cenu-konfiguracija.txt", snippet, "text/plain;charset=utf-8");
       toast("Konfigurācija lejupielādēta!");
     };
   }

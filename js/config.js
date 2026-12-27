@@ -1,14 +1,14 @@
 /* =========================================================
-   AERONORD — veikala konfigurācija + cenu dzinējs
+   Your Toy — veikala konfigurācija + cenu dzinējs
    Šis fails strādā gan pārlūkā, gan Node (Netlify funkcijās),
    lai cenas serverī tiktu pārrēķinātas tieši tāpat kā lapā.
    ========================================================= */
 (function (root) {
   const CONFIG = {
-    brand: "AERONORD",
+    brand: "Your Toy",
     tagline: { lv: "Droni no EU noliktavām. Piegāde 3–9 dienās.", en: "Drones from EU warehouses. Delivered in 3–9 days." },
     company: {
-      name: "AERONORD",
+      name: "Your Toy",
       regNo: "",
       vatNo: "",
       address: "Rīga, Latvija",
