@@ -623,5 +623,19 @@
 
   window.AN = { $, $$, t, L, fmt, flag, catOf, imgOf, price, byId, visible, Cart, card, bindAdd, reveal, toast, stars, badgeHtml, sendMail, I, get lang() { return LANG; } };
 
-  document.addEventListener("DOMContentLoaded", () => { layout(); reveal(); });
+  /* ---------- Google Analytics 4 (izņemot admin.html) ---------- */
+  function initGA() {
+    const id = CONFIG.ga4Id;
+    if (!id || document.body.dataset.page === "admin") return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => { layout(); reveal(); initGA(); });
 })();

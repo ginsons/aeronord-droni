@@ -53,6 +53,9 @@
       web3formsKey: ""
     },
 
+    // Google Analytics 4 (statistika)
+    ga4Id: "G-YKYPJ5ZYFH",
+
     // Admin paneļa piekļuves PIN (tikai ērtībai — tajā nav slepenu datu, īstās atslēgas glabājas Netlify)
     adminPin: "2026"
   };
