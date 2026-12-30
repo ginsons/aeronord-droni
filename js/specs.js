@@ -607,5 +607,137 @@ window.PRODUCT_SPECS = {
       ["Kas iekļauts", "Modeļa izvēle, ROI aprēķins, līzinga/subsīdiju iespējas, pilotu apmācība"]
     ],
     box: "Individuāls B2B piedāvājums un konsultācija"
+  },
+
+  /* ---------------- ELEKTRISKIE KVADROCIKLI ---------------- */
+  "quad-6v-mini": {
+    rows: [
+      ["Vecums", "1,5 – 4 gadi"],
+      ["Akumulators", "6V 4.5Ah (braukšanas laiks ~45–60 min)"],
+      ["Motora jauda", "25W (1× motors)"],
+      ["Maks. ātrums", "3 km/h (drošs gājēja temps)"],
+      ["Maks. slodze", "25 kg"],
+      ["Riepas", "Plati nodilumizturīgi PP riteņi (iekštelpām un pagalmam)"],
+      ["Funkcijas", "Priekšējais LED lukturis, iebūvēta mūzika, pedāļa vadība"],
+      ["Uzlādes laiks", "8–12 stundas"]
+    ],
+    box: "Elektriskais kvadrocikls HOMCOM Mini 6V, 6V akumulators, EU lādētājs, montāžas instrukcija"
+  },
+  "quad-6v-sport": {
+    rows: [
+      ["Vecums", "2 – 5 gadi"],
+      ["Akumulators", "6V 4.5Ah (braukšanas laiks ~45–60 min)"],
+      ["Motora jauda", "35W"],
+      ["Maks. ātrums", "3–4 km/h (uz priekšu / atpakaļ)"],
+      ["Maks. slodze", "25 kg"],
+      ["Riepas", "Plati bezceļa profila riteņi ar labu saķeri"],
+      ["Funkcijas", "LED lukturi, USB/MP3 mūzikas panelis, skaņas signāls"],
+      ["Uzlādes laiks", "8–10 stundas"]
+    ],
+    box: "Kvadrocikls Mini Sport 6V, akumulators, EU lādētājs, instrukcija"
+  },
+  "quad-12v-dual": {
+    rows: [
+      ["Vecums", "3 – 7 gadi"],
+      ["Akumulators", "12V 7Ah (braukšanas laiks ~50–70 min)"],
+      ["Motora jauda", "2× 35W (divi piedziņas motori)"],
+      ["Maks. ātrums", "3 – 5 km/h (2 ātrumu režīmi + atpakaļgaita)"],
+      ["Maks. slodze", "30 kg"],
+      ["Riepas", "Lieli protektora riteņi + priekšējie/aizmugurējie amortizatori"],
+      ["Drošība", "Lēnais starts (Soft Start), automātiska bremzēšana atlaižot pedāli"],
+      ["Uzlādes laiks", "8–12 stundas"]
+    ],
+    box: "Kvadrocikls Off-Road 12V Dual-Motor, 12V akumulators, EU lādētājs, instrukcija"
+  },
+  "quad-12v-4x4": {
+    rows: [
+      ["Vecums", "3 – 8 gadi"],
+      ["Akumulators", "12V 10Ah (braukšanas laiks ~60–80 min)"],
+      ["Motora jauda", "4× 35W (pilnpiedziņa 4×4)"],
+      ["Maks. ātrums", "3 – 6 km/h (3 ātrumi ar vecāku pulti)"],
+      ["Maks. slodze", "35 kg"],
+      ["Vadība", "Bērna pedālis VAI 2.4 GHz vecāku tālvadības pults ar STOP pogu"],
+      ["Funkcijas", "Bluetooth/USB mūzika, LED priekšējie un aizmugurējie lukturi, atsperu amortizācija"],
+      ["Uzlādes laiks", "8–12 stundas"]
+    ],
+    box: "Kvadrocikls 4×4 Monster 12V, 2.4G vecāku tālvadības pults, 12V akumulators, EU lādētājs, instrukcija"
+  },
+  "quad-24v-pro": {
+    rows: [
+      ["Vecums", "4 – 9 gadi"],
+      ["Akumulators", "24V 7Ah (braukšanas laiks ~60–90 min)"],
+      ["Motora jauda", "2× 200W (kopā 400W)"],
+      ["Maks. ātrums", "3 – 8 km/h (lēnais un ātrais režīms + atpakaļgaita)"],
+      ["Maks. slodze", "50 kg"],
+      ["Riepas", "Mīkstās EVA putu riepas (klusas, nedilst, nav jāpumpē) + 4 riteņu amortizācija"],
+      ["Funkcijas", "Mīksts eko-ādas sēdeklis, Bluetooth/MP3, LED lukturi, baterijas indikators"],
+      ["Uzlādes laiks", "8–10 stundas"]
+    ],
+    box: "Kvadrocikls 24V Pro 2×200W, 24V akumulators, EU lādētājs, montāžas komplekts, instrukcija"
+  },
+  "quad-36v-500w": {
+    rows: [
+      ["Vecums", "6 – 10 gadi"],
+      ["Akumulators", "36V (3× 12V 12Ah) — nobraukums ~15–20 km"],
+      ["Motora jauda", "500W (ķēdes piedziņa, metāla rāmis)"],
+      ["Maks. ātrums", "Līdz 25 km/h (3 ātrumu atslēgas ierobežotājs: 7 / 15 / 25 km/h)"],
+      ["Maks. slodze", "65 kg"],
+      ["Riepas", "6 collu pneimatiskās bezceļu riepas + amortizatori"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + kājas drošības slēdzis"],
+      ["Uzlādes laiks", "6–8 stundas"]
+    ],
+    box: "Mini ATV 36V 500W (metāla rāmis), 36V akumulatoru bloks, 36V lādētājs, 2× aizdedzes atslēgas, ātruma ierobežotāja atslēga, instrumentu komplekts"
+  },
+  "quad-36v-800w": {
+    rows: [
+      ["Vecums", "6 – 12 gadi"],
+      ["Akumulators", "36V (3× 12V 12Ah) — nobraukums ~15–25 km"],
+      ["Motora jauda", "800W augsta griezes momenta elektromotors"],
+      ["Maks. ātrums", "Līdz 25 km/h (3 pakāpju atslēgas ierobežotājs: 8 / 15 / 25 km/h)"],
+      ["Maks. slodze", "65 kg"],
+      ["Riepas", "6 collu pneimatiskās Off-Road riepas + regulējami amortizatori"],
+      ["Bremzes", "Mehāniskās disku bremzes priekšā un aizmugurē, kājas drošības pedālis, LED lukturi"],
+      ["Uzlādes laiks", "6–8 stundas"]
+    ],
+    box: "Cobra 36V 800W ATV, 36V akumulatori, EU lādētājs, atslēgas (aizdedzes + ātruma ierobežotāja), montāžas instrumenti"
+  },
+  "quad-36v-1000w": {
+    rows: [
+      ["Vecums", "7 – 13 gadi"],
+      ["Akumulators", "36V 12Ah (3× 12V) — nobraukums ~20–25 km"],
+      ["Motora jauda", "1000W Brushless (bezsuku, kluss un bez apkopes)"],
+      ["Maks. ātrums", "Līdz 30 km/h (3 ātrumu ierobežotājs + atpakaļgaita)"],
+      ["Maks. slodze", "70 kg"],
+      ["Riepas", "6 collu protektora bezceļu riepas + neatkarīgā priekšējā piekare"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + LED priekšējie lukturi"],
+      ["Uzlādes laiks", "6–8 stundas"]
+    ],
+    box: "Python 36V 1000W Brushless ATV, 36V akumulatoru komplekts, lādētājs, 2× atslēgas, instrukcija un instrumenti"
+  },
+  "quad-48v-1200w": {
+    rows: [
+      ["Vecums", "8 – 15 gadi"],
+      ["Akumulators", "48V (4× 12V 12Ah) — nobraukums ~20–30 km"],
+      ["Motora jauda", "1200W Brushless (bezsuku motors)"],
+      ["Maks. ātrums", "Līdz 35 km/h (3 ātrumu ierobežotājs + atpakaļgaita)"],
+      ["Maks. slodze", "75 kg"],
+      ["Riepas", "7 collu lielās bezceļu riepas + pastiprināti amortizatori"],
+      ["Bremzes", "Hidrauliskās aizmugurējās + priekšējās disku bremzes, LED lukturi, skaņas signāls"],
+      ["Uzlādes laiks", "6–8 stundas"]
+    ],
+    box: "Avenger 48V 1200W Midi ATV, 48V akumulatoru bloks, EU lādētājs, atslēgu komplekts, montāžas komplekts"
+  },
+  "quad-60v-1500w": {
+    rows: [
+      ["Vecums", "Pusaudžiem un pieaugušajiem (12+ gadi)"],
+      ["Akumulators", "60V 20Ah — nobraukums līdz 35–45 km"],
+      ["Motora jauda", "1500W Brushless ar aizmugurējo diferenciāli (bez ķēdes)"],
+      ["Maks. ātrums", "Līdz 45 km/h (3 braukšanas režīmi + atpakaļgaita)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "8 collu platas Off-Road riepas + pastiprināta piekare"],
+      ["Bremzes", "Hidrauliskās disku bremzes, digitālais spidometrs, LED tuvās/tālās gaismas, bagāžas plaukti"],
+      ["Uzlādes laiks", "6–8 stundas"]
+    ],
+    box: "Replay 60V 1500W Pro ATV, 60V akumulatoru bloks, ātrais EU lādētājs, 2× atslēgas, instrukcija"
   }
 };

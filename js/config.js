@@ -6,7 +6,7 @@
 (function (root) {
   const CONFIG = {
     brand: "Your Toy",
-    tagline: { lv: "Droni no EU noliktavām. Piegāde 3–9 dienās.", en: "Drones from EU warehouses. Delivered in 3–9 days." },
+    tagline: { lv: "Droni un elektro kvadrocikli no ES noliktavām. Piegāde 2–9 dienās.", en: "Drones & electric quads from EU warehouses. Delivered in 2–9 days." },
     company: {
       name: "Your Toy",
       regNo: "",
@@ -38,9 +38,9 @@
     shipping: {
       freeOver: 100,
       methods: [
-        { id: "omniva", lv: "Omniva pakomāts", en: "Omniva parcel locker", price: 2.99, days: "4–8" },
-        { id: "dpd",    lv: "DPD Pickup / pakomāts", en: "DPD Pickup", price: 2.99, days: "4–8" },
-        { id: "courier",lv: "Kurjers līdz durvīm", en: "Courier to door", price: 5.99, days: "3–7" }
+        { id: "omniva", lv: "Omniva pakomāts", en: "Omniva parcel locker", price: 2.99, days: "2–9" },
+        { id: "dpd",    lv: "DPD Pickup / pakomāts", en: "DPD Pickup", price: 2.99, days: "2–9" },
+        { id: "courier",lv: "Kurjers līdz durvīm", en: "Courier to door", price: 5.99, days: "2–9" }
       ]
     },
 
@@ -124,15 +124,17 @@
       const p = products.find(x => x.id === it.id);
       const q = Math.max(1, Math.min(20, parseInt(it.q, 10) || 1));
       if (!p || p.quoteOnly || p.hidden) continue;     // tikai "pēc pieprasījuma" konsultācijas nav grozā
-      lines.push({ id: p.id, name: p.name, q, unit: priceFor(p, cfg).price, cost: p.cost });
+      lines.push({ id: p.id, name: p.name, cat: p.cat, q, unit: priceFor(p, cfg).price, cost: p.cost });
     }
     const subtotal = +lines.reduce((a, l) => a + l.unit * l.q, 0).toFixed(2);
     const dc = code && cfg.discountCodes[String(code).trim().toUpperCase()];
     const discount = dc ? +(subtotal * dc.pct / 100).toFixed(2) : 0;
-    const m = cfg.shipping.methods.find(x => x.id === shipId) || cfg.shipping.methods[0];
+    const courierOnly = lines.some(l => l.cat === "quads");
+    const effectiveShipId = courierOnly ? "courier" : shipId;
+    const m = cfg.shipping.methods.find(x => x.id === effectiveShipId) || cfg.shipping.methods[0];
     const shipping = (subtotal - discount) >= cfg.shipping.freeOver || !lines.length ? 0 : m.price;
     const total = +(subtotal - discount + shipping).toFixed(2);
-    return { lines, subtotal, discount, discountCode: dc ? String(code).trim().toUpperCase() : null, shipping, shipMethod: m, total };
+    return { lines, subtotal, discount, discountCode: dc ? String(code).trim().toUpperCase() : null, shipping, shipMethod: m, courierOnly, total };
   }
 
   const api = { CONFIG, priceFor, profitFor, tierPct, calcOrder };
