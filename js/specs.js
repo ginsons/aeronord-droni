@@ -670,7 +670,7 @@ window.PRODUCT_SPECS = {
       ["Maks. ātrums", "3 – 8 km/h (lēnais un ātrais režīms + atpakaļgaita)"],
       ["Maks. slodze", "50 kg"],
       ["Riepas", "Mīkstās EVA putu riepas (klusas, nedilst, nav jāpumpē) + 4 riteņu amortizācija"],
-      ["Funkcijas", "Mīksts eko-ādas sēdeklis, Bluetooth/MP3, LED lukturi, baterijas indikators"],
+      ["Funkcijas", "Mīksts sintētisks PU sēdeklis (imitācija), Bluetooth/MP3, LED lukturi, baterijas indikators"],
       ["Uzlādes laiks", "8–10 stundas"]
     ],
     box: "Kvadrocikls 24V Pro 2×200W, 24V akumulators, EU lādētājs, montāžas komplekts, instrukcija"
