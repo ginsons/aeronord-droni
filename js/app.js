@@ -424,20 +424,27 @@
   /* ---------- izkārtojums ---------- */
   function layout() {
     const page = document.body.dataset.page || "";
-    const links = [
-      ["shop.html", t("shop"), "shop"],
-      ["shop.html?cat=mini", t("drones"), "mini"],
-      ["shop.html?cat=quads", t("quads"), "quads"],
-      ["shop.html?cat=fpv", t("fpv"), "fpv"],
-      ["b2b.html", t("enterprise"), "b2b"],
-      ["shop.html?cat=accessories", t("accessories"), "acc"],
-      ["b2b.html#quote", t("contact"), "contact"]
+    const droneSub = [
+      ["shop.html?cat=mini", L(catOf("mini"))],
+      ["shop.html?cat=starter", L(catOf("starter"))],
+      ["shop.html?cat=pro", L(catOf("pro"))],
+      ["shop.html?cat=fpv", t("fpv")],
+      ["b2b.html", t("enterprise")],
+      ["shop.html?cat=accessories", t("accessories")]
     ];
+    const linksHtml = `
+      <a href="shop.html" class="${page === "shop" ? "active" : ""}">${t("shop")}</a>
+      <div class="nav-dd">
+        <a href="shop.html?cat=mini" class="${["mini","fpv","b2b","acc"].includes(page) ? "active" : ""}">${t("drones")} <span class="dd-car">▾</span></a>
+        <div class="nav-dd-menu">${droneSub.map(s => `<a href="${s[0]}">${s[1]}</a>`).join("")}</div>
+      </div>
+      <a href="shop.html?cat=quads" class="${page === "quads" ? "active" : ""}">${t("quads")}</a>
+      <a href="b2b.html#quote" class="${page === "contact" ? "active" : ""}">${t("contact")}</a>`;
     const head = `
       <div class="topbar"><div class="container"><span>${t("top1")}</span><span>${t("top2")}</span><span>${t("top4")}</span></div></div>
       <header class="nav"><div class="container">
         <a href="index.html" class="logo">${I.logo}<span>${CONFIG.brand}</span></a>
-        <nav class="nav-links" id="navLinks">${links.map(l => `<a href="${l[0]}" class="${page === l[2] ? "active" : ""}">${l[1]}</a>`).join("")}</nav>
+        <nav class="nav-links" id="navLinks">${linksHtml}</nav>
         <div class="nav-right">
           <form class="search-mini" action="shop.html">${I.search}<input name="q" placeholder="${t("search")}" autocomplete="off"></form>
           <select class="icon-btn lang" id="langBtn" aria-label="Language" style="padding:0 10px;background:var(--card);color:var(--txt);cursor:pointer">${LANG_OPTS.map(o => `<option value="${o[0]}" ${LANG === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select>
