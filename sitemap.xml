@@ -13,6 +13,7 @@
   <url><loc>https://yourtoy.eu/shop.html?cat=quads</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=scooters</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=ebikes</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://yourtoy.eu/shop.html?cat=fitness</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=enterprise</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=agro</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=cargo</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -109,4 +110,16 @@
   <url><loc>https://yourtoy.eu/product.html?id=ebike-ridstar-q20</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yourtoy.eu/product.html?id=ebike-duotts-s26</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yourtoy.eu/product.html?id=ebike-engwe-enginepro2</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-walkpad-ft21</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-treadmill-2in1</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-treadmill-pro</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-bike-fold</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-bike-spin</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-bike-yesoul</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-barbell-30kg</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-barbell-50kg</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-bench-rack</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-dumb-20kg</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-dumb-24kg</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=fit-dumb-48kg</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

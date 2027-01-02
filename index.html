@@ -143,9 +143,9 @@
   </div>
 </div></section>
 
-<script src="js/config.js?v=9"></script>
-<script src="js/products.js?v=9"></script>
-<script src="js/app.js?v=9"></script>
+<script src="js/config.js?v=10"></script>
+<script src="js/products.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, $$, card, bindAdd, reveal, L, visible, price, fmt, toast, lang } = AN;
@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#statCount").textContent = all.length + "+";
 
   // Bento
-  const layoutCls = { mini: "b-lg", pro: "b-w", quads: "b-w", scooters: "b-w", ebikes: "b-w", fpv: "", starter: "", enterprise: "b-w", agro: "", cargo: "b-w", accessories: "" };
+  const layoutCls = { mini: "b-lg", pro: "b-w", quads: "b-w", scooters: "b-w", ebikes: "b-w", fitness: "b-w", fpv: "", starter: "", enterprise: "b-w", agro: "", cargo: "b-w", accessories: "" };
   $("#bento").innerHTML = CATEGORIES.filter(c => c.id !== "services").map(c => {
     const items = all.filter(p => p.cat === c.id);
     const min = Math.min(...items.filter(p => !p.quoteOnly).map(price));
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const tabs = {
     hit: () => all.filter(p => p.badges.includes("hit") && !p.b2b && p.cat !== "services"),
     new: () => all.filter(p => p.badges.includes("new")),
-    budget: () => all.filter(p => !p.b2b && ["starter", "mini", "fpv", "quads", "scooters"].includes(p.cat) && price(p) <= 300).sort((a, b) => b.reviews - a.reviews)
+    budget: () => all.filter(p => !p.b2b && ["starter", "mini", "fpv", "quads", "scooters", "fitness"].includes(p.cat) && price(p) <= 300).sort((a, b) => b.reviews - a.reviews)
   };
   function showTab(k) { $("#bestGrid").innerHTML = tabs[k]().slice(0, 8).map(card).join(""); bindAdd($("#bestGrid")); reveal($("#bestGrid")); }
   $$("#bsTabs .chip").forEach(b => b.onclick = () => { $$("#bsTabs .chip").forEach(x => x.classList.remove("on")); b.classList.add("on"); showTab(b.dataset.t); });

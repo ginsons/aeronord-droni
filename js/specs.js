@@ -1023,5 +1023,113 @@ window.PRODUCT_SPECS = {
       ["Bremzes", "Hidrauliskās disku bremzes (160 mm) + krāsains LCD displejs"]
     ],
     box: "Elektrovelosipēds ENGWE Engine Pro 2.0, 52V 16Ah akumulators, EU lādētājs, aizmugurējais bagāžnieks, dubļusargi, instrumenti"
+  },
+
+  /* ---------------- TRENAŽIERI & FITNESS ---------------- */
+  "fit-walkpad-ft21": {
+    rows: [
+      ["Motora jauda", "2.5 HP klusais elektromotors (<45 dB)"],
+      ["Maks. ātrums", "1 – 6 km/h (iešanai un raitam solim)"],
+      ["Maks. slodze", "100 – 110 kg"],
+      ["Parametri", "Skriešanas virsma ~100 × 38 cm, 7-slāņu pretslīdes lenta"],
+      ["Vadība", "LED displejs (laiks, ātrums, attālums, kalorijas) + tālvadības pults"],
+      ["Konstrukcija", "Ultra-plāns (~11 cm augsts), transportēšanas ritentiņi, gatavs lietošanai uzreiz"]
+    ],
+    box: "Skrejceliņš Formill FT-21, tālvadības pults, barošanas kabelis, silikona eļļa lentai, instrukcija"
+  },
+  "fit-treadmill-2in1": {
+    rows: [
+      ["Motora jauda", "2.5 HP (klusais motors mājas lietošanai)"],
+      ["Maks. ātrums", "1 – 6 km/h (iešanas režīms) / 1 – 12 km/h (skriešanas režīms)"],
+      ["Maks. slodze", "120 kg"],
+      ["Amortizācija", "7-slāņu triecienus slāpējoša skriešanas lenta (saudzē locītavas)"],
+      ["Funkcijas", "Salokāms rokturis, LED displejs, pults, telefona/planšetes turētājs, drošības atslēga"]
+    ],
+    box: "2-in-1 skrejceliņš, tālvadības pults, drošības atslēga, lentas eļļa, montāžas atslēga, instrukcija"
+  },
+  "fit-treadmill-pro": {
+    rows: [
+      ["Motora jauda", "3.0 HP (kluss, piemērots regulārai skriešanai)"],
+      ["Maks. ātrums", "1 – 14 km/h + regulējams slīpums"],
+      ["Maks. slodze", "130 kg"],
+      ["Funkcijas", "12 treniņu programmas, Bluetooth skaļrunis & lietotne, pulsa sensori, hidrauliskā salikšana"],
+      ["Drošība", "Magnētiskā avārijas apstāšanās atslēga, transportēšanas ritentiņi"]
+    ],
+    box: "Pro 3.0HP skrejceliņš, drošības atslēga, montāžas komplekts, lentas eļļa, instrukcija"
+  },
+  "fit-bike-fold": {
+    rows: [
+      ["Pretestība", "8 līmeņu klusā magnētiskā pretestības sistēma"],
+      ["Maks. slodze", "110 – 120 kg"],
+      ["Parametri", "LCD monitors (laiks, ātrums, attālums, kalorijas, pulss)"],
+      ["Konstrukcija", "X-veida saliekams tērauda rāmis, 7 pakāpju sēdekļa augstuma regulēšana, transporta ritentiņi"]
+    ],
+    box: "Saliekamais velotrenažieris X-Bike, LCD displejs, montāžas instrumenti, instrukcija"
+  },
+  "fit-bike-spin": {
+    rows: [
+      ["Piedziņa", "Klusā siksnas piedziņa + smags spararats vienmērīgai gaitai"],
+      ["Pretestība", "Bezpakāpju regulēšana + avārijas bremzes poga"],
+      ["Maks. slodze", "135 kg"],
+      ["Funkcijas", "4 virzienos regulējams sēdeklis, 2 virzienos regulējama stūre, LCD monitors, pudeles & planšetes turētājs"]
+    ],
+    box: "Pro Indoor Spin Bike velotrenažieris, LCD monitors, pudeles turētājs, montāžas atslēgas, instrukcija"
+  },
+  "fit-bike-yesoul": {
+    rows: [
+      ["Pretestība", "100 līmeņu bezkontakta magnētiskā pretestība (īpaši klusa)"],
+      ["Savietojamība", "Bluetooth (Yesoul, Zwift, Kinomap lietotnes)"],
+      ["Maks. slodze", "120 kg (augumam 150–195 cm)"],
+      ["Konstrukcija", "Kompakts tērauda rāmis (0.5 m²), siksnas piedziņa, planšetes turētājs, ritentiņi"]
+    ],
+    box: "Yesoul S3 Smart velotrenažieris, planšetes turētājs, instrumentu komplekts, instrukcija"
+  },
+  "fit-barbell-30kg": {
+    rows: [
+      ["Kopējais svars", "30 kg (regulējams: 2× hanteles VAI 1× svaru stienis)"],
+      ["Materiāls", "Grīdu saudzējoši PE pārklājuma diski + neslīdoši rokturi"],
+      ["Parametri", "Diski: 4× 2.5 kg, 4× 2 kg, 4× 1.5 kg, 4× 1.25 kg + savienojuma stienis ar mīkstu polsterējumu"]
+    ],
+    box: "16× svaru diski (kopā 30 kg), 2× hanteļu stieņi, 1× savienojuma stienis svaru stienim, 4× drošības uzgriežņi"
+  },
+  "fit-barbell-50kg": {
+    rows: [
+      ["Kopējais svars", "50 kg (cietie čuguna diski, izturīgi un kompakti)"],
+      ["Materiāls", "Pulverkrāsots čuguns + hromēti tērauda stieņi ar rievotu satvērienu"],
+      ["Parametri", "1× 152 cm saliekamais svaru stienis, 2× 35 cm hanteļu stieņi, 20× čuguna diski (0.5–5 kg)"]
+    ],
+    box: "50 kg čuguna disku komplekts, 1× garais stienis, 2× hanteļu stieņi, 6× zvaigžņu uzgriežņi, izturīgs koferis ar ritentiņiem"
+  },
+  "fit-bench-rack": {
+    rows: [
+      ["Maks. slodze", "Līdz 250 kg (kopējā slodze: lietotājs + svars)"],
+      ["Konstrukcija", "Pastiprināts tērauda profils, 5 līmeņu stieņa turētāja augstums + dipu rokturi"],
+      ["Funkcijas", "Regulējama atzveltne (horizontāli / slīpi), saliekams vertikāli vietas taupīšanai"]
+    ],
+    box: "Spiešanas sols ar integrētu stieņa statīvu, montāžas skrūves un instrukcija (svaru stienis un diski komplektā neietilpst)"
+  },
+  "fit-dumb-20kg": {
+    rows: [
+      ["Kopējais svars", "20 kg pāris (2× 10 kg, regulējams katrai hantelei)"],
+      ["Materiāls", "Grīdu neskrāpējošs pārklājums, neslīdoši rokturi ar drošiem uzgriežņiem"],
+      ["Parametri", "Ideāli mājas fitnesam, roku, plecu un muguras treniņiem"]
+    ],
+    box: "2× hanteļu stieņi, 12× svaru diski (kopā 20 kg), 4× drošības uzgriežņi"
+  },
+  "fit-dumb-24kg": {
+    rows: [
+      ["Svara diapazons", "2.5 – 24 kg (15 pakāpes: 2.5, 3.5, 4.5, 5.5, 6.5, 8, 9, 10, 11.5, 13.5, 16, 18, 20.5, 22.5, 24 kg)"],
+      ["Mehānisms", "Ātrā svara maiņa 1 sekundē ar pagriežamu skalu + drošības bloķētājs"],
+      ["Materiāls", "Tērauda diski ar klusu aizsargpārklājumu + neslīdošs rokturis"]
+    ],
+    box: "1× 24 kg ātri regulējamā hantele, 1× glabāšanas paliktnis, instrukcija"
+  },
+  "fit-dumb-48kg": {
+    rows: [
+      ["Svara diapazons", "2× (2.5 – 24 kg) = kopā 48 kg (15 svara pozīcijas katrai hantelei)"],
+      ["Mehānisms", "1 sekundes ātrās regulēšanas skala ar dubultu drošības fiksatoru"],
+      ["Materiāls", "Tērauda plāksnes ar grīdu saudzējošu pārklājumu, ergonomiski rokturi"]
+    ],
+    box: "2× 24 kg ātri regulējamās hanteles, 2× glabāšanas paliktņi, instrukcija"
   }
 };
