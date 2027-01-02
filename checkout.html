@@ -51,9 +51,9 @@
   </form>
 </div>
 
-<script src="js/config.js?v=8"></script>
-<script src="js/products.js?v=8"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/config.js?v=9"></script>
+<script src="js/products.js?v=9"></script>
+<script src="js/app.js?v=9"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, $$, fmt, imgOf, byId, Cart, lang } = AN;
@@ -67,8 +67,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let code = localStorage.getItem("an_code") || "";
   $("#code").value = code;
-  const courierOnly = Cart.lines().some(l => l.p && (l.p.cat === "quads" || l.p.cat === "scooters"));
-  const quadNotice = courierOnly ? `<div class="notice info" style="margin-bottom:12px">🚚 ${lv ? "Elektriskie kvadrocikli un skūteri izmēra dēļ tiek piegādāti <b>tikai ar kurjeru uz mājas adresi</b> (Omniva / DPD pakomāti nav pieejami)." : "Due to their size, electric quads and scooters are delivered <b>only by courier to your home address</b> (parcel lockers are unavailable)."}</div>` : "";
+  const courierOnly = Cart.lines().some(l => l.p && ["quads", "scooters", "ebikes"].includes(l.p.cat));
+  const quadNotice = courierOnly ? `<div class="notice info" style="margin-bottom:12px">🚚 ${lv ? "Elektriskie kvadrocikli, skūteri un elektrovelosipēdi izmēra dēļ tiek piegādāti <b>tikai ar kurjeru uz mājas adresi</b> (Omniva / DPD pakomāti nav pieejami)." : "Due to their size, electric quads, scooters and e-bikes are delivered <b>only by courier to your home address</b> (parcel lockers are unavailable)."}</div>` : "";
   $("#shipOpts").innerHTML = quadNotice + CONFIG.shipping.methods.map((m, i) => {
     const disabled = courierOnly && m.id !== "courier";
     const checked = courierOnly ? m.id === "courier" : i === 0;

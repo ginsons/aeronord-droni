@@ -25,7 +25,7 @@
   let LANG = localStorage.getItem("an_lang") || defaultLang;
   const T = {
     lv: {
-      shop: "Veikals", drones: "Droni", quads: "Kvadrocikli", scooters: "Skūteri", fpv: "FPV", enterprise: "Industriālie", agro: "Agro", accessories: "Aksesuāri", info: "Palīdzība",
+      shop: "Veikals", drones: "Droni", quads: "Kvadrocikli", scooters: "Skūteri", ebikes: "Elektrovelo", fpv: "FPV", enterprise: "Industriālie", agro: "Agro", accessories: "Aksesuāri", info: "Palīdzība",
       search: "Meklēt preci…", cart: "Grozs", empty: "Grozs ir tukšs", checkout: "Noformēt pasūtījumu", subtotal: "Starpsumma",
       freeShipLeft: "Līdz bezmaksas piegādei vēl", freeShipOk: "Tev ir bezmaksas piegāde! 🎉", added: "Pievienots grozam", remove: "Noņemt",
       addToCart: "Pievienot grozam", requestQuote: "Pieprasīt piedāvājumu", from: "no", vatIncl: "ar PVN", vatExcl: "bez PVN",
@@ -38,7 +38,7 @@
       cookieMsg: "Mēs izmantojam tehniskās sīkdatnes veikala grozam un valodas izvēlei.", cookieOk: "Piekrītu", cookieMore: "Privātuma politika"
     },
     en: {
-      shop: "Shop", drones: "Drones", quads: "Quads", scooters: "Scooters", fpv: "FPV", enterprise: "Enterprise", agro: "Agri", accessories: "Accessories", info: "Help",
+      shop: "Shop", drones: "Drones", quads: "Quads", scooters: "Scooters", ebikes: "E-Bikes", fpv: "FPV", enterprise: "Enterprise", agro: "Agri", accessories: "Accessories", info: "Help",
       search: "Search products…", cart: "Cart", empty: "Your cart is empty", checkout: "Checkout", subtotal: "Subtotal",
       freeShipLeft: "Free shipping in", freeShipOk: "You've unlocked free shipping! 🎉", added: "Added to cart", remove: "Remove",
       addToCart: "Add to cart", requestQuote: "Request a quote", from: "from", vatIncl: "incl. VAT", vatExcl: "excl. VAT",
@@ -51,7 +51,7 @@
       cookieMsg: "We use essential cookies for your shopping cart and language preference.", cookieOk: "Accept", cookieMore: "Privacy policy"
     },
     de: {
-      shop: "Shop", drones: "Drohnen", quads: "Quads", scooters: "E-Scooter", fpv: "FPV", enterprise: "Industrie", agro: "Agrar", accessories: "Zubehör", info: "Hilfe",
+      shop: "Shop", drones: "Drohnen", quads: "Quads", scooters: "E-Scooter", ebikes: "E-Bikes", fpv: "FPV", enterprise: "Industrie", agro: "Agrar", accessories: "Zubehör", info: "Hilfe",
       search: "Suchen…", cart: "Warenkorb", empty: "Warenkorb ist leer", checkout: "Zur Kasse", subtotal: "Zwischensumme",
       freeShipLeft: "Kostenloser Versand ab", freeShipOk: "Kostenloser Versand! 🎉", added: "In den Warenkorb gelegt", remove: "Entfernen",
       addToCart: "In den Warenkorb", requestQuote: "Angebot anfordern", from: "ab", vatIncl: "inkl. MwSt.", vatExcl: "zzgl. MwSt.",
@@ -64,7 +64,7 @@
       cookieMsg: "Wir verwenden technisch notwendige Cookies für Warenkorb und Sprache.", cookieOk: "Akzeptieren", cookieMore: "Datenschutz"
     },
     lt: {
-      shop: "Parduotuvė", drones: "Dronai", quads: "Keturračiai", scooters: "Paspirtukai", fpv: "FPV", enterprise: "Pramoniniai", agro: "Agro", accessories: "Priedai", info: "Pagalba",
+      shop: "Parduotuvė", drones: "Dronai", quads: "Keturračiai", scooters: "Paspirtukai", ebikes: "El. dviračiai", fpv: "FPV", enterprise: "Pramoniniai", agro: "Agro", accessories: "Priedai", info: "Pagalba",
       search: "Ieškoti…", cart: "Krepšelis", empty: "Krepšelis tuščias", checkout: "Apmokėti", subtotal: "Tarpinė suma",
       freeShipLeft: "Iki nemokamo pristatymo", freeShipOk: "Nemokamas pristatymas! 🎉", added: "Pridėta į krepšelį", remove: "Pašalinti",
       addToCart: "Į krepšelį", requestQuote: "Prašyti pasiūlymo", from: "nuo", vatIncl: "su PVM", vatExcl: "be PVM",
@@ -77,7 +77,7 @@
       cookieMsg: "Naudojame būtinus slapukus krepšeliui ir kalbos pasirinkimui.", cookieOk: "Sutinku", cookieMore: "Privatumas"
     },
     ee: {
-      shop: "Pood", drones: "Droonid", quads: "ATV-d", scooters: "Tõukerattad", fpv: "FPV", enterprise: "Tööstus", agro: "Agro", accessories: "Tarvikud", info: "Abi",
+      shop: "Pood", drones: "Droonid", quads: "ATV-d", scooters: "Tõukerattad", ebikes: "E-rattad", fpv: "FPV", enterprise: "Tööstus", agro: "Agro", accessories: "Tarvikud", info: "Abi",
       search: "Otsi…", cart: "Ostukorv", empty: "Ostukorv on tühi", checkout: "Vormista tellimus", subtotal: "Vahesumma",
       freeShipLeft: "Tasuta tarne puudu", freeShipOk: "Tasuta tarne! 🎉", added: "Lisatud ostukorvi", remove: "Eemalda",
       addToCart: "Lisa ostukorvi", requestQuote: "Küsi pakkumist", from: "alates", vatIncl: "km-ga", vatExcl: "km-ta",
@@ -90,7 +90,7 @@
       cookieMsg: "Kasutame vajalikke küpsiseid ostukorvi ja keelevaliku salvestamiseks.", cookieOk: "Nõustun", cookieMore: "Privaatsus"
     },
     ru: {
-      shop: "Магазин", drones: "Дроны", quads: "Квадроциклы", scooters: "Самокаты", fpv: "FPV", enterprise: "Промышленные", agro: "Агро", accessories: "Аксессуары", info: "Помощь",
+      shop: "Магазин", drones: "Дроны", quads: "Квадроциклы", scooters: "Самокаты", ebikes: "Электровело", fpv: "FPV", enterprise: "Промышленные", agro: "Агро", accessories: "Аксессуары", info: "Помощь",
       search: "Поиск…", cart: "Корзина", empty: "Корзина пуста", checkout: "Оформить заказ", subtotal: "Сумма",
       freeShipLeft: "До бесплатной доставки", freeShipOk: "Бесплатная доставка! 🎉", added: "Добавлено в корзину", remove: "Удалить",
       addToCart: "В корзину", requestQuote: "Запросить цену", from: "от", vatIncl: "с НДС", vatExcl: "без НДС",
@@ -440,6 +440,7 @@
       </div>
       <a href="shop.html?cat=quads" class="${page === "quads" ? "active" : ""}">${t("quads")}</a>
       <a href="shop.html?cat=scooters" class="${page === "scooters" ? "active" : ""}">${t("scooters")}</a>
+      <a href="shop.html?cat=ebikes" class="${page === "ebikes" ? "active" : ""}">${t("ebikes")}</a>
       <a href="b2b.html#quote" class="${page === "contact" ? "active" : ""}">${t("contact")}</a>`;
     const head = `
       <div class="topbar"><div class="container"><span>${t("top1")}</span><span>${t("top2")}</span><span>${t("top4")}</span></div></div>

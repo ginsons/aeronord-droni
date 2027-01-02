@@ -881,5 +881,147 @@ window.PRODUCT_SPECS = {
       ["Uzlādes laiks", "10–12 stundas"]
     ],
     box: "Elektro skūteris KuKirin G4, EU lādētājs, 2× aizdedzes atslēgas, instrumentu komplekts, instrukcija"
+  },
+
+  /* ---------------- ELEKTROVELOSIPĒDI ---------------- */
+  "ebike-engwe-t14": {
+    rows: [
+      ["Motora jauda", "250W (pīķis 350W) bezsuku aizmugurējais motors"],
+      ["Akumulators", "48V 10Ah noņemams litija akumulators"],
+      ["Maks. nobraukums", "35 – 55 km (PAS režīmā)"],
+      ["Maks. ātrums", "25 km/h (ES standarts)"],
+      ["Maks. slodze", "100 kg"],
+      ["Riepas", "14×2.125\" pneimatiskās pilsētas riepas"],
+      ["Amortizācija", "3 punktu amortizācija (priekšējā dakša, rāmis, sēdeklis)"],
+      ["Bremzes", "Priekšējās un aizmugurējās mehāniskās disku bremzes"],
+      ["Uzlādes laiks", "6–8 stundas"]
+    ],
+    box: "Elektrovelosipēds ENGWE T14, 48V 10Ah akumulators, EU lādētājs, montāžas instrumenti, instrukcija"
+  },
+  "ebike-hitway-bk5": {
+    rows: [
+      ["Motora jauda", "250W bezsuku motors (ES ceļu standarts)"],
+      ["Akumulators", "36V 8.4Ah – 10Ah noņemams litija akumulators"],
+      ["Maks. nobraukums", "35 – 70 km (atkarībā no PAS līmeņa)"],
+      ["Maks. ātrums", "25 km/h"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "16×2.125\" pneimatiskās riepas"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + LED lukturis"],
+      ["Funkcijas", "Saliekams rāmis, aizmugurējais bagāžnieks, dubļusargi, LCD displejs"],
+      ["Uzlādes laiks", "4–5 stundas"]
+    ],
+    box: "Elektrovelosipēds Hitway BK5, akumulators, EU lādētājs, bagāžnieks, dubļusargi, instrumenti, instrukcija"
+  },
+  "ebike-eleglide-m1plus": {
+    rows: [
+      ["Motora jauda", "250W bezsuku motors (45 Nm, EN15194 ES sertifikāts)"],
+      ["Akumulators", "36V 12.5Ah (450 Wh) noņemams litija akumulators"],
+      ["Maks. nobraukums", "Līdz 100 km (PAS režīmā)"],
+      ["Maks. ātrums", "25 km/h (5 palīdzības līmeņi + 6 km/h iešanas režīms)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "27.5×2.1\" CST pneimatiskās kalnu riepas"],
+      ["Pārnesumi", "Shimano 21 ātrums (3×7)"],
+      ["Amortizācija", "Priekšējā amortizācijas dakša ar bloķētāju (Lockout)"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + LCD + lietotne"]
+    ],
+    box: "Elektrovelosipēds Eleglide M1 Plus, 36V 12.5Ah akumulators, EU lādētājs, pedāļi, instrumenti, instrukcija"
+  },
+  "ebike-eleglide-m2": {
+    rows: [
+      ["Motora jauda", "250W bezsuku motors (pīķis 570W, 55 Nm)"],
+      ["Akumulators", "36V 15Ah (540 Wh) noņemams litija akumulators"],
+      ["Maks. nobraukums", "Līdz 125 km (PAS režīmā)"],
+      ["Maks. ātrums", "25 km/h (5 PAS līmeņi + lietotne)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "27.5×2.35\" Kenda kalnu riepas"],
+      ["Pārnesumi", "Shimano 24 ātrumi (3×8)"],
+      ["Amortizācija", "Hidrauliskā priekšējā dakša ar bloķētāju"],
+      ["Bremzes", "Hidrauliskās disku bremzes priekšā un aizmugurē"]
+    ],
+    box: "Elektrovelosipēds Eleglide M2, 36V 15Ah akumulators, EU lādētājs, atstarotāji, instrumenti, instrukcija"
+  },
+  "ebike-duotts-c29": {
+    rows: [
+      ["Motora jauda", "750W (48V) augsta griezes momenta aizmugurējais motors"],
+      ["Akumulators", "48V 15Ah noņemams litija akumulators"],
+      ["Maks. nobraukums", "50 – 100 km (atkarībā no režīma)"],
+      ["Maks. ātrums", "25 km/h (ES režīms) / līdz 50 km/h (slēgtā trasē)"],
+      ["Maks. slodze", "150 kg"],
+      ["Riepas", "29×2.1\" lielie kalnu riteņi"],
+      ["Pārnesumi", "Shimano 21 ātrums"],
+      ["Amortizācija", "Priekšējā amortizācijas dakša + alumīnija sakausējuma rāmis"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + aizmugurējais bagāžnieks"]
+    ],
+    box: "Elektrovelosipēds DUOTTS C29, 48V 15Ah akumulators, EU lādētājs, aizmugurējais bagāžnieks, telefona turētājs, pumpis, instrumenti"
+  },
+  "ebike-engwe-ep2pro": {
+    rows: [
+      ["Motora jauda", "250W ES versija (augsts griezes moments ~60–70 Nm)"],
+      ["Akumulators", "48V 13Ah iebūvēts noņemams litija akumulators"],
+      ["Maks. nobraukums", "100 – 120 km (PAS režīmā)"],
+      ["Maks. ātrums", "25 km/h (ES standarts)"],
+      ["Maks. slodze", "150 kg"],
+      ["Riepas", "20×4.0\" platas vissezonas Fat-Bike riepas"],
+      ["Pārnesumi", "Shimano 7 ātrumi"],
+      ["Amortizācija", "Priekšējā amortizācijas dakša + saliekams alumīnija rāmis"],
+      ["Bremzes", "160 mm priekšējās un aizmugurējās disku bremzes + bagāžnieks"]
+    ],
+    box: "Elektrovelosipēds ENGWE EP-2 Pro, 48V 13Ah akumulators, EU lādētājs, dubļusargi, aizmugurējais bagāžnieks, instrumenti"
+  },
+  "ebike-engwe-l20": {
+    rows: [
+      ["Motora jauda", "250W bezsuku motors (50 Nm)"],
+      ["Akumulators", "48V 13Ah noņemams litija akumulators"],
+      ["Maks. nobraukums", "Līdz 140 km (PAS režīmā)"],
+      ["Maks. ātrums", "25 km/h"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "20×4.0\" Fat-Bike riepas stabilai braukšanai"],
+      ["Pārnesumi", "Shimano 7 ātrumi"],
+      ["Funkcijas", "Zemais Step-Thru rāmis, priekšējais grozs, aizmugurējais bagāžnieks, LED gaismas"],
+      ["Bremzes", "Mehāniskās disku bremzes priekšā un aizmugurē"]
+    ],
+    box: "Elektrovelosipēds ENGWE L20, 48V 13Ah akumulators, priekšējais grozs, aizmugurējais bagāžnieks, EU lādētājs, instrumenti"
+  },
+  "ebike-ridstar-q20": {
+    rows: [
+      ["Motora jauda", "1000W bezsuku motors (80 Nm, kāpums līdz 30°)"],
+      ["Akumulators", "48V 20Ah noņemams augstas ietilpības akumulators"],
+      ["Maks. nobraukums", "60 – 120 km (atkarībā no režīma)"],
+      ["Maks. ātrums", "Līdz 48 km/h (ierobežojams līdz 25 km/h)"],
+      ["Maks. slodze", "150 kg"],
+      ["Riepas", "20×4.0\" vissezonas bezceļu Fat-Bike riepas"],
+      ["Pārnesumi", "Shimano 7 ātrumi"],
+      ["Amortizācija", "Pilnā priekšējā un aizmugurējā amortizācija"],
+      ["Bremzes", "Hidrauliskās disku bremzes + jaudīgs LED moto lukturis"]
+    ],
+    box: "Elektrovelosipēds Ridstar Q20, 48V 20Ah akumulators, EU lādētājs, rāmja soma, telefona turētājs, pumpis, instrumenti"
+  },
+  "ebike-duotts-s26": {
+    rows: [
+      ["Motora jauda", "2× 750W (kopā 1500W, pārslēdzama 1WD / 2WD pilnpiedziņa)"],
+      ["Akumulators", "48V 20Ah litija akumulators"],
+      ["Maks. nobraukums", "100 – 120 km (PAS) / 40–60 km (elektriskā režīmā)"],
+      ["Maks. ātrums", "Līdz 50 km/h (ierobežojams līdz 25 km/h)"],
+      ["Maks. slodze", "150 kg"],
+      ["Riepas", "26×4.0\" lielās bezceļu Fat-Bike riepas"],
+      ["Pārnesumi", "Shimano 7 ātrumi"],
+      ["Amortizācija", "Pilnā priekšējā + aizmugurējā amortizācija"],
+      ["Bremzes", "Hidrauliskās disku bremzes + aizmugurējais bagāžnieks"]
+    ],
+    box: "Elektrovelosipēds DUOTTS S26, 48V 20Ah akumulators, EU lādētājs, aizmugurējais bagāžnieks, telefona turētājs, pumpis, instrumenti"
+  },
+  "ebike-engwe-enginepro2": {
+    rows: [
+      ["Motora jauda", "250W ES motors ar viedo griezes momenta sensoru (75 Nm)"],
+      ["Akumulators", "52V 16Ah (832 Wh) noņemams litija akumulators"],
+      ["Maks. nobraukums", "Līdz 110 km (PAS režīmā)"],
+      ["Maks. ātrums", "25 km/h (ES standarts)"],
+      ["Maks. slodze", "150 kg"],
+      ["Riepas", "20×4.0\" pastiprinātas bezceļu Fat-Bike riepas"],
+      ["Pārnesumi", "Shimano Altus 8 ātrumi"],
+      ["Amortizācija", "Pilnā amortizācija (priekšējā dakša + aizmugurējais amortizators) + saliekams rāmis"],
+      ["Bremzes", "Hidrauliskās disku bremzes (160 mm) + krāsains LCD displejs"]
+    ],
+    box: "Elektrovelosipēds ENGWE Engine Pro 2.0, 52V 16Ah akumulators, EU lādētājs, aizmugurējais bagāžnieks, dubļusargi, instrumenti"
   }
 };

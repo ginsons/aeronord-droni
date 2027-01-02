@@ -14,10 +14,10 @@
   <div class="grid" id="related"></div>
 </section></div>
 
-<script src="js/config.js?v=8"></script>
-<script src="js/products.js?v=8"></script>
-<script src="js/specs.js?v=8"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/config.js?v=9"></script>
+<script src="js/products.js?v=9"></script>
+<script src="js/specs.js?v=9"></script>
+<script src="js/app.js?v=9"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, card, bindAdd, reveal, L, visible, price, fmt, flag, catOf, imgOf, byId, stars, badgeHtml, Cart, lang } = AN;
@@ -44,8 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const trLbl = k => (SPEC_LBL[lang] && SPEC_LBL[lang][k]) || (lang !== "lv" && SPEC_LBL.en[k]) || k;
 
-  const isDrone = !["accessories", "services", "quads", "scooters"].includes(p.cat);
-  const isCourierOnly = p.cat === "quads" || p.cat === "scooters";
+  const isDrone = !["accessories", "services", "quads", "scooters", "ebikes"].includes(p.cat);
+  const isCourierOnly = ["quads", "scooters", "ebikes"].includes(p.cat);
   const extra = (window.PRODUCT_SPECS && window.PRODUCT_SPECS[p.id]) || null;
   const rows = [
     [u.brand, p.brand],

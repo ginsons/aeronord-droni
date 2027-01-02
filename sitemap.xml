@@ -12,6 +12,7 @@
   <url><loc>https://yourtoy.eu/shop.html?cat=fpv</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=quads</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=scooters</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://yourtoy.eu/shop.html?cat=ebikes</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=enterprise</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=agro</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=cargo</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -98,4 +99,14 @@
   <url><loc>https://yourtoy.eu/product.html?id=scooter-iscooter-ix7pro</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yourtoy.eu/product.html?id=scooter-kukirin-g2master</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yourtoy.eu/product.html?id=scooter-kukirin-g4</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-engwe-t14</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-hitway-bk5</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-eleglide-m1plus</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-eleglide-m2</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-duotts-c29</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-engwe-ep2pro</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-engwe-l20</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-ridstar-q20</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-duotts-s26</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=ebike-engwe-enginepro2</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
