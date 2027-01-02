@@ -51,9 +51,9 @@
   </form>
 </div>
 
-<script src="js/config.js?v=6"></script>
-<script src="js/products.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/config.js?v=8"></script>
+<script src="js/products.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, $$, fmt, imgOf, byId, Cart, lang } = AN;
@@ -67,14 +67,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let code = localStorage.getItem("an_code") || "";
   $("#code").value = code;
-  const hasQuad = Cart.lines().some(l => l.p && l.p.cat === "quads");
-  const quadNotice = hasQuad ? `<div class="notice info" style="margin-bottom:12px">🚚 ${lv ? "Elektriskie kvadrocikli izmēra dēļ tiek piegādāti <b>tikai ar kurjeru uz mājas adresi</b> (Omniva / DPD pakomāti nav pieejami)." : "Due to their size, electric quads are delivered <b>only by courier to your home address</b> (parcel lockers are unavailable)."}</div>` : "";
+  const courierOnly = Cart.lines().some(l => l.p && (l.p.cat === "quads" || l.p.cat === "scooters"));
+  const quadNotice = courierOnly ? `<div class="notice info" style="margin-bottom:12px">🚚 ${lv ? "Elektriskie kvadrocikli un skūteri izmēra dēļ tiek piegādāti <b>tikai ar kurjeru uz mājas adresi</b> (Omniva / DPD pakomāti nav pieejami)." : "Due to their size, electric quads and scooters are delivered <b>only by courier to your home address</b> (parcel lockers are unavailable)."}</div>` : "";
   $("#shipOpts").innerHTML = quadNotice + CONFIG.shipping.methods.map((m, i) => {
-    const disabled = hasQuad && m.id !== "courier";
-    const checked = hasQuad ? m.id === "courier" : i === 0;
-    return `<label class="opt" style="${disabled ? "opacity:.45;pointer-events:none" : ""}"><input type="radio" name="ship" value="${m.id}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""}><div><b>${m[lang] || m.lv}</b><div class="mut" style="font-size:13px">${disabled ? (lv ? "Nav pieejams kvadrocikliem (izmēra dēļ)" : "Unavailable for electric quads (oversized)") : `${m.days} ${lv ? "darba dienas" : "business days"}`}</div></div><span class="r" data-sp="${m.id}"></span></label>`;
+    const disabled = courierOnly && m.id !== "courier";
+    const checked = courierOnly ? m.id === "courier" : i === 0;
+    return `<label class="opt" style="${disabled ? "opacity:.45;pointer-events:none" : ""}"><input type="radio" name="ship" value="${m.id}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""}><div><b>${m[lang] || m.lv}</b><div class="mut" style="font-size:13px">${disabled ? (lv ? "Nav pieejams lielgabarīta precēm" : "Unavailable for oversized items") : `${m.days} ${lv ? "darba dienas" : "business days"}`}</div></div><span class="r" data-sp="${m.id}"></span></label>`;
   }).join("");
-  if (hasQuad) {
+  if (courierOnly) {
     $("#addrLabel").textContent = lv ? "Mājas / piegādes adrese *" : "Home delivery address *";
     form.address.placeholder = lv ? "Iela, mājas nr., dzīvoklis" : "Street, house no., apt.";
   }

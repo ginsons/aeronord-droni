@@ -11,6 +11,7 @@
   <url><loc>https://yourtoy.eu/shop.html?cat=pro</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=fpv</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=quads</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://yourtoy.eu/shop.html?cat=scooters</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=enterprise</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=agro</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yourtoy.eu/shop.html?cat=cargo</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -87,4 +88,14 @@
   <url><loc>https://yourtoy.eu/product.html?id=quad-36v-1000w</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yourtoy.eu/product.html?id=quad-48v-1200w</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yourtoy.eu/product.html?id=quad-60v-1500w</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-aovopro-es80</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-iscooter-i9</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-iscooter-i9max</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-bogist-m5pro</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-kukirin-g2</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-kukirin-g2pro</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-kukirin-g2max</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-iscooter-ix7pro</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-kukirin-g2master</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yourtoy.eu/product.html?id=scooter-kukirin-g4</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

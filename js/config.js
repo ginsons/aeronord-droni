@@ -129,7 +129,7 @@
     const subtotal = +lines.reduce((a, l) => a + l.unit * l.q, 0).toFixed(2);
     const dc = code && cfg.discountCodes[String(code).trim().toUpperCase()];
     const discount = dc ? +(subtotal * dc.pct / 100).toFixed(2) : 0;
-    const courierOnly = lines.some(l => l.cat === "quads");
+    const courierOnly = lines.some(l => l.cat === "quads" || l.cat === "scooters");
     const effectiveShipId = courierOnly ? "courier" : shipId;
     const m = cfg.shipping.methods.find(x => x.id === effectiveShipId) || cfg.shipping.methods[0];
     const shipping = (subtotal - discount) >= cfg.shipping.freeOver || !lines.length ? 0 : m.price;

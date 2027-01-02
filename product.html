@@ -14,10 +14,10 @@
   <div class="grid" id="related"></div>
 </section></div>
 
-<script src="js/config.js?v=6"></script>
-<script src="js/products.js?v=6"></script>
-<script src="js/specs.js?v=6"></script>
-<script src="js/app.js?v=7"></script>
+<script src="js/config.js?v=8"></script>
+<script src="js/products.js?v=8"></script>
+<script src="js/specs.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const { $, card, bindAdd, reveal, L, visible, price, fmt, flag, catOf, imgOf, byId, stars, badgeHtml, Cart, lang } = AN;
@@ -44,8 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const trLbl = k => (SPEC_LBL[lang] && SPEC_LBL[lang][k]) || (lang !== "lv" && SPEC_LBL.en[k]) || k;
 
-  const isDrone = !["accessories", "services", "quads"].includes(p.cat);
-  const isQuad = p.cat === "quads";
+  const isDrone = !["accessories", "services", "quads", "scooters"].includes(p.cat);
+  const isCourierOnly = p.cat === "quads" || p.cat === "scooters";
   const extra = (window.PRODUCT_SPECS && window.PRODUCT_SPECS[p.id]) || null;
   const rows = [
     [u.brand, p.brand],
@@ -74,8 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
          <button class="btn btn-pri" style="flex:1" id="addBtn">${u.add}</button>
        </div>
        <a class="btn btn-block" href="b2b.html?p=${p.id}#quote">💬 ${u.ask}</a>
-       <div class="ship" style="color:var(--c3);font-size:14px">● ${u.del}: ${p.days} ${u.days} · ${isQuad ? (lv ? (pr >= CONFIG.shipping.freeOver ? "bezmaksas kurjers uz mājām" : "tikai kurjers līdz durvīm 5,99 € (bezmaksas no 100 €)") : (pr >= CONFIG.shipping.freeOver ? "free home courier delivery" : "courier to door only €5.99 (free over €100)")) : (pr >= CONFIG.shipping.freeOver ? u.free : u.from299)}</div>
-       ${isQuad ? `<div class="notice info">🚚 ${lv ? "Kvadrocikli izmēra dēļ tiek piegādāti <b>tikai ar kurjeru uz mājas adresi</b> (uz pakomātiem nav piegādes)." : "Due to size, electric quads are delivered <b>by courier to your home address only</b> (parcel lockers unavailable)."}</div>` : ""}
+       <div class="ship" style="color:var(--c3);font-size:14px">● ${u.del}: ${p.days} ${u.days} · ${isCourierOnly ? (lv ? (pr >= CONFIG.shipping.freeOver ? "bezmaksas kurjers uz mājām" : "tikai kurjers līdz durvīm 5,99 € (bezmaksas no 100 €)") : (pr >= CONFIG.shipping.freeOver ? "free home courier delivery" : "courier to door only €5.99 (free over €100)")) : (pr >= CONFIG.shipping.freeOver ? u.free : u.from299)}</div>
+       ${isCourierOnly ? `<div class="notice info">🚚 ${lv ? "Šī prece izmēra dēļ tiek piegādāta <b>tikai ar kurjeru uz mājas adresi</b> (uz pakomātiem nav piegādes)." : "Due to size, this item is delivered <b>by courier to your home address only</b> (parcel lockers unavailable)."}</div>` : ""}
        ${p.b2b ? `<div class="notice info">${u.b2bNote}</div>` : ""}`;
 
   $("#pdp").innerHTML = `

@@ -739,5 +739,147 @@ window.PRODUCT_SPECS = {
       ["Uzlādes laiks", "6–8 stundas"]
     ],
     box: "Replay 60V 1500W Pro ATV, 60V akumulatoru bloks, ātrais EU lādētājs, 2× atslēgas, instrukcija"
+  },
+
+  /* ---------------- ELEKTRISKIE SKŪTERI ---------------- */
+  "scooter-aovopro-es80": {
+    rows: [
+      ["Motora jauda", "350W bezsuku priekšējais motors"],
+      ["Akumulators", "36V 10.5Ah litija akumulators"],
+      ["Maks. nobraukums", "25 – 35 km (atkarībā no svara un ceļa)"],
+      ["Maks. ātrums", "25 km/h (3 ātruma režīmi + kruīza kontrole)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "8.5\" cietās pretslīdes riepas (nepārduramas)"],
+      ["Bremzes", "Aizmugurējā disku bremze + priekšējā E-ABS"],
+      ["Aizsardzība", "IP65 (ūdens šļakatu drošs), Bluetooth lietotne"],
+      ["Uzlādes laiks", "4–5 stundas"]
+    ],
+    box: "Elektro skūteris AOVOPro ES80, EU lādētājs, montāžas atslēgas, instrukcija"
+  },
+  "scooter-iscooter-i9": {
+    rows: [
+      ["Motora jauda", "350W bezsuku motors"],
+      ["Akumulators", "36V 7.5Ah litija akumulators"],
+      ["Maks. nobraukums", "25 – 30 km"],
+      ["Maks. ātrums", "25–30 km/h (regulējams lietotnē)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "8.5\" šūnveida (honeycomb) riepas — nav jāpumpē"],
+      ["Bremzes", "E-ABS + aizmugurējā disku bremze"],
+      ["Aizsardzība", "IP54, saliekams 3 sekundēs, viedā lietotne"],
+      ["Uzlādes laiks", "4–5 stundas"]
+    ],
+    box: "Elektro skūteris iScooter i9, EU lādētājs, instrumentu komplekts, instrukcija"
+  },
+  "scooter-iscooter-i9max": {
+    rows: [
+      ["Motora jauda", "500W bezsuku motors"],
+      ["Akumulators", "36V 10.4Ah litija akumulators"],
+      ["Maks. nobraukums", "35 – 40 km"],
+      ["Maks. ātrums", "25–35 km/h (3 režīmi + lietotne)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "10\" šūnveida bezapkopes riepas"],
+      ["Amortizācija", "Dubultā priekšējā un aizmugurējā atsperu piekare"],
+      ["Bremzes", "Priekšējā E-ABS + aizmugurējā disku bremze + pagrieziena rādītāji"],
+      ["Uzlādes laiks", "4–6 stundas"]
+    ],
+    box: "Elektro skūteris iScooter i9 Max, EU lādētājs, salikšanas atslēgas, instrukcija"
+  },
+  "scooter-bogist-m5pro": {
+    rows: [
+      ["Motora jauda", "500W aizmugurējais motors"],
+      ["Akumulators", "48V 11Ah litija akumulators"],
+      ["Maks. nobraukums", "35 – 40 km"],
+      ["Maks. ātrums", "Līdz 40 km/h (3 ātruma režīmi)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "12\" pneimatiskās riepas mīkstai gaitai"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes"],
+      ["Funkcijas", "Regulējams mīksts sēdeklis, aizmugurējais grozs, LED priekšējais un bremžu lukturis"],
+      ["Uzlādes laiks", "6–8 stundas"]
+    ],
+    box: "Elektro skūteris Bogist M5 Pro, sēdeklis, aizmugurējais grozs, EU lādētājs, instrumenti, instrukcija"
+  },
+  "scooter-kukirin-g2": {
+    rows: [
+      ["Motora jauda", "800W aizmugurējais bezsuku motors"],
+      ["Akumulators", "48V 15Ah litija akumulators"],
+      ["Maks. nobraukums", "Līdz 55 km"],
+      ["Maks. ātrums", "Līdz 45 km/h (3 režīmi: 25 / 35 / 45 km/h)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "10\" bezkameru (vacuum) bezceļu riepas"],
+      ["Amortizācija", "Priekšējie un aizmugurējie atsperu amortizatori"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + skārienjutīgs LED displejs"],
+      ["Uzlādes laiks", "8–9 stundas"]
+    ],
+    box: "Elektro skūteris KuKirin G2, EU lādētājs, instrumentu komplekts, aizmugurējais dubļusargs, instrukcija"
+  },
+  "scooter-kukirin-g2pro": {
+    rows: [
+      ["Motora jauda", "600W bezsuku motors"],
+      ["Akumulators", "48V 15.6Ah litija akumulators"],
+      ["Maks. nobraukums", "Līdz 58 km"],
+      ["Maks. ātrums", "Līdz 45 km/h (3 ātruma režīmi)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "9\" bezkameru riepas"],
+      ["Amortizācija", "Dubultā atsperu amortizācija priekšā un aizmugurē"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + 6 LED gaismu sistēma"],
+      ["Uzlādes laiks", "7–8 stundas"]
+    ],
+    box: "Elektro skūteris KuKirin G2 Pro, noņemams sēdeklis, EU lādētājs, pumpis, instrumentu komplekts, instrukcija"
+  },
+  "scooter-kukirin-g2max": {
+    rows: [
+      ["Motora jauda", "1000W bezsuku motors (kāpums līdz 30°)"],
+      ["Akumulators", "48V 20Ah augstas ietilpības akumulators"],
+      ["Maks. nobraukums", "Līdz 70–80 km"],
+      ["Maks. ātrums", "Līdz 55 km/h (3 režīmi)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "10\" (255×80 mm) bezceļu pneimatiskās riepas"],
+      ["Amortizācija", "Četru sviru profesionālā amortizācijas sistēma"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + 6 LED gaismas + pagriezieni"],
+      ["Uzlādes laiks", "10–11 stundas"]
+    ],
+    box: "Elektro skūteris KuKirin G2 Max, noņemams sēdeklis, EU lādētājs, instrumentu komplekts, pumpis, instrukcija"
+  },
+  "scooter-iscooter-ix7pro": {
+    rows: [
+      ["Motora jauda", "2× 1000W (kopā 2000W, pārslēdzams 1WD / 2WD)"],
+      ["Akumulators", "48V 17.5Ah litija akumulators"],
+      ["Maks. nobraukums", "Līdz 70–80 km"],
+      ["Maks. ātrums", "Līdz 60 km/h (4 režīmi + lietotnes iestatījumi)"],
+      ["Maks. slodze", "150 kg"],
+      ["Riepas", "10\" bezceļu bezkameru riepas"],
+      ["Amortizācija", "Pastiprināta priekšējā un aizmugurējā dubultā piekare"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + E-ABS + 360° LED apgaismojums"],
+      ["Uzlādes laiks", "8–9 stundas"]
+    ],
+    box: "Elektro skūteris iScooter iX7 Pro, EU lādētājs, priekšējā soma, instrumentu komplekts, instrukcija"
+  },
+  "scooter-kukirin-g2master": {
+    rows: [
+      ["Motora jauda", "2× 1000W (kopā 2000W, 1WD / 2WD slēdzis)"],
+      ["Akumulators", "52V 20.8Ah augstas jaudas akumulators"],
+      ["Maks. nobraukums", "Līdz 70 km"],
+      ["Maks. ātrums", "Līdz 60 km/h (3 režīmi katrā piedziņā)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "10\" (255×80 mm) bezceļu riepas"],
+      ["Amortizācija", "Hidrauliskie priekšējie un aizmugurējie amortizatori"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes, alumīnija sakausējuma rāmis, 8 LED lukturi"],
+      ["Uzlādes laiks", "10–11 stundas"]
+    ],
+    box: "Elektro skūteris KuKirin G2 Master, EU lādētājs, instrumentu komplekts, pumpis, instrukcija"
+  },
+  "scooter-kukirin-g4": {
+    rows: [
+      ["Motora jauda", "2000W lieljaudas rumbas motors"],
+      ["Akumulators", "60V 20Ah (1200 Wh) litija akumulators"],
+      ["Maks. nobraukums", "Līdz 75 km"],
+      ["Maks. ātrums", "Līdz 70 km/h (3 braukšanas režīmi)"],
+      ["Maks. slodze", "120 kg"],
+      ["Riepas", "11\" (90/65-6.5) platas bezkameru bezceļu riepas"],
+      ["Amortizācija", "Pastiprināta priekšējā un aizmugurējā piekare"],
+      ["Bremzes", "Priekšējās un aizmugurējās disku bremzes + skārienjutīgs LED panelis + atslēgas aizdedze"],
+      ["Uzlādes laiks", "10–12 stundas"]
+    ],
+    box: "Elektro skūteris KuKirin G4, EU lādētājs, 2× aizdedzes atslēgas, instrumentu komplekts, instrukcija"
   }
 };
